@@ -1,0 +1,19 @@
+   Compiling aster v0.1.0 (/Users/hb/projects/aster)
+    Finished `release` profile [optimized] target(s) in 16.27s
+     Running unittests src/lib.rs (target/release/build/aster/dee1f44d405140df/out/aster-dee1f44d405140df)
+
+running 3 tests
+test ocr::pdf::tests::perf_keys_500_pages_first_open_under_1500ms ... pdf is 2736164 bytes
+first open (read, compute, store): 5.842542ms
+reopen, memo hit: 7.291µs
+cold reopen, disk index hit: 169µs
+ok
+test ocr::pdf::tests::perf_keys_reopen_under_20ms ... reopen, memo hit: 6.541µs
+cold reopen, disk index hit: 79.333µs
+ok
+test ocr::post::tests::perf_post_page_under_50ms ... render page 2 at 2048: 37.248083ms
+process on cloud_grounding_p2 (best of 10): 2.917042ms
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 214 filtered out; finished in 0.10s
+

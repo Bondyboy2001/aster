@@ -1,0 +1,18 @@
+[package]
+name = "aster-bench-native"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[lib]
+name = "aster_bench_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+unicode-normalization = "0.1"
+
+[profile.release]
+opt-level = 3
+strip = true

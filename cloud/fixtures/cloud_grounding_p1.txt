@@ -1,0 +1,152 @@
+![page_number](910,35,922,46) 6
+
+![title](88,70,239,85) **Algorithm 3: QNN-H**
+
+![text](99,88,454,135) **Input:** Training dataset $X_{train}$ and labels $y_{train}$ , test dataset $X_{test}$ and labels $y_{test}$ , maximum iterations, learning rate
+
+![text](99,137,266,148) **Output:** Trained QNN-Q
+
+![text](81,150,371,163) 1 Initialize: Quantum device with 2 qubits
+
+![text](81,164,452,194) 2 Define QNN structure with feature map and ansatz with input dimensions and suitable repetitions value
+
+![text](81,194,385,207) 3 Define EstimatorQNN module to set QNN
+
+![text](81,209,460,238) 4 Define hybrid model using TorchConnector with QNN and neural network integration
+
+![text](81,240,460,287) 5 Randomly select inputs for training and testing for target feature such that each subset contains an equal number of 0s and 1s
+
+![text](81,288,452,301) 6 Normalize and preprocess defined subset $X$ and $y$
+
+![text](81,301,450,331) 7 Initialize loss function \$BCEWithLogitsLoss()$ and $Adam\$ optimizer
+
+![text](81,332,430,345) 8 Initialize empty lists for loss and accuracy history
+
+![text](81,346,250,359) 9 Initialize model for training
+
+![text](81,361,320,374) 10 for $iteration \leftarrow 1$ to $epochs$ do
+
+![text](103,377,435,390) 11 define empty array predicted and correct labels
+
+![text](103,392,313,405) 12 for each data point in $X$ , $y$ do
+
+![text](103,407,457,437) 13 Compute the model output. A forward pass of the input through the model
+
+![text](103,438,289,451) 14 Calculate loss function
+
+![text](103,453,441,466) 15 append correct & calculated predicted labels
+
+![text](103,468,302,481) 16 clear the gradients.
+
+![text](103,483,448,496) 17 Backpropagating the error through the model
+
+![text](103,498,402,511) 18 Update the optimizer to reduce the loss
+
+![text](103,512,448,532) 19 Compute accuracy and append loss and accuracy
+
+![text](81,535,200,548) 20 Testing Phase:
+
+![text](75,550,312,564) 21 Put the model in evaluate mode.
+
+![text](75,565,232,578) 22 Use inference mode.
+
+![text](75,580,387,594) 23 Define array for accuracy and loss to store.
+
+![text](75,596,399,609) 24 for each data point in $X, y$ in test dataset do
+
+![text](75,611,302,625) 25 Compute the model output.
+
+![text](75,627,278,640) 26 Calculate loss function.
+
+![text](75,642,417,657) 27 Append the $y$ and logits output in the array.
+
+![text](75,659,320,673) 28 Calculate final accuracy on $X_{test}$
+
+![text](75,675,296,690) 29 Plot loss and accuracy history
+
+![text](75,692,446,738) 30 return Optimized parameters params, training loss and accuracy history, performance metrics, predictions
+
+![text](81,778,490,820) noise models, demonstrates the robustness and performance of our algorithm against both discrete and continuous noise errors, adhering to standard QC research practices.
+
+![text](81,822,490,850) The explanation and Kraus operators of the noise models are as follows:
+
+![text](99,851,214,864) 1) Bit flip Model:
+
+![formula](173,872,493,894) $$
+E_0 = \sqrt{1 - \eta_B} I, \quad E_1 = \sqrt{\eta_B} X \quad (22)
+$$
+
+![text](81,902,490,944) Here, $\eta_B$ is the probability of a bit-flip error occurring. This error flips the state $|0\rangle$ to $|1\rangle$ and vice-versa. $E_0$ shows qubits remain in the original state, with probability $\sqrt{1 - \eta_B}$ , and $E_1$
+
+![text+](507,70,919,99) shows a bit-flip, with probability $\sqrt{\eta_B}$ . The overall effect on the state is:
+
+![formula](636,98,922,118) $$
+\zeta = (1 - \eta_B) \rho + \eta_B X \rho X \quad (23)
+$$
+
+![text](523,122,668,137) 2) Phase-Flip Noise::
+
+![formula](607,144,922,164) $$
+E_0 = \sqrt{1 - \eta_p} I, \quad E_1 = \sqrt{\eta_p} Z \quad (24)
+$$
+
+![text](507,168,919,227) Here, $\eta_P$ probability of occurring a phase-flip error. $E_0$ keeps the qubit in its original phase with probability $1 - \eta_p$ , and $E_1$ : flips the phase, changing $|+\rangle$ to $|-\rangle$ , with probability $\eta_p$ . The overall effect on the state is:
+
+![formula](628,235,922,255) $$
+\zeta = (1 - \eta_p) \rho + \eta_p Z \rho Z \quad (25)
+$$
+
+![text](523,257,691,270) 3) Bit-phase Flip Noise:
+
+![formula](590,277,922,298) $$
+E_0 = \sqrt{1 - \eta_{BP}} I, \quad E_1 = \sqrt{\eta_{BP}} Y \quad (26)
+$$
+
+![text](507,301,919,361) Here, $\eta_{BP}$ is the probability of occurring combined phase and bit flip error. $E_0$ represents no change with probability $1 - \eta_{BP}$ , and $E_1$ applies both phase and bit flip with probability $\eta_{BP}$ . The overall effect on the state is:
+
+![formula](613,370,922,390) $$
+\zeta = (1 - \eta_{BP}) \rho + \eta_{BP} P Y_\rho Y \quad (27)
+$$
+
+![text](523,392,668,405) 4) Depolarizing Noise:
+
+![formula](568,412,922,450) $$
+\begin{aligned}
+E_0 &= \sqrt{1 - \eta_D} I, \quad E_1 = \sqrt{\eta_D / 3} X, \\
+E_2 &= \sqrt{\eta_D / 3} Y, \quad E_3 = \sqrt{\eta_D / 3} Z \quad (28)
+\end{aligned}
+$$
+
+![text](507,457,919,531) Here, $\eta_D$ is the probability of occurring depolarizing error. $E_0$ leaves qubit unchanged with probability $1 - \eta_D$ , and $E_1$ , $E_2$ , $E_3$ apply the Pauli-X, Pauli-Y, and Pauli-Z operations, respectively with equal probability $\eta_D / 3$ . The overall effect on $\rho$ is:
+
+![formula](534,538,922,558) $$
+\zeta = (1 - \eta_D) \rho + \eta_D / 3 (X \rho X + Y \rho Y + Z \rho Z) \quad (29)
+$$
+
+![text](523,561,691,574) 5) Phase Damping Noise:
+
+![formula](522,581,922,601) $$
+E_0 = |0\rangle \langle 0| + \sqrt{1 - \lambda_P} |1\rangle \langle 1|, \quad E_1 = \sqrt{\lambda_P} |1\rangle \langle 1| \quad (30)
+$$
+
+![text](507,605,919,664) Here, $\lambda_P$ : The probability of occurring depolarizing error. $E_0$ leaves qubit in the original state with probability $1 - \lambda_P$ , and $E_1$ applies noise between the qubit states with probability $\lambda_P$ . The overall effect on $\rho$ is:
+
+![formula](636,672,922,692) $$
+\zeta = E_0 \rho E_0^\dagger + E_1 \rho E_1^\dagger \quad (31)
+$$
+
+![text](523,696,729,710) 6) Amplitude Damping Noise:
+
+![formula](568,716,922,737) $$
+E_0 = \sqrt{1 - \beta_A} |1\rangle \langle 1|, \quad E_1 = \sqrt{\beta_A} |0\rangle \langle 1| \quad (32)
+$$
+
+![text](507,740,919,800) where, $\lambda_A$ is the probability of occurring amplitude damping. $E_0$ leaves qubit in the original state with probability $1 - \beta_A$ , and $E_1$ applies noise between the qubit states with probability $\beta_A$ . The overall effect on $\rho$ is:
+
+![formula](636,807,922,827) $$
+\zeta = E_0 \rho E_0^\dagger + E_1 \rho E_1^\dagger \quad (33)
+$$
+
+![title](552,837,872,851) III. EXPERIMENTAL SETTINGS AND RESULTS
+
+![text](507,853,919,944) Our research focuses on designing quantum and hybrid parameterized models using Qiskit and Pennylane and applying these models to multiple low-energy carbon IoT datasets to assess robustness and real-world applicability. Furthermore, it investigates how entanglement connections and circuit depth affect model performance.

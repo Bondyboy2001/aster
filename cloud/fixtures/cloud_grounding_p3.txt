@@ -1,0 +1,241 @@
+![page_number](909,35,920,46) 9
+
+![caption](150,66,417,79) TABLE I: RODD Performance Metrics.
+
+![table](78,87,494,322) <table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1 Score</th>
+      <th>Test Acc.</th>
+      <th>Runtime</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>QNN-P</td>
+      <td>0.94</td>
+      <td>0.96</td>
+      <td>0.95</td>
+      <td>0.95</td>
+      <td>1 min</td>
+    </tr>
+    <tr>
+      <td>QNN-Q</td>
+      <td>0.81</td>
+      <td>0.68</td>
+      <td>0.73</td>
+      <td>0.80</td>
+      <td>7 min 40s</td>
+    </tr>
+    <tr>
+      <td>QNN-H</td>
+      <td>0.93</td>
+      <td>0.88</td>
+      <td>0.90</td>
+      <td>0.91</td>
+      <td>8 min 21s</td>
+    </tr>
+    <tr>
+      <td>SVM - Linear Kernel</td>
+      <td>0.89</td>
+      <td>0.81</td>
+      <td>0.85</td>
+      <td>0.85</td>
+      <td>0.42s</td>
+    </tr>
+    <tr>
+      <td>Logistic Regression</td>
+      <td>0.86</td>
+      <td>0.82</td>
+      <td>0.84</td>
+      <td>0.84</td>
+      <td>0.01s</td>
+    </tr>
+    <tr>
+      <td>Linear Discriminant Analysis</td>
+      <td>0.87</td>
+      <td>0.83</td>
+      <td>0.85</td>
+      <td>0.85</td>
+      <td>0.0084s</td>
+    </tr>
+    <tr>
+      <td>Ridge Classifier</td>
+      <td>0.87</td>
+      <td>0.83</td>
+      <td>0.85</td>
+      <td>0.85</td>
+      <td>0.0085s</td>
+    </tr>
+    <tr>
+      <td>Quadratic Discriminant Analysis</td>
+      <td>0.84</td>
+      <td>0.83</td>
+      <td>0.84</td>
+      <td>0.84</td>
+      <td>0.05s</td>
+    </tr>
+    <tr>
+      <td>Navier Bayes</td>
+      <td>0.86</td>
+      <td>0.83</td>
+      <td>0.84</td>
+      <td>0.84</td>
+      <td>0.006s</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting Classifier</td>
+      <td>0.90</td>
+      <td>0.94</td>
+      <td>0.92</td>
+      <td>0.92</td>
+      <td>0.62s</td>
+    </tr>
+    <tr>
+      <td>Random Forest Classifier</td>
+      <td>0.96</td>
+      <td>0.97</td>
+      <td>0.97</td>
+      <td>0.97</td>
+      <td>0.582s</td>
+    </tr>
+    <tr>
+      <td>Decision Tree Classifier</td>
+      <td>0.95</td>
+      <td>0.96</td>
+      <td>0.96</td>
+      <td>0.95</td>
+      <td>0.03s</td>
+    </tr>
+  </tbody>
+</table>
+
+![caption](150,340,417,353) TABLE II: GPSD Performance Metrics.
+
+![table](78,362,493,594) <table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1 Score</th>
+      <th>Test Acc.</th>
+      <th>Runtime</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>QNN-P</td>
+      <td>0.93</td>
+      <td>0.94</td>
+      <td>0.95</td>
+      <td>0.94</td>
+      <td>1 min 15s</td>
+    </tr>
+    <tr>
+      <td>QNN-Q</td>
+      <td>0.68</td>
+      <td>0.82</td>
+      <td>0.74</td>
+      <td>0.74</td>
+      <td>4 min 52s</td>
+    </tr>
+    <tr>
+      <td>QNN-H</td>
+      <td>0.81</td>
+      <td>0.84</td>
+      <td>0.83</td>
+      <td>0.87</td>
+      <td>5 min 34s</td>
+    </tr>
+    <tr>
+      <td>SVM - Linear Kernel</td>
+      <td>0.7646</td>
+      <td>0.6303</td>
+      <td>0.6910</td>
+      <td>0.71</td>
+      <td>3 min 22s</td>
+    </tr>
+    <tr>
+      <td>Logistic Regression</td>
+      <td>0.76</td>
+      <td>0.62</td>
+      <td>0.68</td>
+      <td>0.71</td>
+      <td>0.07s</td>
+    </tr>
+    <tr>
+      <td>Linear Discriminant Analysis</td>
+      <td>0.70</td>
+      <td>0.76</td>
+      <td>0.58</td>
+      <td>0.66</td>
+      <td>0.06s</td>
+    </tr>
+    <tr>
+      <td>Ridge Classifier</td>
+      <td>0.76</td>
+      <td>0.58</td>
+      <td>0.66</td>
+      <td>0.70</td>
+      <td>0.05s</td>
+    </tr>
+    <tr>
+      <td>Quadratic Discriminant Analysis</td>
+      <td>0.75</td>
+      <td>0.53</td>
+      <td>0.62</td>
+      <td>0.67</td>
+      <td>0.04s</td>
+    </tr>
+    <tr>
+      <td>Navier Bayes</td>
+      <td>0.74</td>
+      <td>0.53</td>
+      <td>0.62</td>
+      <td>0.68</td>
+      <td>0.06s</td>
+    </tr>
+    <tr>
+      <td>Gradient Boosting Classifier</td>
+      <td>0.83</td>
+      <td>0.94</td>
+      <td>0.88</td>
+      <td>0.88</td>
+      <td>11.53s</td>
+    </tr>
+    <tr>
+      <td>Random Forest Classifier</td>
+      <td>0.96</td>
+      <td>0.95</td>
+      <td>0.96</td>
+      <td>0.96</td>
+      <td>18.36s</td>
+    </tr>
+    <tr>
+      <td>Decision Tree Classifier</td>
+      <td>0.94</td>
+      <td>0.95</td>
+      <td>0.94</td>
+      <td>0.94</td>
+      <td>0.71s</td>
+    </tr>
+  </tbody>
+</table>
+
+![text](80,629,492,746) QNN-P consistently outperforms QNN-Q and QNN-H across multiple metrics for both datasets. This made QNN-P the most promising candidate for a detailed noise analysis. While QNN-Q and QNN-H were initially considered for analysis, their comparatively lower performance indicated that they would contribute less significant insights to this study. By focusing on QNN-P, we optimized resource allocation and gained a deeper understanding of noise behaviors.
+
+![text](80,750,492,944) For both datasets, the depolarizing and amplitude damping models exhibited superior resilience. The depolarizing model maintained consistent performance with only a gradual decrease in accuracy as the noise parameter increased, demonstrating its ability to preserve quantum state integrity despite environmental noise. The amplitude damping model, which reflects energy dissipation, also maintained commendable accuracy, suggesting its relevance in environments where energy loss occurs. In contrast, the bit flip, phase flip, and bit phase flip models were highly sensitive to noise, with significant drops in accuracy even at low noise levels. The bit flip model, in particular, showed a sharp decline in performance, underscoring the challenge of bit errors in QC. The phase
+
+![text+](507,72,919,220) damping model showed moderate resistance, simulating the loss of quantum information without energy loss, but still faced challenges in maintaining quantum coherence over time. This analysis highlights the complex impact of different quantum noise types on QNN-P performance. The findings suggest that specialized quantum error correction strategies are necessary to improve reliability. Depolarizing and amplitude damping models are more suited for noisy environments, while bit flip, phase flip, and bit phase flip models require careful handling and robust error mitigation techniques.
+
+![title](585,244,838,257) IV. DISCUSSION AND CONCLUSION
+
+![text](507,267,919,702) This study explores the application of QNN models within the Pennylane and Qiskit frameworks, alongside the hybrid QNN-H, on two IoT datasets. It investigates how quantum algorithm settings, such as repetitions and entanglement connections, interact with the datasets, highlighting the significant influence of feature map and ansatz configurations on model performance. The QNN-P model demonstrates strong generalization, achieving 94% and 95% accuracy on the GPSD and RODD datasets, outperforming several classical models. On the aspect of computational complexity and runtime, we tested various qubit numbers and circuit layers to achieve an optimal architecture that balances accuracy and computational constraints. Specifically, reducing the depth of quantum circuits without compromising model performance and minimizing gate operations and computational overhead to make the approach more suitable for the NISQ era (Tables I and II). These metrics are calculated for 300 data points. Our sustainability approach focuses on employing minimal quantum circuit architectures to reduce computational complexity compared to larger circuits or classical methods. These optimized architectures require fewer qubits and shallower circuits, leading to fewer gate operations and shorter execution times, thereby decreasing energy consumption on quantum hardware. Additionally, classical simulations of these optimized architectures experience reduced computational overhead, resulting to lower overall energy usage. By designing quantum and hybrid architectures with minimal resource requirements, we align with the principles of sustainable computing and enhance energy efficiency.
+
+![text](507,705,918,792) To evaluate scalability, preliminary tests with reduced subsets of the datasets demonstrated consistent or slightly improved performance, underscoring the robustness of our models even when fewer data points were used. This indicates the potential of QNNs to scale effectively within the limitations of current datasets.
+
+![text](507,796,919,944) Deploying quantum solutions in real-world IoT systems faces challenges like hardware limitations, high costs, and infrastructure needs, including stable environments and access to QPUs. Integration with IoT devices also requires addressing compatibility issues, low-latency real-time processing, and energy efficiency concerns for resource-constrained devices. In IoT-based smart cities and low-carbon environments, QNN-P’s resilience in noisy environments and its ability to generalize across datasets makes it suitable for tasks like energy optimization, traffic management, and resource distribution.

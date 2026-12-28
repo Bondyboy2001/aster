@@ -1,0 +1,86 @@
+![image](image_1.png)
+
+*Figure 2: Representation of quantum models: (a) The QNN-P architecture utilizes angle embedding for feature encoding, followed by $R_Y$ and $R_X$ rotation gates and entanglement operations, (b) The QNN-Q architecture employs a ZFeatureMap for data embedding and a RealAmplitudes ansatz to construct the quantum circuit, and (c) The QNN-H architecture comprises an input layer for classical feature encoding, a hidden layer, and a quantum layer that integrates a feature map and ansatz, culminating in an output layer for prediction.*
+
+$$
+|\psi(\theta)\rangle = \prod_{i=1}^{n} U(\theta_i) |\psi_0\rangle.
+$$
+
+To assess the model's performance, we focus on maximizing key metrics which are formally defined as follows:
+
+$$
+\max_{\theta} \quad \text{Precision}(\hat{y}, y), \quad \text{Recall}(\hat{y}, y),
+$$
+
+$$
+\text{F1\_Score}(\hat{y}, y), \quad \text{Accuracy}(\hat{y}, y).
+$$
+
+The experiment systematically explores the capabilities of quantum and hybrid models by varying circuit complexity by modifying the feature maps, the depth of the ansatz, and the configuration of entangling gates. The quantum circuit design is hypothesized to affect model efficiency and accuracy, with feature maps encoding classical data and the ansatz representing the solution space through parameterized operations. The goal is to optimize performance by fine-tuning these elements.
+
+## Ansatz
+
+### RealAmplitudes
+
+The RealAmplitudes ansatz consists of alternating layers of single-qubit rotation and two-qubit (entangling) gates. Each qubit undergoes a rotation around the Y-axis:
+
+$$
+R_y(\theta) = \begin{bmatrix}
+\cos \theta / 2 & -\sin \theta / 2 \\
+\sin \theta / 2 & \cos \theta / 2
+\end{bmatrix}.
+$$
+
+The entangling gates are typically controlled-NOT (CNOT) gates applied between pairs of qubits; they are defined as,
+
+$$
+CNOT_{i,j} = |0\rangle \langle 0| \otimes I + |1\rangle \langle 1| \otimes X
+$$
+
+The overall ansatz $n$ qubits and $r$ repetitions, the ansatz can be defined as follows:
+
+$$
+U(\theta) = \prod_{k=1}^{r} \left( \bigotimes_{i=1}^{n} R_y(\theta_{i,k}) \right) \left( \prod_{(i,j) \in E} CNOT_{i,j} \right),
+$$
+
+Where $E$ represents the set of qubit pairs for two-qubit gates.
+
+### EfficientSU2 Ansatz
+
+'EfficientSU2' circuit consists of layers of single-qubit operations that cover the SU(2) space with minimal parameters.
+
+1) Single-Qubit Rotations: $R_y(\theta) R_z(\phi)$
+
+2) Entangling Gates:- Commonly used CNOT gates to entangle between qubits: $CNOT_{i,i+1}$
+
+The ansatz can be expressed as:
+
+$$
+U(\theta, \phi) = \prod_{k=1}^{r} \left( \bigotimes_{i=1}^{n} R_y(\theta_{i,k}, \phi_{i,k}) \right) \left( \prod_{(i,j) \in E} \text{some operation} \right).
+$$
+
+The tensor product is used to apply each rotational gate independently to its corresponding circuit depth.
+
+## Feature Map
+
+### ZFeatureMap
+
+It is defined as an alternative layer of Hadamard gates (H) and phase gate $P(2x_i)$ gates. The phase gate encodes classical input data into a quantum state by rotating each qubit around the Z-axis with angles proportional to $2x_i$ .
+
+Quantum gates used:
+
+1) Hadamard gate (H): $H = \frac{1}{\sqrt{2}} \begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}$ .
+
+2) Phase gate (P): $P(\theta) = \begin{bmatrix}
+1 & 0 \\
+0 & e^{i\theta}
+\end{bmatrix}$ .
+
+The overall equation can be written for $n$ qubits, $r$ repetitions, and the input vector $x_i$ as follows:
+
+$$
+\phi(x) = \prod_{k=1}^{r} \left( \bigotimes_{i=0}^{n-1} H \right) \left( \bigotimes_{i=0}^{n-1} P(2x_i) \right).
+$$

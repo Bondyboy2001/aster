@@ -1,0 +1,3 @@
+{"name":"forward","fixed":{"hits":0,"requests":102,"peak":3},"adaptive":{"hits":95,"requests":104,"peak":5}}
+{"name":"reverse","fixed":{"hits":1,"requests":102,"peak":3},"adaptive":{"hits":92,"requests":106,"peak":5}}
+{"name":"jumps","fixed":{"hits":0,"requests":300,"peak":3},"adaptive":{"hits":0,"requests":300,"peak":3}}

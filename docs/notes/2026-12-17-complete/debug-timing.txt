@@ -1,0 +1,16 @@
+
+running 3 tests
+test ocr::pdf::tests::perf_keys_500_pages_first_open_under_1500ms ... pdf is 2736164 bytes
+first open (read, compute, store): 54.709042ms
+reopen, memo hit: 9.261833ms
+cold reopen, disk index hit: 27.242083ms
+ok
+test ocr::pdf::tests::perf_keys_reopen_under_20ms ... reopen, memo hit: 10.708µs
+cold reopen, disk index hit: 316.209µs
+ok
+test ocr::post::tests::perf_post_page_under_50ms ... render page 2 at 2048: 118.518125ms
+process on cloud_grounding_p2 (best of 10): 4.989459ms
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 214 filtered out; finished in 0.73s
+

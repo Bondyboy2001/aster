@@ -1,0 +1,14 @@
+pymupdf
+pillow
+numpy
+matplotlib
+sympy
+rapidfuzz
+scipy
+beautifulsoup4
+tree-sitter
+tree-sitter-python
+tree-sitter-rust
+tree-sitter-cpp
+tree-sitter-javascript
+blake3

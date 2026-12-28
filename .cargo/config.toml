@@ -1,0 +1,18 @@
+# Builds in this tree must not depend on the shell that starts them.
+#
+# A build script that runs `pkg-config` reruns when PKG_CONFIG_PATH differs from
+# the value recorded in the last build, and cargo then recompiles that crate,
+# everything above it (and, before this was pinned, about 40 s of rebuilding).
+# Shells here disagree about PKG_CONFIG_PATH: the zerobrew block in ~/.zshenv
+# prepends its pkg-config folder in every zsh it starts, so a terminal has one
+# more copy than an agent's shell, and every switch between the two made
+# `sh start.sh` look like it was rebuilding the whole app.
+#
+# Pin it to empty for build scripts so a terminal, an editor and an agent all
+# produce the same fingerprint. Nothing in this project needs pkg-config: pdfium
+# is loaded at run time and HTTPS goes through native-tls (the system TLS
+# library). The old trigger for this pin was reqwest's rustls feature building
+# `aws-lc-sys`; reqwest now uses native-tls, so the pin is kept only as cheap
+# protection against a future pkg-config-using build script.
+[env]
+PKG_CONFIG_PATH = { value = "", force = true }

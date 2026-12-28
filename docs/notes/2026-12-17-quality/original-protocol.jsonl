@@ -1,0 +1,9 @@
+{"n":100,"open":101,"bytes":11871,"memory":947756,"jumps":[16,31,9,12,12,11,11,11],"extraJumps":[],"chapter":20,"book":13}
+{"n":500,"open":97,"bytes":13471,"memory":1364984,"jumps":[13,13,15,11,11,12,12,11],"extraJumps":[],"chapter":11,"book":26}
+{"n":1000,"open":156,"bytes":15474,"memory":1875800,"jumps":[15,13,12,11,16,11,10,10],"extraJumps":[],"chapter":11,"book":36}
+{"n":100,"open":113,"bytes":11871,"memory":972488,"jumps":[30,30,32,6,5,5,5,5],"extraJumps":[],"chapter":9,"book":8}
+{"n":500,"open":80,"bytes":13471,"memory":1346912,"jumps":[31,29,29,5,5,5,5,5],"extraJumps":[],"chapter":8,"book":14}
+{"n":1000,"open":116,"bytes":15474,"memory":1843796,"jumps":[30,31,26,6,5,5,5,5],"extraJumps":[],"chapter":9,"book":23}
+{"n":100,"open":111,"bytes":11871,"memory":971144,"jumps":[13,30,32,6,5,5,5,5],"extraJumps":[],"chapter":10,"book":7}
+{"n":500,"open":124,"bytes":13471,"memory":1357604,"jumps":[30,30,31,6,5,6,5,5],"extraJumps":[],"chapter":9,"book":13}
+{"n":1000,"open":94,"bytes":15474,"memory":1832804,"jumps":[31,31,30,6,5,5,5,5],"extraJumps":[],"chapter":9,"book":22}

@@ -1,0 +1,2 @@
+b33a8d81aa1010b4d75a6288a57ffc8552abe8bf4645f0aba212dc3c608b3f6d  target/release/aster
+bf182c32f360ac339b826e36c786cb785d0f03d245c3cbcba3181148036a105c  target/release/aster-before-four

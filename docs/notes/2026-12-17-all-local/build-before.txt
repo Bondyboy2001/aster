@@ -1,0 +1,11 @@
+dist/assets/PdfPane-Ce8vD5HX.css                          0.55 kB
+dist/assets/index-DBfw4i3x.css                           10.49 kB
+dist/assets/Benchmark-BcEB6N1t.css                       13.54 kB
+dist/assets/DocView-Cus9uUvD.css                         39.79 kB
+dist/assets/PdfPane-D6JxJ-PI.js                           5.62 kB
+dist/assets/pdfjs-viewer-CWb2ZNq0.js                     21.88 kB
+dist/assets/Benchmark-BVsN5fa2.js                        53.59 kB
+dist/assets/index-D8TE0XG1.js                            90.16 kB
+dist/assets/pdf_viewer-BK8a0E_g.js                      170.37 kB
+dist/assets/DocView-Cvv1aGx4.js                         388.23 kB
+dist/assets/pdf-DipdKTYB.js                             444.21 kB

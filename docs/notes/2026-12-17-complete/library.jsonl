@@ -1,0 +1,3 @@
+{"queueMs": 4.84, "runMs": 1732, "scanMs": 1.05, "cleanupMs": 3.0, "scoreMs": 2453, "exportMs": 117, "entries": 5, "bytes": 523, "unused": 0, "reclaimed": 418}
+{"queueMs": 1.8, "runMs": 1679, "scanMs": 7.89, "cleanupMs": 11.73, "scoreMs": 2936, "exportMs": 60, "entries": 5, "bytes": 523, "unused": 0, "reclaimed": 418}
+{"queueMs": 2.52, "runMs": 1785, "scanMs": 0.89, "cleanupMs": 1.82, "scoreMs": 1906, "exportMs": 61, "entries": 5, "bytes": 523, "unused": 0, "reclaimed": 418}

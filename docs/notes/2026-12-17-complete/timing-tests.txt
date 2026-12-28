@@ -1,0 +1,29 @@
+   Compiling tokio v1.54.1
+   Compiling hyper v1.13.1
+   Compiling tower v0.5.3
+   Compiling tokio-native-tls v0.3.1
+   Compiling tokio-util v0.7.20
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling hyper-tls v0.6.0
+   Compiling axum v0.8.9
+   Compiling reqwest v0.13.5
+   Compiling aster v0.1.0 (/Users/hb/projects/aster)
+    Finished `release` profile [optimized] target(s) in 28.42s
+     Running unittests src/lib.rs (target/release/build/aster/dee1f44d405140df/out/aster-dee1f44d405140df)
+
+running 3 tests
+test ocr::pdf::tests::perf_keys_500_pages_first_open_under_1500ms ... pdf is 2736164 bytes
+first open (read, compute, store): 5.701375ms
+reopen, memo hit: 5.708µs
+cold reopen, disk index hit: 170.75µs
+ok
+test ocr::pdf::tests::perf_keys_reopen_under_20ms ... reopen, memo hit: 7.125µs
+cold reopen, disk index hit: 78.167µs
+ok
+test ocr::post::tests::perf_post_page_under_50ms ... render page 2 at 2048: 42.834417ms
+process on cloud_grounding_p2 (best of 10): 2.857459ms
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 214 filtered out; finished in 0.13s
+

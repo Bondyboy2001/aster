@@ -1,0 +1,27 @@
+{
+  "experiments": [
+    {
+      "suite": "v2",
+      "pages": 150,
+      "nonempty": 140,
+      "rawTextScore": 28.9153,
+      "secondPassReads": 10,
+      "secondPassScore": 98.8407
+    },
+    {
+      "suite": "published",
+      "pages": 36,
+      "nonempty": 36,
+      "rawTextScore": 49.9541,
+      "secondPassReads": 21,
+      "secondPassScore": 90.3164
+    }
+  ],
+  "export": {
+    "pages": 3,
+    "headers": 3,
+    "footers": 3,
+    "pdfPageAnchors": 0,
+    "originalsInCache": 1
+  }
+}

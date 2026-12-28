@@ -1,0 +1,24 @@
+{
+  "cleanReferenceWarnings": 0,
+  "caught": 2861,
+  "missed": 0,
+  "falsePositives": 0,
+  "trueNegatives": 1189,
+  "previousMisses": {
+    "Degraded scans": 204,
+    "Matrices & integrals": 191,
+    "Figures": 86,
+    "Derivations": 240,
+    "Tables": 58,
+    "Mixed layout": 37
+  },
+  "recovered": {
+    "Degraded scans": 204,
+    "Matrices & integrals": 191,
+    "Figures": 86,
+    "Derivations": 240,
+    "Tables": 58,
+    "Mixed layout": 37
+  },
+  "publishedUnverifiedFlags": 598
+}

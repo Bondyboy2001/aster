@@ -1,0 +1,8 @@
+{"suite":"v2","preset":"auto","counts":{"chandra":55,"lightOn":55,"surya":40},"usd":0.21423}
+{"suite":"v2","preset":"fast","counts":{"surya":150},"usd":0.05954}
+{"suite":"v2","preset":"quality","counts":{"chandra":150},"usd":0.14594}
+{"suite":"v2","preset":"economy","counts":{"indra":150},"usd":0.00942}
+{"suite":"published","preset":"auto","counts":{"surya":3,"chandra":32,"lightOn":1},"usd":0.19769}
+{"suite":"published","preset":"fast","counts":{"surya":36},"usd":0.04754}
+{"suite":"published","preset":"quality","counts":{"chandra":36},"usd":0.08155}
+{"suite":"published","preset":"economy","counts":{"indra":36},"usd":0.00516}

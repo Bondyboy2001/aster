@@ -1,0 +1,107 @@
+![page_number](910,33,925,46) 3
+
+![image](86,77,493,162) Quantum circuit diagram with angle embedding and RY/RX gates across 4 qubit lines.
+
+![caption](281,170,308,183) (a)
+
+![image](87,183,493,244) Quantum circuit diagram showing Feature Map and Ansatz layers with H, P, and RY gates for qubits q0 and q1.
+
+![caption](277,264,308,277) (b)
+
+![image](87,279,498,474) Quantum neural network architecture diagram with Input, Hidden, Quantum, and Output layers.
+
+![caption](281,464,308,477) (c)
+
+![caption](79,481,493,616) Fig. 2: Representation of quantum models: (a) The QNN-P architecture utilizes angle embedding for feature encoding, followed by $R_Y$ and $R_X$ rotation gates and entanglement operations, (b) The QNN-Q architecture employs a ZFeatureMap for data embedding and a RealAmplitudes ansatz to construct the quantum circuit, and (c) The QNN-H architecture comprises an input layer for classical feature encoding, a hidden layer, and a quantum layer that integrates a feature map and ansatz, culminating in an output layer for prediction.
+
+![formula](178,655,370,703) $$
+|\psi(\theta)\rangle = \prod_{i=1}^{n} U(\theta_i) |\psi_0\rangle.
+\quad (2)
+$$
+
+![text](79,714,493,746) To assess the model’s performance, we focus on maximizing key metrics which are formally defined as follows:
+
+![formula](174,772,494,820) $$
+\max_{\theta} \quad \text{Precision}(\hat{y}, y), \quad \text{Recall}(\hat{y}, y), \\
+\quad \text{F1\_Score}(\hat{y}, y), \quad \text{Accuracy}(\hat{y}, y).
+\quad (3)
+$$
+
+![text](79,822,493,948) The experiment systematically explores the capabilities of quantum and hybrid models by varying circuit complexity by modifying the feature maps, the depth of the ansatz, and the configuration of entangling gates. The quantum circuit design is hypothesized to affect model efficiency and accuracy, with feature maps encoding classical data and the ansatz representing the solution space through parameterized operations. The goal is to optimize performance by fine-tuning these elements.
+
+![formula](558,79,850,120) $$
+\text{Feature Map Configuration} = \sum_{i=1}^{n} \text{FM}(x_i; \phi_i),
+\quad (4)
+$$
+
+![formula](588,122,850,162) $$
+\text{Ansatz Configuration} = \prod_{k=1}^{r} U_k(\theta_k).
+\quad (5)
+$$
+
+![title](507,174,595,189) ## B. Ansatz
+
+![list](506,193,921,253)
+1) *RealAmplitudes*: The RealAmplitudes ansatz consists of alternating layers of single-qubit rotation and two-qubit (entangling) gates. Each qubit undergoes a rotation around the Y-axis:
+
+![formula](586,255,850,296) $$
+R_y(\theta) = \begin{bmatrix}
+\cos \theta/2 & -\sin \theta/2 \\
+\sin \theta/2 & \cos \theta/2
+\end{bmatrix}.
+\quad (6)
+$$
+
+![text](507,298,920,331) The entangling gates are typically controlled-NOT (CNOT) gates applied between pairs of qubits; they are defined as,
+
+![formula](586,333,850,359) $$
+CNOT_{i,j} = |0\rangle\langle 0| \otimes I + |1\rangle\langle 1| \otimes X
+\quad (7)
+$$
+
+![text](507,362,920,404) The overall ansatz $n$ qubits and $r$ repetitions, the ansatz can be defined as follows:
+
+![formula](527,407,850,457) $$
+U(\theta) = \prod_{k=1}^{r} \left( \bigotimes_{i=1}^{n} R_y(\theta_{i,k}) \right) \left( \prod_{(i,j) \in E} \text{CNOT}_{i,j} \right),
+\quad (8)
+$$
+
+![text](507,450,920,472) Where $E$ represents the set of qubit pairs for two-qubit gates.
+
+![list](506,475,921,510)
+2) *EfficientSU2 Ansatz*: ‘EfficientSU2’ circuit consists of layers of single-qubit operations that cover the SU(2) space with minimal parameters.
+
+![list](507,512,718,527)
+1) Single-Qubit Rotations: $R_y(\theta) R_z(\phi)$
+
+![list](507,529,921,553)
+2) Entangling Gates:- Commonly used CNOT gates to entangle between qubits: $CNOT_{i,i+1}$
+
+![text](507,555,717,577) The ansatz can be expressed as:
+
+![formula](505,579,930,644) $$
+U(\theta, \phi) = \prod_{k=1}^{r} \left( \bigotimes_{i=1}^{n} R_y(\theta_{i,k}, \phi_{i,k}) \right) \left( \prod_{(i,j) \in E} \text{some operation} \right).
+\quad (9)
+$$
+
+![text](507,646,920,679) The tensor product is used to apply each rotational gate independently to its corresponding circuit depth.
+
+![title](507,681,620,696) ## C. Feature Map
+
+![list](506,700,921,770)
+1) *ZFeatureMap*: It is defined as an alternative layer of Hadamard gates (H) and phase gate $P(2x_i)$ gates. The phase gate encodes classical input data into a quantum state by rotating each qubit around the Z-axis with angles proportional to $2x_i$ .
+
+![text](522,772,618,785) Quantum gates used:
+
+![list](507,787,718,812)
+1) Hadamard gate (H): $H = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$ .
+
+![list](507,814,718,840)
+2) Phase gate (P): $P(\theta) = \begin{bmatrix} 1 & 0 \\ 0 & e^{i\theta} \end{bmatrix}$ .
+
+![text](507,842,920,901) The overall equation can be written for $n$ qubits, $r$ repetitions, and the input vector $x_i$ as follows:
+
+![formula](578,903,850,953) $$
+\phi(x) = \prod_{k=1}^{r} \left( \bigotimes_{i=0}^{n-1} H \right) \left( \bigotimes_{i=0}^{n-1} P(2x_i) \right).
+\quad (10)
+$$

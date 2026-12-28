@@ -1,0 +1,257 @@
+/* One UI font, and Orchid's warm greys with a plum accent, always light.
+ * A serif is kept for the drawn notes only. */
+:root {
+  /* The inspector's rows (the choices, the page's tools, the documents):
+   * their height, the gap after their icon column, and how far they reach
+   * past the column's edge so their icons line up with its text. */
+  --row-h: 32px;
+  --row-gap: 12px;
+  --row-inset: 8px;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --font-notes: "STIX Two Text", "STIXGeneral", "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+  --bg: #fdfdfc;
+  --bg-alt: #f4f3f0;
+  /* The desk the sheet lies on, a shade under the inspector. */
+  --desk: #ecebe7;
+  --bg-hover: rgba(60, 45, 30, 0.05);
+  --bg-active: #e9e6e0;
+  --fg: #22201d;
+  --fg-muted: #6c675f;
+  --border: #e5e2dc;
+  --accent: #86306f;
+  --accent-soft: #f2e5ec;
+  --accent-strong: #722760;
+  --on-accent: #fff;
+  --danger: #b8283c;
+  --ok: #2f9a5b;
+  --warn: #8a6a1f;
+  --paper: #fdfdfb;
+  --shadow: rgba(0, 0, 0, 0.18);
+  --shadow-sheet: 0 1px 2px rgba(60, 45, 30, 0.08), 0 10px 28px rgba(60, 45, 30, 0.09);
+  --shadow-menu: 0 2px 6px rgba(60, 45, 30, 0.08), 0 14px 36px rgba(60, 45, 30, 0.16);
+  --code-bg: rgba(60, 45, 30, 0.065);
+  color-scheme: light;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  background: var(--bg-alt);
+  color: var(--fg);
+  font: 13px/1.4 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  /* A sideways swipe never goes back a page in the browser. */
+  overscroll-behavior-x: none;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.icon-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+.icon-button:active:not(:disabled) {
+  background: var(--bg-active);
+  color: var(--fg);
+}
+/* Something that went wrong: a failed page, a refused key. */
+.failed {
+  color: var(--danger);
+}
+
+/* Stop: the colour is the icon's, never a fill. */
+.icon-button.stop,
+.icon-button.stop:hover:not(:disabled),
+.icon-button.stop:active:not(:disabled) {
+  color: var(--danger);
+}
+.icon-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Buttons with words: a quiet choice, and plum words for a sheet's own
+ * action. Neither has a fill until pointed at. */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    filter 0.12s,
+    opacity 0.12s;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn.soft {
+  color: var(--accent);
+  font-weight: 600;
+}
+.btn.soft:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.btn.soft:active:not(:disabled) {
+  background: var(--bg-active);
+}
+
+/* A button with words in a dialog or form: quiet, on the panel's grey. */
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg-active);
+  color: var(--fg);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.text-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bg-active) 80%, var(--fg) 8%);
+}
+.text-button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.text-button.primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+.text-button.danger {
+  background: var(--danger);
+  color: var(--on-accent);
+}
+/* Red stays red under the pointer, a shade deeper (the grey hover above
+   would leave white words on light grey). */
+.text-button.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 84%, var(--fg));
+}
+.text-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Tooltips: a dark slip under the control after a short pause. The slip is
+   laid out on every control with a tip, and shows (gets its content) only
+   on hover or focus, so a variant never has to outrank the showing rule. */
+[data-tip]::after {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 40;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  font: 500 12px/1.4 var(--font-ui);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+[data-tip]:is(:hover:not(:disabled), :focus-visible)::after {
+  content: attr(data-tip);
+  animation: tip-in 0.12s 0.45s both;
+}
+/* At the window's edges the slip lines up with the control's outer side. */
+[data-tip].tip-start::after {
+  left: 0;
+  transform: none;
+}
+[data-tip].tip-end::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+/* A reason can be a sentence or two: it wraps. */
+[data-tip].tip-wrap::after {
+  width: max-content;
+  max-width: 280px;
+  white-space: normal;
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.field {
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px var(--font-ui);
+  outline: none;
+  min-width: 0;
+}
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 1.7px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

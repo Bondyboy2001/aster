@@ -1,0 +1,74 @@
+[package]
+name = "aster"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+description = "Turns PDF pages into markdown with LightOnOCR-3 on Modal, from a local web app."
+publish = false
+
+[build-dependencies]
+flate2 = "1"
+
+[dependencies]
+flate2 = "1"
+# The local web server: the JSON API, the event streams and the embedded UI.
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "tower-log"] }
+base64 = "0.23"
+blake3 = { version = "1.8", features = ["rayon"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+# OCR: pages rendered as images (png only) for the cloud model.
+image = { version = "0.25", default-features = false, features = ["png"] }
+# Reads a PDF's objects, to tell which pages changed without rendering them.
+# `rayon` parses the objects in parallel: most of an upload's wait otherwise.
+lopdf = { version = "0.48", default-features = false, features = ["rayon"] }
+# Making and freeing the millions of small objects a PDF parse involves is
+# most of an upload's cost; mimalloc does both faster than the system
+# allocator.
+mimalloc = { version = "0.1", default-features = false }
+mime_guess = "2.0"
+parking_lot = "0.13"
+# Renders PDF pages. The `pdfium_*` feature must match the pdfium release that
+# scripts/fetch-pdfium.sh pins; `thread_safe` serialises calls into pdfium.
+pdfium-render = { version = "0.9.4", default-features = false, features = ["pdfium_7881", "image_025", "thread_safe"] }
+percent-encoding = "2.3"
+# OCR: talks to the cloud model over HTTPS, streaming the reply. native-tls (the
+# system TLS library, Secure Transport on macOS) builds far faster here than
+# rustls, whose aws-lc-sys build script costs about 34 s of compilation.
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "stream", "json"] }
+# The built web UI (web/dist), compiled into the binary; see build.rs.
+rust-embed = { version = "8.5", features = ["interpolate-folder-path"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+# OCR: lets the user cancel a request that is in flight.
+tokio-util = { version = "0.7", features = ["io"] }
+tower-http = { version = "0.7", features = ["catch-panic"] }
+# Writes the web UI's copy of the API's types (src/wire.rs), so they can't drift.
+ts-rs = "12"
+
+tempfile = "3.27"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+# This crate's own debug info: line tables only (backtraces keep their file
+# and line), which is what makes an edit-and-test rebuild quicker.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+strip = true
+# A change to this crate recompiles only what it touched; dependencies are
+# never compiled incrementally, so they stay as fast as before.
+incremental = true
+# The crate in 64 pieces, not the 256 an incremental build makes by default:
+# an edit rebuilds in 1.6 s instead of 2.0 s (fewer files to carry over from
+# the last build), while 16 or 32 pieces recompile too much of it each time.
+codegen-units = 64

@@ -1,0 +1,11 @@
+dist/assets/libesm-Ce8vD5HX.css                           0.55 kB
+dist/assets/index-B8xvz8fM.css                           12.84 kB
+dist/assets/Benchmark-BcEB6N1t.css                       13.54 kB
+dist/assets/DocView-B3Iwq46j.css                         42.53 kB
+dist/assets/libesm-Bm-aS7ZN.js                           13.91 kB
+dist/assets/pdfjs-viewer-CWb2ZNq0.js                     21.88 kB
+dist/assets/Benchmark-BTrFUv1i.js                        41.67 kB
+dist/assets/index-CPNTmcQX.js                           110.33 kB
+dist/assets/pdf_viewer-BK8a0E_g.js                      170.37 kB
+dist/assets/DocView-B_OeeCRL.js                         410.34 kB
+dist/assets/pdf-DipdKTYB.js                             444.21 kB

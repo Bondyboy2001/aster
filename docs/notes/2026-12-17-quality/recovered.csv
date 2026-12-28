@@ -1,0 +1,817 @@
+engine,trial,page,category,evaluator,warnings
+indra,1,141,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,1,142,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,1,143,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,1,144,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,1,145,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Changed mathematical identifier | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,1,146,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,1,147,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,1,149,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Changed mathematical identifier | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,1,150,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,2,141,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,2,142,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,2,143,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,2,144,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,2,145,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Changed mathematical identifier | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,2,146,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,2,147,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,2,149,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Changed mathematical identifier | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,2,150,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,3,141,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,3,142,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,3,143,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,3,144,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,3,145,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Changed mathematical identifier | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,3,146,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,3,147,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,3,149,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Changed mathematical identifier | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+indra,3,150,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+lightOn,1,77,Matrices & integrals,Missing equation,Fewer equation steps than the PDF
+lightOn,1,111,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,112,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,113,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,114,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,116,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,117,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,118,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,119,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,121,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,122,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,123,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,124,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,1,141,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,1,142,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,1,143,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,1,144,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,1,145,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,1,146,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,1,147,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,1,148,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,1,149,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,1,150,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,111,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,112,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,113,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,114,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,116,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,117,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,118,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,119,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,121,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,122,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,123,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,124,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,2,141,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,142,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,143,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,144,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,145,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,146,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,147,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,148,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,149,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,2,150,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,77,Matrices & integrals,Missing equation,Fewer equation steps than the PDF
+lightOn,3,111,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,112,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,113,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,114,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,116,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,117,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,118,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,119,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,121,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,122,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,123,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,124,Figures,Unexpected table | Figure count,Figure caption without an image
+lightOn,3,141,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,142,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,143,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,144,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,145,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,146,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,147,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,148,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,149,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+lightOn,3,150,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+ocria,1,31,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,33,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,34,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,37,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,38,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,39,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,40,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,41,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,42,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,43,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,44,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,45,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,46,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,47,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,48,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,49,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,50,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,51,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,52,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,53,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,54,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,55,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,56,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,57,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,58,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,59,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,60,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,61,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,64,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,1,71,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,72,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,73,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,74,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,75,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,76,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,77,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,78,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,79,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,80,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,1,96,Tables,Table cell mismatch,Check merged table headers against PDF columns | Check numeric table cells against PDF
+ocria,1,97,Tables,Table cell mismatch,Table column count differs from PDF
+ocria,1,98,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,1,99,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,1,100,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,1,101,Tables,Table cell mismatch,Check merged table headers against PDF columns | Check numeric table cells against PDF
+ocria,1,102,Tables,Table cell mismatch,Table column count differs from PDF
+ocria,1,103,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,1,104,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,1,105,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,1,106,Tables,Table cell mismatch,Check merged table headers against PDF columns | Check numeric table cells against PDF
+ocria,1,107,Tables,Table cell mismatch,Table column count differs from PDF
+ocria,1,108,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,1,109,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,1,111,Figures,Figure count,Figure caption without an image
+ocria,1,112,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,1,113,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,1,114,Figures,Figure count,Figure caption without an image
+ocria,1,115,Figures,Figure count,Figure caption without an image
+ocria,1,116,Figures,Figure count,Figure caption without an image
+ocria,1,117,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,1,118,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,1,119,Figures,Figure count,Figure caption without an image
+ocria,1,120,Figures,Figure count,Figure caption without an image
+ocria,1,121,Figures,Figure count,Figure caption without an image
+ocria,1,122,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,1,123,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,1,124,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,1,125,Figures,Figure count,Figure caption without an image
+ocria,1,127,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,128,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,129,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,131,Mixed layout,Missing equation | Text differs | Reading order | Heading hierarchy | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,132,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,133,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,134,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,136,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,137,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,138,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,139,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,140,Mixed layout,Missing equation | Text differs | Reading order | Heading hierarchy | Table cell mismatch,Fewer equation steps than the PDF
+ocria,1,141,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Text differs,Possible unfenced pseudocode
+ocria,1,142,Degraded scans,Indentation or line breaks changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,1,143,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,1,144,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Text differs | Heading hierarchy,Possible unfenced pseudocode
+ocria,1,145,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,1,146,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Missing equation | Text differs,Possible unfenced pseudocode
+ocria,1,147,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Text differs | Heading hierarchy,Possible unfenced pseudocode
+ocria,1,148,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Missing equation | Text differs,Possible unfenced pseudocode
+ocria,1,149,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,1,150,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs | Heading hierarchy,Possible unfenced pseudocode
+ocria,2,31,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,33,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,34,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,37,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,38,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,39,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,40,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,41,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,42,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,43,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,44,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,45,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,46,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,47,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,48,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,49,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,50,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,51,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,52,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,53,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,54,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,55,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,56,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,57,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,58,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,59,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,60,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,61,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,64,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,2,71,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,72,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,73,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,74,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,75,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,76,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,77,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,78,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,79,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,80,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,2,96,Tables,Table cell mismatch,Check merged table headers against PDF columns | Check numeric table cells against PDF
+ocria,2,97,Tables,Table cell mismatch,Table column count differs from PDF
+ocria,2,98,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,2,99,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,2,100,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,2,101,Tables,Table cell mismatch,Check merged table headers against PDF columns | Check numeric table cells against PDF
+ocria,2,102,Tables,Table cell mismatch,Table column count differs from PDF
+ocria,2,103,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,2,104,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,2,105,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,2,106,Tables,Table cell mismatch,Check merged table headers against PDF columns | Check numeric table cells against PDF
+ocria,2,107,Tables,Table cell mismatch,Table column count differs from PDF
+ocria,2,108,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,2,109,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,2,111,Figures,Figure count,Figure caption without an image
+ocria,2,112,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,2,113,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,2,114,Figures,Figure count,Figure caption without an image
+ocria,2,115,Figures,Figure count,Figure caption without an image
+ocria,2,116,Figures,Figure count,Figure caption without an image
+ocria,2,117,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,2,118,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,2,119,Figures,Figure count,Figure caption without an image
+ocria,2,120,Figures,Figure count,Figure caption without an image
+ocria,2,121,Figures,Figure count,Figure caption without an image
+ocria,2,122,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,2,123,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,2,124,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,2,125,Figures,Figure count,Figure caption without an image
+ocria,2,127,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,128,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,129,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,131,Mixed layout,Missing equation | Text differs | Reading order | Heading hierarchy | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,132,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,133,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,134,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,136,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,137,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,138,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,139,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,140,Mixed layout,Missing equation | Text differs | Reading order | Heading hierarchy | Table cell mismatch,Fewer equation steps than the PDF
+ocria,2,141,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Text differs,Possible unfenced pseudocode
+ocria,2,142,Degraded scans,Indentation or line breaks changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,2,143,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,2,144,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Text differs | Heading hierarchy,Possible unfenced pseudocode
+ocria,2,145,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,2,146,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Missing equation | Text differs,Possible unfenced pseudocode
+ocria,2,147,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Text differs | Heading hierarchy,Possible unfenced pseudocode
+ocria,2,148,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Missing equation | Text differs,Possible unfenced pseudocode
+ocria,2,149,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,2,150,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs | Heading hierarchy,Possible unfenced pseudocode
+ocria,3,31,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,33,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,34,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,37,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,38,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,39,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,40,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,41,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,42,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,43,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,44,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,45,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,46,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,47,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,48,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,49,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,50,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,51,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,52,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,53,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,54,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,55,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,56,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,57,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,58,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,59,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,60,Derivations,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,61,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,64,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+ocria,3,71,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,72,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,73,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,74,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,75,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,76,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,77,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,78,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,79,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,80,Matrices & integrals,Missing equation | Extra text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes | Fewer equation steps than the PDF
+ocria,3,96,Tables,Table cell mismatch,Check merged table headers against PDF columns | Check numeric table cells against PDF
+ocria,3,97,Tables,Table cell mismatch,Table column count differs from PDF
+ocria,3,98,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,3,99,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,3,100,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,3,101,Tables,Table cell mismatch,Check merged table headers against PDF columns | Check numeric table cells against PDF
+ocria,3,102,Tables,Table cell mismatch,Table column count differs from PDF
+ocria,3,103,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,3,104,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,3,105,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,3,106,Tables,Table cell mismatch,Check merged table headers against PDF columns | Check numeric table cells against PDF
+ocria,3,107,Tables,Table cell mismatch,Table column count differs from PDF
+ocria,3,108,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,3,109,Tables,Table cell mismatch,Check merged table headers against PDF columns
+ocria,3,111,Figures,Figure count,Figure caption without an image
+ocria,3,112,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,3,113,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,3,114,Figures,Figure count,Figure caption without an image
+ocria,3,115,Figures,Figure count,Figure caption without an image
+ocria,3,116,Figures,Figure count,Figure caption without an image
+ocria,3,117,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,3,118,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,3,119,Figures,Figure count,Figure caption without an image
+ocria,3,120,Figures,Figure count,Figure caption without an image
+ocria,3,121,Figures,Figure count,Figure caption without an image
+ocria,3,122,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,3,123,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,3,124,Figures,Unexpected table | Figure count,Figure caption without an image
+ocria,3,125,Figures,Figure count,Figure caption without an image
+ocria,3,127,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,128,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,129,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,131,Mixed layout,Missing equation | Text differs | Reading order | Heading hierarchy | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,132,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,133,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,134,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,136,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,137,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,138,Mixed layout,Missing equation | Text differs | Reading order | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,139,Mixed layout,Missing equation | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,140,Mixed layout,Missing equation | Text differs | Reading order | Heading hierarchy | Table cell mismatch,Fewer equation steps than the PDF
+ocria,3,141,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Text differs,Possible unfenced pseudocode
+ocria,3,142,Degraded scans,Indentation or line breaks changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,3,143,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,3,144,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Text differs | Heading hierarchy,Possible unfenced pseudocode
+ocria,3,145,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,3,146,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Missing equation | Text differs,Possible unfenced pseudocode
+ocria,3,147,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Text differs | Heading hierarchy,Possible unfenced pseudocode
+ocria,3,148,Degraded scans,Indentation or line breaks changed | Code token changed | Missing code fence | Missing equation | Text differs,Possible unfenced pseudocode
+ocria,3,149,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs,Possible unfenced pseudocode
+ocria,3,150,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Missing equation | Extra text | Text differs | Heading hierarchy,Possible unfenced pseudocode
+oxr,1,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,61,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,62,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,64,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,65,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,67,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,68,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,69,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,70,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,1,141,Degraded scans,Code token changed | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,1,142,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,1,143,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,1,144,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,1,145,Degraded scans,Indentation or line breaks changed | Identifier changed | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,1,146,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,1,147,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,1,148,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+oxr,1,149,Degraded scans,Indentation or line breaks changed | Code token changed | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,1,150,Degraded scans,Split code block | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,2,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,61,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,62,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,64,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,65,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,67,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,68,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,69,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,70,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,2,141,Degraded scans,Code token changed | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,2,142,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,2,143,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,2,144,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,2,145,Degraded scans,Indentation or line breaks changed | Identifier changed | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,2,146,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,2,147,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,2,148,Degraded scans,Indentation or line breaks changed | Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+oxr,2,149,Degraded scans,Indentation or line breaks changed | Code token changed | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,2,150,Degraded scans,Split code block | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,3,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,61,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,62,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,64,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,65,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,67,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,68,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,69,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,70,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+oxr,3,141,Degraded scans,Code token changed | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,3,142,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,3,144,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,3,146,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,3,147,Degraded scans,Heading hierarchy,Numbered title and sections have the same heading level
+oxr,3,149,Degraded scans,Indentation or line breaks changed | Code token changed | Heading hierarchy,Numbered title and sections have the same heading level
+oxr,3,150,Degraded scans,Split code block | Heading hierarchy,Numbered title and sections have the same heading level
+paddle,1,31,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,33,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,34,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,35,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,38,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,39,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,40,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,41,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,42,Derivations,Text differs | Reading order | Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,43,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,44,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,45,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,46,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,47,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,48,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,49,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,50,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,61,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,62,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,64,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,65,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,67,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,68,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,69,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,70,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,71,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,1,72,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,1,73,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,74,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,75,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,76,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,1,77,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,1,78,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,80,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,1,141,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,1,142,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,1,143,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,1,144,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,1,145,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,1,146,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,1,147,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,1,148,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,1,149,Degraded scans,Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,1,150,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,31,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,33,Derivations,Text differs | Reading order | Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,34,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,35,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,38,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,39,Derivations,"Formula differs | Changed sign, exponent or number | Missing text | Text differs | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,2,40,Derivations,"Formula differs | Changed sign, exponent or number | Text differs | Reading order | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,2,41,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,42,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,43,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,44,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,45,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,46,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,47,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,48,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,49,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,50,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,61,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,62,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,64,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,65,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,67,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,68,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,69,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,70,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,71,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,2,72,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,2,73,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,74,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,75,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,76,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,77,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,2,78,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,80,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,2,141,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,142,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,143,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,144,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,145,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,146,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,147,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,148,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,149,Degraded scans,Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,2,150,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,31,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,32,Derivations,Text differs | Reading order | Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,33,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,34,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,35,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,38,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,39,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,40,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,41,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,42,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,43,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,44,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,45,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,46,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,47,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,48,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,49,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,50,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,60,Derivations,Text differs | Reading order | Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,61,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,62,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,64,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,65,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,67,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,68,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,69,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,70,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,71,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,3,72,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,3,73,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,74,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,75,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,76,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,77,Matrices & integrals,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+paddle,3,104,Tables,Text differs | Reading order | Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,130,Mixed layout,Text differs | Reading order | Heading hierarchy,Check title and subheadings against PDF font sizes
+paddle,3,141,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,142,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,143,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,144,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,145,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,146,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,147,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,148,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,149,Degraded scans,Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+paddle,3,150,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,1,31,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,33,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,34,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,35,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,38,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,39,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,40,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,41,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,42,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,43,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,44,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,45,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,46,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,47,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,48,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,49,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,50,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,61,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,62,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,64,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,65,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,67,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,68,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,69,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,70,Matrices & integrals,"Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+unlimited,1,71,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,72,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,73,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,74,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,75,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,76,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,77,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,78,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,79,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,80,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,101,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,102,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,106,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,107,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,110,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,123,Figures,Missing text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,1,141,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,1,142,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,1,143,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,1,144,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,1,145,Degraded scans,Code token changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level
+unlimited,1,146,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,1,147,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,1,148,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,1,149,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,1,150,Degraded scans,Identifier changed | Missing code fence,Possible unfenced pseudocode
+unlimited,2,31,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,33,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,34,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,35,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,38,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,39,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,40,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,41,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,42,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,43,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,44,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,45,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,46,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,47,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,48,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,49,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,50,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,61,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,62,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,64,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,65,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,67,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,68,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,69,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,70,Matrices & integrals,"Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+unlimited,2,71,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,72,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,73,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,74,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,75,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,76,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,77,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,78,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,79,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,80,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,101,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,102,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,106,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,107,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,110,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,118,Figures,Missing text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,123,Figures,Missing text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,2,141,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,2,142,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,2,143,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,2,144,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,2,145,Degraded scans,Code token changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level
+unlimited,2,146,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,2,147,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,2,148,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,2,149,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+unlimited,2,150,Degraded scans,Identifier changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,3,31,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,33,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,34,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,35,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,38,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,39,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,40,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,41,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,42,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,43,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,44,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,45,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,46,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,47,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,48,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,49,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,50,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,61,Matrices & integrals,Formula differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,62,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,64,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,65,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,67,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,68,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,69,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,70,Matrices & integrals,"Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+unlimited,3,71,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,72,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,73,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,74,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,75,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,76,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,77,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,78,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,79,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,80,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,101,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,102,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,106,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,107,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,110,Tables,Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,118,Figures,Missing text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,123,Figures,Missing text | Text differs | Heading hierarchy,Check title and subheadings against PDF font sizes
+unlimited,3,141,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,3,142,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,3,143,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,3,144,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,3,145,Degraded scans,Code token changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level
+unlimited,3,146,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,3,147,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,3,148,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+unlimited,3,149,Degraded scans,Indentation or line breaks changed | Missing code fence,Possible unfenced pseudocode
+unlimited,3,150,Degraded scans,Identifier changed | Missing code fence,Possible unfenced pseudocode
+xiaomi,1,31,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,33,Derivations,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+xiaomi,1,34,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,35,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,38,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,39,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,40,Derivations,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+xiaomi,1,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,69,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,1,141,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,1,142,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,1,143,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,1,144,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,1,145,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,1,146,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,1,147,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,1,148,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,1,149,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,1,150,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,31,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,2,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,2,33,Derivations,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+xiaomi,2,34,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,2,35,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,2,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,2,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,2,38,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,2,39,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,2,40,Derivations,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+xiaomi,2,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,2,141,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,142,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,143,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,144,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,145,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,146,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,147,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,148,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,149,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,2,150,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,31,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,32,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,33,Derivations,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+xiaomi,3,34,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,35,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,36,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,37,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,38,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,39,Derivations,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,40,Derivations,"Missing equation | Changed sign, exponent or number | Heading hierarchy",Check title and subheadings against PDF font sizes
+xiaomi,3,63,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,66,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,68,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,69,Matrices & integrals,Heading hierarchy,Check title and subheadings against PDF font sizes
+xiaomi,3,141,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,142,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,143,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,144,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,145,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,146,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,147,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,148,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,149,Degraded scans,Indentation or line breaks changed | Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode
+xiaomi,3,150,Degraded scans,Missing code fence | Heading hierarchy,Numbered title and sections have the same heading level | Possible unfenced pseudocode

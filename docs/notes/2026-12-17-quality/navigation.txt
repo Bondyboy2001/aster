@@ -1,0 +1,6 @@
+docs/notes/2026-12-17-quality/reader.jsonl
+pages  jumps  DOM_p50  DOM_p95  sequential_p50  locator_p50  original_three_p50
+  100     45     4.80    18.90            1.80        18.00               27.00
+  500     45     5.60    17.00            1.90        27.00               28.00
+ 1000     45    11.60    18.80            1.80        29.00               29.00
+  all    135     9.40    18.90            1.80        28.00               28.00
