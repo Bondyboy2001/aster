@@ -66,7 +66,6 @@ struct Job {
     /// Waiting, next one first.
     pending: VecDeque<u32>,
     schedule: Option<Schedule>,
-    parallel_workers: bool,
     /// Handed out by `take` and not yet finished.
     in_flight: Vec<u32>,
     done: Vec<u32>,
@@ -81,7 +80,6 @@ impl Job {
             doc: doc.to_string(),
             pending: VecDeque::new(),
             schedule: None,
-            parallel_workers: false,
             in_flight: Vec::new(),
             done: Vec::new(),
             failed: Vec::new(),
@@ -173,12 +171,6 @@ impl Queue {
         id
     }
 
-    pub fn allow_parallel_workers(&mut self, id: u32) {
-        if let Some(job) = self.jobs.iter_mut().find(|j| j.id == id) {
-            job.parallel_workers = true;
-        }
-    }
-
     pub fn set_preset(&mut self, id: u32, engine: Option<Engine>) {
         if let Some(job) = self.jobs.iter_mut().find(|j| j.id == id) {
             job.preset = engine;
@@ -196,11 +188,11 @@ impl Queue {
         self.jobs.iter().any(|j| j.has_work() && j.preset.is_some())
     }
 
-    pub fn next_job(&mut self) -> Option<(u32, Option<Engine>, bool)> {
+    pub fn next_job(&mut self) -> Option<(u32, Option<Engine>)> {
         self.jobs.retain(Job::has_work);
         let time = now();
         let job = self.jobs.iter().find(|j| j.ready(&self.model, time))?;
-        Some((job.id, job.preset, job.parallel_workers))
+        Some((job.id, job.preset))
     }
 
     /// The reader is looking at `page`: do it next, and this job first. Does
@@ -223,7 +215,7 @@ impl Queue {
     /// listed until the next call.
     #[cfg(test)]
     pub fn take(&mut self) -> Option<(u32, String, u32)> {
-        let (id, _, _) = self.next_job()?;
+        let (id, _) = self.next_job()?;
         self.take_from(id)
     }
 
@@ -341,7 +333,6 @@ impl Queue {
                 .map(|j| SavedJob {
                     id: j.id,
                     preset: j.preset,
-                    parallel_workers: j.parallel_workers,
                     schedule: j.schedule,
                     doc: j.doc.clone(),
                     pages: j.in_flight.iter().chain(&j.pending).copied().collect(),
@@ -377,7 +368,6 @@ impl Queue {
             }
             let mut job = Job::new(saved.id, &saved.doc);
             job.preset = saved.preset;
-            job.parallel_workers = saved.parallel_workers;
             job.schedule = saved.schedule;
             let mut seen = HashSet::with_capacity(saved.pages.len());
             for page in saved.pages {
@@ -418,8 +408,6 @@ struct SavedJob {
     preset: Option<Engine>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     schedule: Option<Schedule>,
-    #[serde(default, alias = "second_worker")]
-    parallel_workers: bool,
     id: u32,
     doc: String,
     pages: Vec<u32>,
@@ -446,7 +434,7 @@ mod tests {
         assert_eq!(q.take().unwrap().2, 3);
         q.save(&path(&dir)).unwrap();
         let mut restored = Queue::load(&path(&dir));
-        assert_eq!(restored.next_job(), Some((id, Some(Engine::Surya), false)));
+        assert_eq!(restored.next_job(), Some((id, Some(Engine::Surya))));
         assert_eq!(restored.take().unwrap().2, 3);
         restored.stop(id);
         assert!(!restored.has_preset());

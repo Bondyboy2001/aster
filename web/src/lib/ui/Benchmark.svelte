@@ -43,7 +43,7 @@
   let failedModel = $state("");
   let visible = $state(50);
   let samples = $derived(study?.samples.filter((s) => !category || s.category === category) ?? []);
-  let board = $derived(summarize(study?.trials ?? [], samples, weights, study?.cost).sort((a, b) => b.score - a.score));
+  let board = $derived(summarize(study?.trials ?? [], samples, weights).sort((a, b) => b.score - a.score));
   let current = $derived(board.find((r) => r.engine === model) ?? board[0]);
   let sample = $derived(samples.find((s) => s.page === page) ?? samples[0]);
   let active = $derived(current?.entries.find((e) => e.trial.trial === trial && e.sample.page === sample?.page));

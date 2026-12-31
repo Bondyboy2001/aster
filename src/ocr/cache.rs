@@ -33,7 +33,7 @@ const META_FILE: &str = "meta.json";
 /// text: `page.md` is never changed.
 const INDENT_FILE: &str = "indent.json";
 /// Raised when `indent` or `misread` corrects differently, so pages are measured again.
-const INDENT_VERSION: u32 = 2;
+const INDENT_VERSION: u32 = 3;
 /// The equations taken from another model's reading (`Equations`), kept the
 /// same way.
 const MATHS_FILE: &str = "maths.json";

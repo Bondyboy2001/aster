@@ -26,6 +26,12 @@ use super::indent::{Glyph, Layout};
 use crate::error::{ApiError, ApiResult};
 use crate::files::write_atomic;
 
+/// The pdfium library, from the repo root: `scripts/fetch-pdfium.sh` puts it there.
+#[cfg(target_os = "macos")]
+pub const LIBRARY: &str = "resources/pdfium/libpdfium.dylib";
+#[cfg(not(target_os = "macos"))]
+pub const LIBRARY: &str = "resources/pdfium/libpdfium.so";
+
 /// The longest side `render` accepts, in pixels.
 const MAX_SIDE: u32 = 16384;
 
@@ -580,12 +586,11 @@ mod tests {
     use std::time::Duration;
 
     fn fixture() -> PathBuf {
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("cloud/fixtures/maths-3p.pdf")
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/maths-3p.pdf")
     }
 
     fn pdfium() -> Pdf {
-        Pdf::bind(&Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/pdfium/libpdfium.dylib"))
-            .unwrap()
+        Pdf::bind(&Path::new(env!("CARGO_MANIFEST_DIR")).join(LIBRARY)).unwrap()
     }
 
     /// The fixture with a highlight annotation added to page 1.

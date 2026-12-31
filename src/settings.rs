@@ -197,20 +197,20 @@ mod tests {
     fn the_engine_is_kept_apart_from_the_folder() {
         let dir = tempfile::tempdir().unwrap();
         let s = Settings::new(dir.path().join("settings.json"), "/default/notes".into());
-        assert_eq!(s.get().engine, Engine::LightOn);
-        s.set_engine(Engine::Indra).unwrap();
-        assert_eq!(s.get().engine, Engine::Indra);
+        assert_eq!(s.get().engine, Engine::Surya);
+        s.set_engine(Engine::Chandra).unwrap();
+        assert_eq!(s.get().engine, Engine::Chandra);
         assert_eq!(s.get().output_dir, "/default/notes");
         // A folder change keeps the engine, whatever the body says.
         let out = dir.path().join("out");
         std::fs::create_dir(&out).unwrap();
         let saved = s.put(&out.display().to_string()).unwrap();
-        assert_eq!(saved.engine, Engine::Indra);
-        s.set_engine(Engine::LightOn).unwrap();
+        assert_eq!(saved.engine, Engine::Chandra);
+        s.set_engine(Engine::Mineru).unwrap();
         assert_eq!(s.get().output_dir, out.display().to_string());
-        // A file from before engines were chosen reads as LightOnOCR.
+        // A file from before engines were chosen reads as Surya.
         std::fs::write(dir.path().join("settings.json"), r#"{"outputDir": "/x"}"#).unwrap();
-        assert_eq!(s.get().engine, Engine::LightOn);
+        assert_eq!(s.get().engine, Engine::Surya);
     }
 
     #[test]

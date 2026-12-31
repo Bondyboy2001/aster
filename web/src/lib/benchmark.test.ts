@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { defaults, flagged, ranges, scores, summarize, type Reading, type Trial } from "./benchmark";
 const page: Reading = { page: 1, md: "sample", ms: 700, truncated: false, metrics: { code: 1, text: 1 }, issues: [] };
 const trial: Trial = {
-  engine: "paddle",
+  engine: "mineru",
   pages: [page],
   warmup: 2,
   elapsed: 3,
@@ -25,7 +25,6 @@ describe("benchmark", () => {
       [trial, { ...trial, trial: 2, pages: [bad] }],
       [{ page: 1, category: "Code", origin: "Manual", title: "Example", reference: "sample" }],
       defaults,
-      { paddle: 0.4 },
     );
     expect(r.score).toBe(0.5);
     expect(r.spread).toBe(0.5);
@@ -33,7 +32,6 @@ describe("benchmark", () => {
     expect(r.reviewed).toBe(0.5);
     expect(r.corrections).toBe(0);
     expect(r.ppm).toBe(60);
-    expect(r.cost).toBe(0.4);
   });
   it("deduplicates ranges and rejects excess reads", () => {
     expect(ranges("1,1–3,5", 8, 4)).toEqual([1, 2, 3, 5]);

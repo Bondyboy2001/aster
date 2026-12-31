@@ -48,8 +48,6 @@ export type Trial = {
 export type Study = {
   samples: Sample[];
   trials: Trial[];
-  cost?: Partial<Record<Engine, number>>;
-  costNote?: string;
   doc?: string;
 };
 export type Entry = { sample: Sample; trial: Trial; reading: Reading };
@@ -89,7 +87,7 @@ export function scores(rows: Reading[], weights: Weights) {
   return { metrics, score: total / denom };
 }
 
-export function summarize(trials: Trial[], samples: Sample[], weights: Weights, cost: Study["cost"]) {
+export function summarize(trials: Trial[], samples: Sample[], weights: Weights) {
   const refs = new Map(samples.map((s) => [s.page, s]));
   return [...new Set(trials.map((t) => t.engine))].map((engine) => {
     const runs = trials.filter((t) => t.engine === engine);
@@ -132,7 +130,6 @@ export function summarize(trials: Trial[], samples: Sample[], weights: Weights, 
       warmup: runs[0].warmup ?? NaN,
       ppm: (60 * pages.filter((p) => p.md).length) / durations.reduce((a, b) => a + b, 0),
       retries: runs.reduce((a, b) => a + b.retries, 0) / pages.length,
-      cost: cost?.[engine] ?? NaN,
     };
   });
 }

@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as tmp:
         doc = upload(url, "Review.pdf", pdf.tobytes())["id"]
         path = f"docs/{doc}/"
         for n in (1, 2):
-            api(path + "alternative", {"engine": "lightOn", "page": n}, "POST")
+            api(path + "alternative", {"engine": "mineru", "page": n}, "POST")
         api(path + "pages/2", {"md": "Manual $"}, "PUT")
     for f in (home / "fake/cache/pages").glob("*/*/page.md"):
         f.write_text("Original $")

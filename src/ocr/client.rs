@@ -1,4 +1,4 @@
-//! Talking to the OCR model: an OpenAI-compatible chat endpoint (vLLM on Modal).
+//! Talking to the OCR model: an OpenAI-compatible chat endpoint (vLLM).
 //!
 //! `Client::ocr` sends one page image and streams the markdown back token by
 //! token. It tries once: a page the network lost is the runner's to send
@@ -19,7 +19,7 @@ use tokio::time::Instant;
 use tokio_util::sync::CancellationToken;
 
 use super::config::Connection;
-use super::{MAX_TOKENS, PROMPT, datalab, unlimited, xiaomi};
+use super::{MAX_TOKENS, PROMPT, datalab, xiaomi};
 
 /// How long to wait at each stage of a request.
 #[derive(Debug, Clone, Copy)]
@@ -88,7 +88,7 @@ impl std::error::Error for ClientError {}
 
 impl ClientError {
     /// The key was refused or the address is wrong: nothing will work until
-    /// the connection changes.
+    /// that is put right.
     pub fn is_refusal(&self) -> bool {
         matches!(self, ClientError::Unauthorized | ClientError::NotFound)
     }
@@ -104,17 +104,16 @@ impl ClientError {
     }
 }
 
-/// The pause between health checks of a server on this Mac, which is up a
-/// second or so after it starts.
+/// The pause between health checks of a server on this computer.
 const LOCAL_HEALTH_PAUSE: Duration = Duration::from_millis(100);
-/// The pause between health checks of a cloud server. Modal holds a request
-/// while the container starts, then the adapter answers 503 until the model
-/// has loaded; a short pause starts the pages soon after it has.
-const CLOUD_HEALTH_PAUSE: Duration = Duration::from_millis(250);
-/// A model loads well within this; a cloud server still failing after it is
-/// broken rather than starting, so it is asked only every `CLOUD_SLOW_PAUSE`.
-const CLOUD_FAST_FOR: Duration = Duration::from_secs(180);
-const CLOUD_SLOW_PAUSE: Duration = Duration::from_secs(2);
+/// The pause between health checks of a server on another computer. MinerU's
+/// answers 503 until the model has loaded; a short pause starts the pages soon
+/// after it has.
+const REMOTE_HEALTH_PAUSE: Duration = Duration::from_millis(250);
+/// A model loads well within this; a server still failing after it is
+/// broken rather than starting, so it is asked only every `REMOTE_SLOW_PAUSE`.
+const REMOTE_FAST_FOR: Duration = Duration::from_secs(180);
+const REMOTE_SLOW_PAUSE: Duration = Duration::from_secs(2);
 
 /// The longest an error response's body is waited for.
 const ERROR_BODY: Duration = Duration::from_secs(10);
@@ -188,22 +187,6 @@ impl Client {
         format!("{base}/{path}")
     }
 
-    pub(super) fn is_modal(&self) -> bool {
-        reqwest::Url::parse(self.conn.url.trim()).is_ok_and(|url| {
-            url.scheme() == "https"
-                && url
-                    .domain()
-                    .is_some_and(|host| host.ends_with(".modal.run"))
-        })
-    }
-
-    fn is_local(&self) -> bool {
-        reqwest::Url::parse(self.conn.url.trim())
-            .ok()
-            .and_then(|u| u.host_str().map(str::to_owned))
-            .is_some_and(|h| h == "127.0.0.1" || h == "localhost" || h == "[::1]")
-    }
-
     fn authorized(&self, req: reqwest::RequestBuilder) -> reqwest::RequestBuilder {
         if self.conn.key.is_empty() {
             req
@@ -226,19 +209,17 @@ impl Client {
 
     /// Wait for a cold server to come up: `GET /health` (no key needed) until
     /// it answers 200, or the first-token allowance runs out. Redirects are
-    /// followed: Modal answers 303 to a request still waiting after 150 s.
-    /// Page requests must wait for this: Modal stops a starting container
-    /// whose request is dropped.
+    /// followed.
     pub async fn health(&self, cancel: &CancellationToken) -> Result<(), ClientError> {
         let start = Instant::now();
         let deadline = start + self.timeouts.first_token;
         loop {
-            let pause = if self.is_local() {
+            let pause = if self.conn.is_local() {
                 LOCAL_HEALTH_PAUSE
-            } else if start.elapsed() < CLOUD_FAST_FOR {
-                CLOUD_HEALTH_PAUSE
+            } else if start.elapsed() < REMOTE_FAST_FOR {
+                REMOTE_HEALTH_PAUSE
             } else {
-                CLOUD_SLOW_PAUSE
+                REMOTE_SLOW_PAUSE
             };
             let sent = guarded(self.http.get(self.at("health")).send(), deadline, cancel).await?;
             let err = match sent {
@@ -290,10 +271,9 @@ impl Client {
     }
 
     /// OCR one page image into `raw`, streaming tokens to `on_token`.
-    /// For Surya 2.5, Chandra 2, Xiaomi-OCR-0, and Unlimited-OCR-2 (which run
-    /// directly on vLLM/SGLang behind `adapter.py --proxy` without a Python
-    /// parser), sends each model's prompt/sampling, cuts off streaming
-    /// repetition loops, and retries once if cut short.
+    /// For Surya, Chandra and Xiaomi (which run on vLLM alone), sends each
+    /// model's prompt/sampling, cuts off streaming repetition loops, and
+    /// retries once if cut short.
     pub async fn ocr_into(
         &self,
         png: &[u8],
@@ -303,60 +283,37 @@ impl Client {
         cancel: &CancellationToken,
     ) -> Result<Finish, ClientError> {
         let image = encode_data_url(png);
-        if datalab::is_datalab(model) {
-            let opts = RequestOpts::datalab(model, self.temperature, datalab::TOP_P);
-            let finish = self
-                .stream_once(&image, model, opts, raw, on_token, cancel)
-                .await?;
-            if !finish.hit_max_tokens {
-                return Ok(finish);
-            }
-            self.record_retry();
-            raw.clear();
-            let retry = RequestOpts::datalab(
-                model,
-                self.temperature.max(0.0) + datalab::RETRY_TEMPERATURE,
-                datalab::RETRY_TOP_P,
-            );
-            return self
-                .stream_once(&image, model, retry, raw, on_token, cancel)
-                .await;
-        }
-        if model == xiaomi::MODEL {
-            let mut opts = RequestOpts::xiaomi(self.temperature, 0.0);
-            let finish = self
-                .stream_once(&image, model, opts, raw, on_token, cancel)
-                .await?;
-            if !finish.hit_max_tokens {
-                return Ok(finish);
-            }
-            self.record_retry();
-            raw.clear();
-            opts.presence_penalty = Some(xiaomi::RETRY_PRESENCE_PENALTY);
+        let warmth = self.temperature.max(0.0);
+        // How it is asked, and how it is asked once more when a reply loops or runs out of tokens.
+        let (opts, retry) = if datalab::is_datalab(model) {
+            (
+                RequestOpts::datalab(model, warmth, datalab::TOP_P),
+                RequestOpts::datalab(
+                    model,
+                    warmth + datalab::RETRY_TEMPERATURE,
+                    datalab::RETRY_TOP_P,
+                ),
+            )
+        } else if model == xiaomi::MODEL {
+            (
+                RequestOpts::xiaomi(warmth, 0.0),
+                RequestOpts::xiaomi(warmth, xiaomi::RETRY_PRESENCE_PENALTY),
+            )
+        } else {
+            let opts = RequestOpts::default_with(self.temperature);
             return self
                 .stream_once(&image, model, opts, raw, on_token, cancel)
                 .await;
+        };
+        let finish = self
+            .stream_once(&image, model, opts, raw, on_token, cancel)
+            .await?;
+        if !finish.hit_max_tokens {
+            return Ok(finish);
         }
-        if model == unlimited::MODEL {
-            let opts = RequestOpts::unlimited(self.temperature, None);
-            let finish = self
-                .stream_once(&image, model, opts, raw, on_token, cancel)
-                .await?;
-            if !finish.hit_max_tokens {
-                return Ok(finish);
-            }
-            self.record_retry();
-            raw.clear();
-            let retry = RequestOpts::unlimited(
-                self.temperature.max(0.0) + unlimited::RETRY_TEMPERATURE,
-                Some(unlimited::RETRY_TOP_P),
-            );
-            return self
-                .stream_once(&image, model, retry, raw, on_token, cancel)
-                .await;
-        }
-        let opts = RequestOpts::default_with(model, self.temperature);
-        self.stream_once(&image, model, opts, raw, on_token, cancel)
+        self.record_retry();
+        raw.clear();
+        self.stream_once(&image, model, retry, raw, on_token, cancel)
             .await
     }
 
@@ -480,7 +437,6 @@ impl Client {
         match code {
             200..=299 => Ok(resp),
             401 | 403 => Err(ClientError::Unauthorized),
-            404 => Err(ClientError::NotFound),
             _ => {
                 let wait = Instant::now() + self.timeouts.idle.min(ERROR_BODY);
                 let text = match guarded(resp.text(), deadline.min(wait), cancel).await {
@@ -489,6 +445,9 @@ impl Client {
                     Ok(Err(_)) | Err(_) => String::new(),
                 };
                 let text: String = text.trim().chars().take(300).collect();
+                if code == 404 {
+                    return Err(ClientError::NotFound);
+                }
                 if code == 408 && std::env::var_os("ASTER_BENCH_TRACE").is_some() {
                     crate::log!(
                         "benchmark 408 missing_input={}",
@@ -523,17 +482,16 @@ struct RequestOpts {
 }
 
 impl RequestOpts {
-    fn default_with(model: &str, temperature: f32) -> Self {
-        let prompt = super::page_prompt(model);
+    fn default_with(temperature: f32) -> Self {
         Self {
-            prompt,
+            prompt: PROMPT,
             max_tokens: MAX_TOKENS,
             temperature: if temperature > 0.0 { temperature } else { 0.0 },
             top_p: (temperature > 0.0).then_some(TOP_P),
             stop: None,
             presence_penalty: None,
             disable_thinking: false,
-            loop_detect: prompt != PROMPT,
+            loop_detect: false,
         }
     }
 
@@ -567,19 +525,6 @@ impl RequestOpts {
             loop_detect: true,
         }
     }
-
-    fn unlimited(temperature: f32, top_p: Option<f32>) -> Self {
-        Self {
-            prompt: unlimited::PROMPT,
-            max_tokens: unlimited::MAX_TOKENS,
-            temperature: temperature.max(0.0),
-            top_p,
-            stop: None,
-            presence_penalty: None,
-            disable_thinking: false,
-            loop_detect: true,
-        }
-    }
 }
 
 struct Temperature(f32);
@@ -597,7 +542,7 @@ impl Serialize for Temperature {
 #[derive(Serialize)]
 struct ChatRequest<'a> {
     model: &'a str,
-    messages: [ChatMessage<'a>; 1],
+    messages: Vec<ChatMessage<'a>>,
     max_tokens: u32,
     temperature: Temperature,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -615,7 +560,7 @@ struct ChatRequest<'a> {
 #[derive(Serialize)]
 struct ChatMessage<'a> {
     role: &'static str,
-    content: [ContentPart<'a>; 2],
+    content: Vec<ContentPart<'a>>,
 }
 
 #[derive(Serialize)]
@@ -641,16 +586,15 @@ struct ThinkingKwargs {
 }
 
 fn build_request_body<'a>(image: &'a str, model: &'a str, opts: RequestOpts) -> ChatRequest<'a> {
+    let page = ContentPart::ImageUrl {
+        image_url: ImageUrl { url: image },
+    };
+    let prompt = ContentPart::Text { text: opts.prompt };
     ChatRequest {
         model,
-        messages: [ChatMessage {
+        messages: vec![ChatMessage {
             role: "user",
-            content: [
-                ContentPart::ImageUrl {
-                    image_url: ImageUrl { url: image },
-                },
-                ContentPart::Text { text: opts.prompt },
-            ],
+            content: vec![page, prompt],
         }],
         max_tokens: opts.max_tokens,
         temperature: Temperature(opts.temperature),
@@ -676,7 +620,7 @@ const LOOP_SCALING: f64 = 3.0;
 
 /// Byte offset where a repetition loop at the end of `text` begins (after its
 /// first round), or `None` when `text` doesn't end in a loop.
-/// Same rule as Datalab/Xiaomi's `detect_repeat_token` (`cloud/adapter.py`).
+/// Same rule as Datalab/Xiaomi's `detect_repeat_token` (`models/adapter.py`).
 pub(crate) fn loop_start(text: &str) -> Option<usize> {
     let bytes = text.as_bytes();
     if bytes.len() < LOOP_SPAN {
@@ -1020,7 +964,7 @@ mod tests {
         )
     }
 
-    const MODEL: &str = "lightonai/LightOnOCR-3-4B";
+    const MODEL: &str = "opendatalab/MinerU2.5-Pro-2605-1.2B";
 
     fn quick() -> Timeouts {
         Timeouts {
@@ -1514,7 +1458,6 @@ mod tests {
 
     #[tokio::test]
     async fn health_follows_redirects() {
-        // Modal answers 303 to a request still waiting after 150 s.
         let fake = Fake::start(|n, s| {
             if n == 0 {
                 s.write_all(
@@ -1617,26 +1560,6 @@ mod tests {
         let second: serde_json::Value = serde_json::from_str(&reqs[1].body).unwrap();
         assert!((second["temperature"].as_f64().unwrap() - 0.2).abs() < 1e-6);
         assert!((second["top_p"].as_f64().unwrap() - 0.95).abs() < 1e-6);
-    }
-
-    #[tokio::test]
-    async fn whole_page_models_use_their_own_prompts() {
-        use crate::engine::Engine;
-        for (engine, expected) in [
-            (Engine::Glm, "Text Recognition:"),
-            (Engine::Nanonets, "Transcribe this page"),
-        ] {
-            let fake = Fake::start(ok_script());
-            let model = engine.spec().model;
-            client(&fake.url, quick())
-                .ocr(b"png", model, |_| {}, &CancellationToken::new())
-                .await
-                .unwrap();
-            let body = request_json(&fake);
-            assert_eq!(body["model"], model);
-            let prompt = body["messages"][0]["content"][1]["text"].as_str().unwrap();
-            assert!(prompt.starts_with(expected));
-        }
     }
 
     #[tokio::test]

@@ -108,11 +108,11 @@ describe("saved conversions across models", () => {
   it("shows a document's saved progress and model even when another engine is active", () => {
     const doc = { running: false, done: 0, pages: 41, conversions: [{ engine: "chandra" as const, done: 41 }] };
     expect(docState(doc)).toBe("done");
-    expect(docDisplay(doc, "lightOn")).toEqual({ done: 41, total: 41, engine: "chandra" });
-    expect(docDisplay({ ...doc, done: 5, conversions: [{ engine: "lightOn", done: 5 }, { engine: "chandra", done: 41 }] }, "lightOn")).toEqual({
+    expect(docDisplay(doc, "surya")).toEqual({ done: 41, total: 41, engine: "chandra" });
+    expect(docDisplay({ ...doc, done: 5, conversions: [{ engine: "surya", done: 5 }, { engine: "chandra", done: 41 }] }, "surya")).toEqual({
       done: 5,
       total: 41,
-      engine: "lightOn",
+      engine: "surya",
     });
   });
 });

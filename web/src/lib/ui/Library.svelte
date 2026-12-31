@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
   import { errorMessage, type Schedule, type StorageStats } from "../api";
-  import { estimate, usd } from "../cost";
   import type { OcrApp } from "../state/ocr.svelte";
   import Dataset from "./Dataset.svelte";
 
@@ -20,7 +19,6 @@
   const eligible = $derived(app.docs.filter((d) => !d.running && d.pages > d.done));
   const chosen = $derived(eligible.filter((d) => picks.includes(d.id)));
   const total = $derived(chosen.reduce((sum, d) => sum + d.pages - d.done, 0));
-  const amount = $derived(app.engine ? chosen.reduce((sum, d) => sum + estimate(app.engine!.id, d.pages - d.done, null).session, 0) : 0);
   const size = (n: number) => (n >= 1048576 ? (n / 1048576).toFixed(2) + " MiB" : n >= 1024 ? (n / 1024).toFixed(1) + " KiB" : n + " B");
   function stop() {
     clearInterval(timer);
@@ -161,7 +159,7 @@
       </div>
       <p>Leave the time blank to start now. Scheduled jobs wait for Aster and the selected model. The browser can close.</p>
       <div class="line">
-        <span class="grow">{app.engine?.label} · {total} pages · ≈ {usd(amount)} on Modal</span><button
+        <span class="grow">{app.engine?.label} · {total} pages</span><button
           class="primary"
           disabled={busy || !total || !app.engine?.connected}
           onclick={submit}

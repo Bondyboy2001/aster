@@ -1,4 +1,4 @@
-//! Points the runner at the chosen Modal engine.
+//! Points the runner at the chosen engine.
 
 use std::path::PathBuf;
 
@@ -10,14 +10,14 @@ use crate::ocr::Ocr;
 use crate::ocr::config::{self, Connection};
 
 pub struct Engines {
-    /// Where the cloud engines' connection files are.
+    /// Where the engines' connection files are.
     dir: PathBuf,
     /// The engine selected last.
     current: Mutex<Engine>,
 }
 
 impl Engines {
-    /// The cloud engines' connection files in `connections`.
+    /// The engines' connection files in `connections`.
     pub fn new(connections: PathBuf) -> Engines {
         Engines {
             dir: connections,
@@ -29,7 +29,7 @@ impl Engines {
     pub fn select(&self, ocr: &Ocr, engine: Engine) {
         let spec = engine.spec();
         let conn = config::load(&self.dir.join(spec.file));
-        ocr.use_connection(spec.model.into(), conn, spec.dispatch_limit());
+        ocr.use_connection(spec.model.into(), conn, spec.in_flight);
         *self.current.lock() = engine;
     }
 
@@ -59,7 +59,7 @@ impl Engines {
             url: url.to_string(),
             key: key.trim().to_string(),
         };
-        ocr.connect(spec.model, conn.clone(), spec.dispatch_limit())
+        ocr.connect(spec.model, conn.clone(), spec.in_flight)
             .await?;
         config::save(&path, &conn)
     }

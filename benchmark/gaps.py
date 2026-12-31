@@ -123,7 +123,7 @@ def probe(row):
 
 def export_probe():
     with tempfile.TemporaryDirectory() as tmp, server(Path(tmp)) as url:
-        doc = upload(url, "Probe.pdf", Path("cloud/fixtures/maths-3p.pdf").read_bytes())
+        doc = upload(url, "Probe.pdf", Path("fixtures/maths-3p.pdf").read_bytes())
 
         def api(path, body=None, method="POST"):
             req = urllib.request.Request(
@@ -137,7 +137,7 @@ def export_probe():
 
         for n in (1, 2, 3):
             api("/alternative", {"page": n, "engine": "chandra"})
-            api("/choices", {"page": n, "engine": "chandra", "base": "lightOn"}, "PUT")
+            api("/choices", {"page": n, "engine": "chandra", "base": "mineru"}, "PUT")
             api(
                 f"/pages/{n}",
                 {"md": f"Running header\n\nBody {n}\n\nRunning footer"},

@@ -1,7 +1,8 @@
 //! The engines that read pages.
 //!
-//! Each engine runs on Modal and answers the same OCR API. Its connection
-//! file is written by `sh cloud/deploy.sh <engine>` or the Connect form.
+//! They run on a computer with an NVIDIA card: `scripts/setup-ocr-local.sh`
+//! sets them up and writes their connection files. The Connect form can point
+//! one at a server elsewhere.
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -10,17 +11,10 @@ use ts_rs::TS;
 #[serde(rename_all = "camelCase")]
 pub enum Engine {
     #[default]
-    LightOn,
-    Oxr,
     Surya,
     Chandra,
     Xiaomi,
-    Unlimited,
-    Paddle,
-    Ocria,
-    Glm,
-    Nanonets,
-    Indra,
+    Mineru,
 }
 
 /// What the UI knows about an engine (for the Model menu).
@@ -57,32 +51,11 @@ pub struct Spec {
     pub read_again: bool,
 }
 
-pub const ENGINES: [Spec; 11] = [
-    Spec {
-        id: Engine::LightOn,
-        label: "LightOnOCR",
-        about: "LightOnOCR runs on Modal and reads maths well.",
-        model: "lightonai/LightOnOCR-3-4B",
-        note_label: "lighton-3-4b",
-        // `--max-num-seqs` in cloud/modal_ocr.py.
-        in_flight: 32,
-        file: "ocr.json",
-        read_again: true,
-    },
-    Spec {
-        id: Engine::Oxr,
-        label: "OXR",
-        about: "OXR runs on Modal too: a small model that reads a page block by block, fast.",
-        model: "SoMarkAI/OXR-1.0",
-        note_label: "oxr-1.0",
-        in_flight: 16,
-        file: "oxr.json",
-        read_again: true,
-    },
+pub const ENGINES: [Spec; 4] = [
     Spec {
         id: Engine::Surya,
         label: "Surya",
-        about: "Surya (Datalab) runs on Modal and reads a whole page at once: small and fast.",
+        about: "The best choice for most books: fast, and accurate on text, code and maths.",
         model: "datalab-to/surya-ocr-2.5",
         note_label: "surya-ocr-2.5",
         in_flight: 32,
@@ -92,7 +65,7 @@ pub const ENGINES: [Spec; 11] = [
     Spec {
         id: Engine::Chandra,
         label: "Chandra",
-        about: "Recommended for quality. Chandra led both OCR studies, including textbook code.",
+        about: "The most accurate, above all on scanned maths. Slower than Surya.",
         model: "datalab-to/chandra-ocr-2",
         note_label: "chandra-ocr-2",
         in_flight: 32,
@@ -102,7 +75,7 @@ pub const ENGINES: [Spec; 11] = [
     Spec {
         id: Engine::Xiaomi,
         label: "Xiaomi",
-        about: "Xiaomi runs on Modal too: a small model that reads a whole page into markdown, but finds no figures.",
+        about: "A small model that reads a whole page into markdown, but finds no figures.",
         model: "xiaomi-research/Xiaomi-OCR-0",
         note_label: "xiaomi-ocr-0",
         in_flight: 32,
@@ -110,63 +83,13 @@ pub const ENGINES: [Spec; 11] = [
         read_again: true,
     },
     Spec {
-        id: Engine::Unlimited,
-        label: "Unlimited-OCR-2",
-        about: "Unlimited-OCR-2 (Baidu) runs on Modal: a 3B model that reads a whole page into layout blocks, figures included.",
-        model: "baidu/Unlimited-OCR-2",
-        note_label: "unlimited-ocr-2",
-        in_flight: 16,
-        file: "unlimited.json",
-        read_again: true,
-    },
-    Spec {
-        id: Engine::Paddle,
-        label: "PaddleOCR-VL",
-        about: "PaddleOCR-VL-1.8 (Baidu) runs on Modal: a 0.9B model with PP-DocLayoutV4 layout analysis, figures included.",
-        model: "PaddlePaddle/PaddleOCR-VL-1.8",
-        note_label: "paddleocr-vl-1.8",
-        in_flight: 16,
-        file: "paddle.json",
-        read_again: true,
-    },
-    Spec {
-        id: Engine::Ocria,
-        label: "OCRia-nano",
-        about: "OCRia-nano runs on Modal CPU. It reads tables and layout well and is rough on maths.",
-        model: "llamaindex/OCRia-nano",
-        note_label: "ocria-nano-1.5.2",
-        in_flight: 4,
-        file: "ocria.json",
-        read_again: false,
-    },
-    Spec {
-        id: Engine::Glm,
-        label: "GLM-OCR",
-        about: "A compact 0.9B model for text recognition. Reads the whole page without separate layout detection.",
-        model: "zai-org/GLM-OCR",
-        note_label: "glm-ocr",
-        in_flight: 16,
-        file: "glm.json",
-        read_again: true,
-    },
-    Spec {
-        id: Engine::Nanonets,
-        label: "Nanonets-OCR-s",
-        about: "Reads pages into Markdown with LaTeX equations and HTML tables. Describes images instead of cropping them.",
-        model: "nanonets/Nanonets-OCR-s",
-        note_label: "nanonets-ocr-s",
-        in_flight: 1,
-        file: "nanonets.json",
-        read_again: true,
-    },
-    Spec {
-        id: Engine::Indra,
-        label: "Indra",
-        about: "Indra runs on Modal CPU and reads handwriting and multilingual text.",
-        model: "datalab-to/indra-ocr",
-        note_label: "indra-ocr-1.2.0",
-        in_flight: 4,
-        file: "indra.json",
+        id: Engine::Mineru,
+        label: "MinerU",
+        about: "MinerU2.5-Pro finds each part of a page, then reads it. Strong on dense formulas.",
+        model: "opendatalab/MinerU2.5-Pro-2605-1.2B",
+        note_label: "mineru2.5-pro-2605",
+        in_flight: 32,
+        file: "mineru.json",
         read_again: false,
     },
 ];
@@ -192,15 +115,7 @@ impl Engine {
 }
 
 impl Spec {
-    /// Queue one upload behind the CPU process pool or the serialized
-    /// Nanonets generator so a free worker need not wait for a round trip.
-    pub fn dispatch_limit(&self) -> usize {
-        match self.id {
-            Engine::Indra | Engine::Ocria | Engine::Nanonets => self.in_flight + 1,
-            _ => self.in_flight,
-        }
-    }
-
+    /// What the UI is told, given whether the engine is connected.
     pub fn info(&self, connected: bool) -> EngineInfo {
         EngineInfo {
             id: self.id,
@@ -217,69 +132,19 @@ mod tests {
     use super::*;
 
     #[test]
-    fn only_serial_and_cpu_workers_queue_an_extra_page() {
-        for spec in ENGINES {
-            let expected = match spec.id {
-                Engine::Indra | Engine::Ocria => 5,
-                Engine::Nanonets => 2,
-                _ => spec.in_flight,
-            };
-            assert_eq!(spec.dispatch_limit(), expected);
-        }
-    }
-
-    /// The Modal app, the adapter it runs (if any) and what `deploy.sh`
-    /// names for each cloud engine, which must agree with its row.
-    fn sources(engine: Engine) -> (&'static str, Option<&'static str>) {
-        match engine {
-            Engine::LightOn => (include_str!("../cloud/modal_ocr.py"), None),
-            Engine::Oxr => (
-                include_str!("../cloud/modal_oxr.py"),
-                Some(include_str!("../cloud/oxr_server.py")),
-            ),
-            Engine::Surya => (include_str!("../cloud/modal_surya.py"), None),
-            Engine::Chandra => (include_str!("../cloud/modal_chandra.py"), None),
-            Engine::Xiaomi => (include_str!("../cloud/modal_xiaomi.py"), None),
-            Engine::Unlimited => (include_str!("../cloud/modal_unlimited.py"), None),
-            Engine::Paddle => (
-                include_str!("../cloud/modal_paddle.py"),
-                Some(include_str!("../cloud/paddle_server.py")),
-            ),
-            Engine::Ocria => (include_str!("../cloud/modal_ocria.py"), None),
-            Engine::Glm => (include_str!("../cloud/modal_glm.py"), None),
-            Engine::Nanonets => (include_str!("../cloud/modal_nanonets.py"), None),
-            Engine::Indra => (include_str!("../cloud/modal_indra.py"), None),
-        }
-    }
-
-    #[test]
     fn the_app_and_the_servers_agree() {
-        const DEPLOY: &str = include_str!("../cloud/deploy.sh");
+        let pins: serde_json::Value =
+            serde_json::from_str(include_str!("../models/pins.json")).unwrap();
+        assert_eq!(pins.as_object().unwrap().len(), ENGINES.len());
         for spec in &ENGINES {
-            let (app, server) = sources(spec.id);
-            let model = format!("MODEL = \"{}\"", spec.model);
-            assert!(app.contains(&model), "{:?}: {model}", spec.id);
-            if let Some(server) = server {
-                assert!(server.contains(&model), "{:?}: adapter {model}", spec.id);
-            }
-            let file = spec.file;
-            let pages = match spec.id {
-                Engine::LightOn => format!("\"--max-num-seqs\", \"{}\"", spec.in_flight),
-                _ => format!("PAGES = {}\n", spec.in_flight),
-            };
-            assert!(app.contains(&pages), "{:?}: {pages}", spec.id);
-            assert!(
-                DEPLOY.contains(&format!("MODEL=\"{}\"", spec.model)),
-                "{:?}: deploy.sh's model",
-                spec.id
-            );
-            let conf = if spec.id == Engine::LightOn {
-                "CONF=\"$KEY_CONF\"".to_string()
-            } else {
-                format!("CONF=\"$CONF_DIR/{file}\"")
-            };
-            assert!(DEPLOY.contains(&conf), "{:?}: {conf}", spec.id);
+            let id = serde_json::to_value(spec.id).unwrap();
+            let pin = &pins[id.as_str().unwrap()];
+            assert_eq!(pin["MODEL"], spec.model);
+            assert_eq!(pin["FILE"], spec.file);
         }
+        let model = format!("MODEL = \"{}\"", Engine::Mineru.spec().model);
+        assert!(include_str!("../models/mineru_server.py").contains(&model));
+        assert_eq!(crate::ocr::xiaomi::MODEL, Engine::Xiaomi.spec().model);
         assert_eq!(crate::ocr::datalab::SURYA_MODEL, Engine::Surya.spec().model);
         assert_eq!(
             crate::ocr::datalab::CHANDRA_MODEL,
@@ -297,13 +162,11 @@ mod tests {
 
     #[test]
     fn engines_go_to_the_ui_by_their_api_names() {
-        let json = serde_json::to_value(Engine::LightOn.spec().info(true)).unwrap();
-        assert_eq!(json["id"], "lightOn");
-        assert_eq!(json["label"], "LightOnOCR");
-        assert_eq!(json["readAgain"], true);
+        let json = serde_json::to_value(Engine::Mineru.spec().info(true)).unwrap();
+        assert_eq!(json["id"], "mineru");
+        assert_eq!(json["label"], "MinerU");
+        assert_eq!(json["readAgain"], false);
         assert_eq!(json["connected"], true);
         assert!(json.get("model").is_none());
-        assert_eq!(serde_json::to_value(Engine::Ocria).unwrap(), "ocria");
-        assert_eq!(serde_json::to_value(Engine::Indra).unwrap(), "indra");
     }
 }

@@ -1,0 +1,26 @@
+{
+  "surya": {
+    "PORT": 8183,
+    "FILE": "surya.json",
+    "MODEL": "datalab-to/surya-ocr-2.5",
+    "MODEL_REVISION": "4b3f4752bd4d40680afdf756f8fced3b3b55e714"
+  },
+  "chandra": {
+    "PORT": 8185,
+    "FILE": "chandra.json",
+    "MODEL": "datalab-to/chandra-ocr-2",
+    "MODEL_REVISION": "9f4aae71e1d68e40f99af49362db6c8ad3c6d551"
+  },
+  "xiaomi": {
+    "PORT": 8191,
+    "FILE": "xiaomi.json",
+    "MODEL": "xiaomi-research/Xiaomi-OCR-0",
+    "MODEL_REVISION": "bbd8cf8d21f256b3644b44cb860f3a7cecb93c30"
+  },
+  "mineru": {
+    "PORT": 8215,
+    "FILE": "mineru.json",
+    "MODEL": "opendatalab/MinerU2.5-Pro-2605-1.2B",
+    "MODEL_REVISION": "08aaea840498d49ce16247b6263196cf02814885"
+  }
+}

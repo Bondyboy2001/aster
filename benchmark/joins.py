@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory() as tmp, server(Path(tmp)) as url:
             send(
                 api,
                 "/choices",
-                {"page": page, "engine": "chandra", "base": "lightOn"},
+                {"page": page, "engine": "chandra", "base": "mineru"},
                 "PUT",
             )
     print("engine,candidates,original_tree_matches,export_tree_matches")

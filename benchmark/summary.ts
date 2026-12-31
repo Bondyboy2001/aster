@@ -3,10 +3,10 @@ import { defaults, summarize, type Study } from "../web/src/lib/benchmark";
 
 const folder = (process.env.ASTER_HOME ?? process.env.HOME + "/Library/Application Support/aster") + "/benchmark/v2";
 const study: Study = await Bun.file(folder + "/study.json").json();
-const records = summarize(study.trials, study.samples, defaults, study.cost).sort((a, b) => b.score - a.score);
+const records = summarize(study.trials, study.samples, defaults).sort((a, b) => b.score - a.score);
 const pct = (v: number) => (Number.isFinite(v) ? (100 * v).toFixed(2) : "");
 const lines = [
-  "engine,score,sd,math,code,text,layout,tables_and_figures,markdown,review_percent,failed,truncated,retries,median_s,first_warmup_s,pages_per_min,usd_per_1000",
+  "engine,score,sd,math,code,text,layout,tables_and_figures,markdown,review_percent,failed,truncated,retries,median_s,first_warmup_s,pages_per_min",
 ];
 for (const r of records) {
   lines.push(
@@ -22,7 +22,6 @@ for (const r of records) {
       r.median.toFixed(2),
       r.warmup.toFixed(2),
       r.ppm.toFixed(2),
-      Number.isFinite(r.cost) ? r.cost.toFixed(3) : "",
     ].join(","),
   );
 }

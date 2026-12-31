@@ -1,5 +1,5 @@
-"""Tests for `adapter.py`, the part the cloud adapters share, so a change to
-it is caught here rather than on a Modal redeploy. Run by `check.sh` with
+"""Tests for `adapter.py`, the part the model servers share, so a change to
+it is caught here rather than on a running model. Run by `check.sh` with
 the adapter's own dependencies only:
 
     uv run --no-project --python 3.12 --with fastapi --with httpx \
@@ -338,35 +338,3 @@ def test_a_quick_page_gets_no_keepalive():
         return [], False
 
     assert ": keepalive" not in body(adapter.reply("org/model", quick, every=0.05))
-
-
-def test_proxy_requires_auth_and_blocks_dev_endpoints():
-    client = TestClient(adapter.proxy("org/model", url="http://127.0.0.1:1"))
-    assert client.get("/v1/models").status_code == 401
-    assert client.get("/v1/models", headers=AUTH).json() == {
-        "object": "list",
-        "data": [{"id": "org/model", "object": "model"}],
-    }
-    assert client.post("/sleep").status_code == 404
-    assert client.post("/wake_up").status_code == 404
-
-
-def test_proxy_merges_extra_body_when_configured():
-    seen = []
-
-    def handler(request: httpx.Request):
-        seen.append(json.loads(request.content))
-        return httpx.Response(200, content=b"data: [DONE]\n\n", headers={"content-type": "text/event-stream"})
-
-    proxy_app = adapter.proxy("org/model", url="http://upstream/v1", extra_body={"skip_special_tokens": False})
-    # Replace the internal AsyncClient transport with MockTransport.
-    for route in proxy_app.routes:
-        if getattr(route, "path", None) == "/v1/chat/completions":
-            stream_http = route.endpoint.__closure__[1].cell_contents
-            stream_http._transport = httpx.MockTransport(handler)
-            break
-
-    client = TestClient(proxy_app)
-    r = client.post("/v1/chat/completions", headers=AUTH, json={"model": "org/model", "stream": True})
-    assert r.status_code == 200
-    assert seen == [{"model": "org/model", "stream": True, "skip_special_tokens": False}]

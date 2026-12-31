@@ -15,7 +15,7 @@ import { expect, test } from "@playwright/test";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const BIN = process.env.ASTER_BIN ?? join(ROOT, "target/debug/aster");
-const PDF = join(ROOT, "cloud/fixtures/maths-3p.pdf");
+const PDF = join(ROOT, "fixtures/maths-3p.pdf");
 const PORT = Number(process.env.ASTER_PORT ?? 7171);
 const BASE = `http://127.0.0.1:${PORT}`;
 
@@ -64,8 +64,11 @@ test.describe("smoke", () => {
     test.skip(!html.includes("Aster"), "the binary was built without web/dist (npm run build, then cargo build)");
 
     // The output folder: a temp one (the UI no longer sets it).
-    const put = await fetch(`${BASE}/api/settings`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ outputDir: out, engine: "lightOn" }) });
+    const put = await fetch(`${BASE}/api/settings`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ outputDir: out }) });
     expect(put.ok).toBe(true);
+    // The fake model answers in MinerU's format.
+    const engine = await fetch(`${BASE}/api/engine`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ engine: "mineru" }) });
+    expect(engine.ok).toBe(true);
 
     const requests: string[] = [];
     page.on("request", (request) => requests.push(request.url()));
@@ -102,7 +105,7 @@ test.describe("smoke", () => {
     const path = await toast.getAttribute("title");
     expect(path?.startsWith(out)).toBe(true);
     const note = readFileSync(path!, "utf8");
-    expect(note).toContain('source: "maths-3p.pdf"');
+    expect(note).toContain('link: [maths-3p.pdf](.pdf/maths-3p.pdf)');
     expect(note).not.toContain("<!--");
     expect(readdirSync(out)).toContain("maths-3p.md");
   });

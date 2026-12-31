@@ -6,6 +6,7 @@ import os
 import re
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.request
@@ -22,17 +23,10 @@ binary = Path(__file__).resolve().parents[1] / "target/release/aster"
 pdf = base / "source.pdf"
 key = blake3(pdf.read_bytes()).hexdigest()[:16]
 pages = [s["page"] for s in json.loads((base / "source.json").read_text())]
-engines = [
-    "lightOn",
-    "oxr",
-    "surya",
-    "chandra",
-    "xiaomi",
-    "unlimited",
-    "paddle",
-    "ocria",
-    "indra",
-]
+pins = json.loads((Path(__file__).resolve().parents[1] / "models/pins.json").read_text())
+# The engines named, or all; three passes unless ASTER_TRIALS says otherwise.
+engines = sys.argv[1:] or list(pins)
+trials = int(os.environ.get("ASTER_TRIALS", "3"))
 
 
 def store(file, data):
@@ -42,7 +36,7 @@ def store(file, data):
 
 
 def run(engine):
-    for trial in range(1, 4):
+    for trial in range(1, trials + 1):
         file = base / f"{engine}-{trial}.json"
         if file.exists():
             previous = json.loads(file.read_text())
@@ -61,7 +55,7 @@ def run(engine):
                 docs / (key + ".json"),
                 {"id": key, "name": "Benchmark.pdf", "pages": len(pages), "addedAt": 0},
             )
-            config = ("ocr" if engine == "lightOn" else engine) + ".json"
+            config = pins[engine]["FILE"]
             if not (home / config).exists():
                 raise ValueError(f"{engine} is not configured")
             (folder / config).symlink_to(home / config)

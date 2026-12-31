@@ -1,20 +1,18 @@
-"""What the cloud adapters (`oxr_server.py`, `paddle_server.py`) share: just
-enough of the OpenAI-compatible API that the app talks to LightOnOCR with,
-around a model that reads a page its own way.
+"""The API in front of a model that reads a page its own way
+(`mineru_server.py`): just enough of the OpenAI-compatible one that the app
+uses.
 
     GET  /health                     200 once the model answers (no key)
     GET  /v1/models                  the model list
     POST /v1/chat/completions        one page image in, streamed reply out
 
-Each adapter gives `serve` how to tell its model is up, how to take a request
+The model's server gives `serve` how to tell its model is up, how to take a request
 apart and how to read the page into blocks; the reply starts at once with
 SSE keepalive comments while the page is read, then goes back as one SSE
 chunk per block. Also here: the streaming loop that cuts a reply off at a
-loop, the retry once a reply is cut short, the grounding line, and `--proxy`
-for `modal_surya.py`, `modal_chandra.py`, `modal_xiaomi.py`, and
-`modal_unlimited.py`.
+loop, the retry once a reply is cut short, and the grounding line.
 
-It runs in OXR's venv, the paddle venv, and the base image's Python, so it
+It runs in each model's own venv, so it
 imports only fastapi, httpx and uvicorn.
 """
 
@@ -22,7 +20,6 @@ import asyncio
 import hmac
 import json
 import os
-import sys
 import time
 
 import httpx
@@ -129,8 +126,8 @@ def authorized(request):
 
 
 async def keepalive(task, every=15.0):
-    """SSE comments until `task` is done. The reply starts at once, so Modal
-    never answers 303 to a page still being read after 150 s; the app skips
+    """SSE comments until `task` is done. The reply starts at once, so a
+    page that takes long never looks like a dead server; the app skips
     `:` lines. A dropped connection ends the stream, which cancels `task`."""
     while not task.done():
         await asyncio.wait({task}, timeout=every)
@@ -222,87 +219,8 @@ def serve(model, ready, parse, read, loading="loading the model"):
     return app
 
 
-def proxy(model, url=VLLM, extra_body=None):
-    """Zero-buffering streaming passthrough proxy in front of a local vLLM/SGLang
-    server (needed so snapshotted vLLM with VLLM_SERVER_DEV_MODE=1 never
-    exposes /sleep or /wake_up on the public port, and so Unlimited-OCR-2 can
-    inject SGLang server-side kwargs without a Python parser)."""
-    if extra_body is None and os.environ.get("PROXY_EXTRA_BODY_JSON"):
-        extra_body = json.loads(os.environ["PROXY_EXTRA_BODY_JSON"])
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-    stream_http = httpx.AsyncClient(
-        limits=httpx.Limits(max_connections=128, max_keepalive_connections=64),
-        timeout=httpx.Timeout(connect=10.0, read=600.0, write=120.0, pool=60.0),
-        trust_env=False,
-    )
-    up = False
-
-    @app.get("/health")
-    async def health():
-        nonlocal up
-        if not up:
-            try:
-                up = bool(await vllm_answers(url))
-            except (httpx.HTTPError, ValueError):
-                pass
-        return JSONResponse({}) if up else error(503, "loading the model")
-
-    @app.get("/v1/models")
-    async def models(request: Request):
-        if not authorized(request):
-            return error(401, "the key was refused")
-        return {"object": "list", "data": [{"id": model, "object": "model"}]}
-
-    @app.post("/v1/chat/completions")
-    async def completions(request: Request):
-        if not authorized(request):
-            return error(401, "the key was refused")
-        raw = await request.body()
-        if extra_body:
-            try:
-                body = json.loads(raw)
-                if not isinstance(body, dict):
-                    return error(400, "the request body must be a JSON object")
-                raw = json.dumps({**body, **extra_body}).encode()
-            except ValueError as e:
-                return error(400, str(e))
-        req = stream_http.build_request(
-            "POST",
-            f"{url}/chat/completions",
-            content=raw,
-            headers={"Content-Type": request.headers.get("content-type", "application/json")},
-        )
-        try:
-            upstream = await stream_http.send(req, stream=True)
-        except httpx.HTTPError as e:
-            return error(502, f"{type(e).__name__}: {e}")
-
-        async def passthrough():
-            try:
-                async for chunk in upstream.aiter_bytes():
-                    yield chunk
-            finally:
-                await upstream.aclose()
-
-        return StreamingResponse(
-            passthrough(),
-            status_code=upstream.status_code,
-            media_type=upstream.headers.get("content-type", "text/event-stream"),
-            headers={"Cache-Control": "no-cache"},
-        )
-
-    return app
-
-
 def run(app, name):
     """Serve `app` on $PORT, once the key is set."""
     if not KEY:
         raise SystemExit(f"{name}: ORCHID_OCR_KEY is not set")
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "8000")), log_level="warning")
-
-
-if __name__ == "__main__":
-    if len(sys.argv) >= 3 and sys.argv[1] == "--proxy":
-        run(proxy(sys.argv[2]), "proxy")
-    else:
-        raise SystemExit("usage: python3 adapter.py --proxy <model>")

@@ -2,16 +2,17 @@
 //!
 //! It listens on 127.0.0.1 only, port 7070. Files live in
 //! `~/Library/Application Support/aster/` (documents, saved OCR pages, page
-//! edits, jobs, settings, the record of saved notes, the cloud engines'
-//! connection files) and `~/Library/Caches/aster/` (rebuildable PDF page keys).
+//! edits, jobs, settings, the record of saved notes, the engines'
+//! connection files) and `~/Library/Caches/aster/` (rebuildable PDF page keys);
+//! on Linux, `~/.local/share/aster/` and `~/.cache/aster/`.
 //!
 //! The environment can change that:
 //! - `ASTER_PORT`: another port (still on 127.0.0.1).
 //! - `ASTER_HOME`: keep everything in this folder instead (the cache in
 //!   its `cache/`).
 //! - `ASTER_FAKE=1`: use the in-process fake model (`fake_model`) instead
-//!   of Modal. Every engine's connection file is in the data folder's
-//!   `fake/` (LightOnOCR's points at the fake), so the real ones are never
+//!   of the real ones. Every engine's connection file is in the data folder's
+//!   `fake/` (MinerU's points at the fake), so the real ones are never
 //!   touched, its pages are cached in `fake/cache/`
 //!   (never mixed with real ones), and notes go to the data folder's
 //!   `fake-out/` until another folder is chosen, without opening in Orchid
@@ -36,11 +37,28 @@ use crate::engine::Engine;
 use crate::fake_model;
 use crate::ocr::client::{Client, Timeouts};
 use crate::ocr::config::{self, Connection};
+use crate::ocr::pdf::LIBRARY;
 
 /// The port unless `ASTER_PORT` says otherwise.
 const PORT: u16 = 7070;
 /// How long a stop waits for requests still being answered.
 const STOP_GRACE: Duration = Duration::from_secs(5);
+
+/// Where apps keep their data and caches, in the home folder.
+#[cfg(target_os = "macos")]
+const DATA: &str = "Library/Application Support";
+#[cfg(target_os = "macos")]
+const CACHE: &str = "Library/Caches";
+#[cfg(not(target_os = "macos"))]
+const DATA: &str = ".local/share";
+#[cfg(not(target_os = "macos"))]
+const CACHE: &str = ".cache";
+
+/// Where notes go until a folder is chosen, when Orchid has no default vault.
+#[cfg(target_os = "macos")]
+const NOTES: &str = "Library/Mobile Documents/iCloud~md~obsidian/Documents/obsidian";
+#[cfg(not(target_os = "macos"))]
+const NOTES: &str = "Documents";
 
 /// Where the server keeps its files.
 struct Home {
@@ -59,8 +77,8 @@ impl Home {
         }
         let home = user_home()?;
         Ok(Home {
-            data: home.join("Library/Application Support/aster"),
-            cache: home.join("Library/Caches/aster"),
+            data: home.join(DATA).join("aster"),
+            cache: home.join(CACHE).join("aster"),
         })
     }
 }
@@ -107,7 +125,7 @@ pub async fn run() -> Result<(), String> {
             url,
             key: "fake".into(),
         };
-        for engine in [Engine::LightOn, Engine::Surya, Engine::Chandra] {
+        for engine in [Engine::Mineru, Engine::Surya, Engine::Chandra] {
             config::save(&dirs.connections.join(engine.spec().file), &conn)
                 .map_err(|e| e.to_string())?;
         }
@@ -154,7 +172,7 @@ async fn stopped(app: Arc<App>) {
 }
 
 fn default_output(home: &Path) -> PathBuf {
-    let vault = home.join("Library/Application Support/dev.orchid.app/default-vault.json");
+    let vault = home.join(DATA).join("dev.orchid.app/default-vault.json");
     std::fs::read(vault)
         .ok()
         .and_then(|data| serde_json::from_slice::<PathBuf>(&data).ok())
@@ -163,9 +181,7 @@ fn default_output(home: &Path) -> PathBuf {
             let books = dir.join("Books");
             if books.is_dir() { books } else { dir }
         })
-        .unwrap_or_else(|| {
-            home.join("Library/Mobile Documents/iCloud~md~obsidian/Documents/obsidian")
-        })
+        .unwrap_or_else(|| home.join(NOTES))
 }
 
 /// The files of a real run in `home`.
@@ -182,7 +198,7 @@ fn dirs(home: &Home) -> Result<Dirs, String> {
 }
 
 /// The pdfium library: `ASTER_PDFIUM` if set, else the first
-/// `resources/pdfium/libpdfium.dylib` found beside the binary (`../resources`
+/// `resources/pdfium/` library (`pdf::LIBRARY`) found beside the binary (`../resources`
 /// from its folder, as in an installed layout), above it (`../../resources`,
 /// the repo root when the binary is `target/release/aster`), or in the
 /// source tree it was built from.
@@ -190,14 +206,14 @@ fn find_pdfium() -> PathBuf {
     if let Some(p) = std::env::var_os("ASTER_PDFIUM").filter(|p| !p.is_empty()) {
         return PathBuf::from(p);
     }
-    let built = Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/pdfium/libpdfium.dylib");
+    let built = Path::new(env!("CARGO_MANIFEST_DIR")).join(LIBRARY);
     let exe_dir = std::env::current_exe()
         .ok()
         .and_then(|e| e.parent().map(Path::to_path_buf));
     let mut candidates = Vec::new();
     if let Some(dir) = exe_dir {
-        candidates.push(dir.join("../resources/pdfium/libpdfium.dylib"));
-        candidates.push(dir.join("../../resources/pdfium/libpdfium.dylib"));
+        candidates.push(dir.join("..").join(LIBRARY));
+        candidates.push(dir.join("../..").join(LIBRARY));
     }
     candidates.push(built.clone());
     first_real(&candidates).unwrap_or(built)

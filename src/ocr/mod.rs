@@ -1,4 +1,4 @@
-//! OCR: turning PDF pages into markdown with a cloud model.
+//! OCR: turning PDF pages into markdown with an OCR model.
 //!
 //! The pieces (rendering, the model client, post-processing, the page cache
 //! and the job queue) live in their own modules; `Ocr` (in `runner`) ties
@@ -20,7 +20,6 @@ mod pdf_lazy;
 pub mod post;
 pub mod queue;
 pub(crate) mod runner;
-pub mod unlimited;
 pub mod xiaomi;
 
 use serde::{Deserialize, Serialize};
@@ -32,17 +31,6 @@ pub use runner::{Ocr, OcrPaths, Subscription};
 
 /// The prompt sent with each page: grounding mode, which gives figure boxes.
 pub const PROMPT: &str = "grounding";
-
-fn page_prompt(model: &str) -> &'static str {
-    use crate::engine::Engine;
-    if model == Engine::Glm.spec().model {
-        "Text Recognition:"
-    } else if model == Engine::Nanonets.spec().model {
-        "Transcribe this page in natural reading order. Return Markdown with HTML tables, LaTeX equations and short descriptions for images."
-    } else {
-        PROMPT
-    }
-}
 
 /// The longest side of a page image sent to the model, in pixels.
 pub const MAX_SIDE: u32 = 2048;
@@ -65,7 +53,7 @@ pub fn is_settings_hash(s: &str) -> bool {
 /// the model and the settings above.
 pub fn settings_hash(model: &str) -> String {
     let mut hasher = blake3::Hasher::new();
-    for part in [model.as_bytes(), page_prompt(model).as_bytes()] {
+    for part in [model.as_bytes(), PROMPT.as_bytes()] {
         hasher.update(&(part.len() as u64).to_le_bytes());
         hasher.update(part);
     }

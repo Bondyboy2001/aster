@@ -22,7 +22,7 @@ import {
   type SaveMode,
   type Settings,
 } from "../api";
-import { learnRate } from "../cost";
+import { learnRate } from "../pace";
 import { forget, lastPage } from "../place";
 import type { Choose, Fail, Notify } from "./ui.svelte";
 

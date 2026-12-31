@@ -1,10 +1,10 @@
-//! A stand-in for the OCR server, for trying the UI without Modal
-//! (`ASTER_FAKE=1`).
+//! A stand-in for the OCR server, for trying the UI without a
+//! graphics card (`ASTER_FAKE=1`).
 //!
 //! It runs inside the app, on a loopback port of its own, and speaks just
 //! enough of the real server's API: `/health` (slow the first time, like a
 //! cold start), `/v1/models`, and `/v1/chat/completions`, which streams one of
-//! the recorded grounding answers in `cloud/fixtures` (pages 1, 2, 3 in turn)
+//! the recorded grounding answers in `fixtures` (pages 1, 2, 3 in turn)
 //! a few characters at a time. It never touches the network.
 
 use std::convert::Infallible;
@@ -23,11 +23,11 @@ use futures_util::stream;
 const MODEL: &str = "aster-fake";
 
 /// The real model's recorded answers, one per page of
-/// `cloud/fixtures/maths-3p.pdf`.
+/// `fixtures/maths-3p.pdf`.
 pub const ANSWERS: [&str; 3] = [
-    include_str!("../cloud/fixtures/cloud_grounding_p1.txt"),
-    include_str!("../cloud/fixtures/cloud_grounding_p2.txt"),
-    include_str!("../cloud/fixtures/cloud_grounding_p3.txt"),
+    include_str!("../fixtures/cloud_grounding_p1.txt"),
+    include_str!("../fixtures/cloud_grounding_p2.txt"),
+    include_str!("../fixtures/cloud_grounding_p3.txt"),
 ];
 
 #[derive(Clone, Copy)]

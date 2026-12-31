@@ -201,7 +201,7 @@
         </fieldset>
         <small>
           {refs.filter((s) => s?.reference.trim()).length} of {pages.length} pages have a reference. You can add answers in Dataset
-          after the run. Each fresh read uses Modal credit. Results replace My dataset in this browser.
+          after the run. Results replace My dataset in this browser.
         </small>
       {/if}
       <div class="heading">

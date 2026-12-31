@@ -11,12 +11,17 @@ indentation better on the separate [published textbook sample](2026-12-12-textbo
 | Chandra | 98.66 | 0.00 | 99.81 | 100.00 | 32.0 | 0.832 |
 | Surya | 98.28 | 0.01 | 99.88 | 98.18 | 174.4 | 0.223 |
 | Unlimited-OCR-2 | 93.73 | 0.10 | 98.17 | 95.15 | 95.2 | 0.523 |
-| OXR | 90.22 | 1.32 | 87.67 | 95.15 | 107.7 | — |
-| PaddleOCR-VL | 89.56 | 1.03 | 94.74 | 87.77 | 144.1 | 0.305 |
+| OXR | 92.69 | 1.32 | 95.88 | 95.15 | 107.7 | — |
+| PaddleOCR-VL | 90.23 | 0.97 | 96.96 | 87.77 | 144.1 | 0.305 |
 | LightOnOCR | 81.52 | 0.09 | 98.89 | 50.00 | 36.5 | 0.727 |
-| Xiaomi | 76.85 | 0.08 | 88.99 | 59.09 | 184.1 | 0.380 |
+| Xiaomi | 79.47 | 0.00 | 97.73 | 59.09 | 184.1 | 0.380 |
 | Indra | 63.14 | 0.00 | 61.95 | 50.00 | 183.2 | 0.057 |
 | OCRia-nano | 41.64 | 0.00 | 0.00 | 50.00 | 128.1 | 0.083 |
+
+Rescored on 30 December 2026 from the same readings. The evaluator had
+counted correct equations stacked in a LaTeX `array` as missing. The fix
+raised OXR from 90.22, PaddleOCR-VL from 89.56 and Xiaomi from 76.85. The
+other scores and the order did not change.
 
 Each engine read the same 150 pages three times with fresh local caches.
 Of 4,050 attempts, 4,047 returned Markdown. On pass three OXR missed

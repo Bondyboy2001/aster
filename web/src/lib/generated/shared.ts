@@ -7,6 +7,3 @@ export type ServerErrorKind = (typeof SERVER_ERROR_KINDS)[number]
 
 /** Pages `from` to `to` (1-based, both included), as a save's `pages` takes them (`SaveRequest`). */
 export type PageSpan = [from: number, to: number]
-
-export const CHANDRA_PARALLEL_THRESHOLD = 40
-export const CHANDRA_WORKERS = 4

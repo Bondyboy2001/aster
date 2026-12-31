@@ -221,7 +221,7 @@
         <p>
           The book adds 20% listing text, 30% exact fenced lines with indentation and 10% for split listings. Half of that
           checks exact lines and half checks that the joined Python has the same syntax tree. Joins count all three passes.
-          Seconds shows mean elapsed time per 36 pages. Pages/min excludes cloud warmup. Local runs include process startup. Word recall uses embedded PDF text as the reference.
+          Seconds shows mean elapsed time per 36 pages. Pages/min excludes warm-up. Local runs include process startup. Word recall uses embedded PDF text as the reference.
         </p>
       </details>
     </div>

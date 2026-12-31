@@ -9,37 +9,49 @@ of trial servers.
 
 Run from the project root. The scripts use Aster’s macOS data folder or
 `ASTER_HOME`. A fresh study needs a new data folder with configured engine
-connections. The source PDF, raw outputs, annotations and billing snapshots
+connections. The source PDF, raw outputs, and annotations
 belong to that folder. Keep them out of version control.
 
 1. Install dependencies with `sh benchmark/setup.sh`. Use Node, Bun, uv,
-   Python 3.12, the Modal CLI and a full LaTeX installation. Build the Aster
+   Python 3.12 and a full LaTeX installation. Build the Aster
    release binary and web assets with the normal project build.
 2. Generate a fresh PDF and references with
    `benchmark/.venv/bin/python benchmark/generate.py`. Existing trials block
    regeneration. Only trusted exercise source is passed to pdflatex.
 3. Check references with
    `(cd benchmark && .venv/bin/python -m unittest test_evaluate)`.
-4. Before starting a new paid study, run
-   `benchmark/.venv/bin/python benchmark/billing.py --before`.
-   For the complete 4,050-read study, run
+4. For the complete 4,050-read study, run
    `benchmark/.venv/bin/python benchmark/run.py`. Each engine runs three
    passes in series, with engines running concurrently. Each pass uses a
    temporary Aster instance and an empty cache. Rerunning skips finished
    passes and repeats incomplete passes from the beginning.
 5. Score finished trials locally with
    `benchmark/.venv/bin/python benchmark/evaluate.py`. This rebuilds
-   `study.json` and clears any previously attached cost snapshot.
-   Run `benchmark/.venv/bin/python benchmark/billing.py --exclude oxr`
-   to attach billing differences for the original study. For another
-   study, exclude only engines known to have overlapping traffic.
-   Modal app totals may lag. Capture costs after scale-down and before
-   unrelated use. Do not update historical costs with later app activity.
+   `study.json`.
 6. `bun benchmark/summary.ts` writes `summary.csv` using the UI scoring code.
    Reload the Benchmark tab to see updated trials. Chrome regression tests
    run against the running local app and a populated study with
    `(cd web && bun run playwright test --config playwright.benchmark.config.ts)`.
    The custom-run test stubs OCR and invokes local grading.
+
+## Checks on real books
+
+`checks.py` asks of 40 pages of real books what a reader would: is this formula there, this listing with its
+indentation, this cell in its row and column? Each check passes or fails, as in olmOCR-Bench. Formulas are compared
+by how KaTeX sets them out, so another way of writing one passes and another index doesn't. A miss that doesn't
+change what the page says (a heading, a running header, a file name on the first line of a listing) is `minor`;
+the rest are counted as serious.
+
+The pages and checks quote the books, so they stay in `benchmark/books` of Aster's data folder.
+
+1. Read the pages with `ASTER_SUITE=books benchmark/.venv/bin/python benchmark/run.py surya`.
+2. Score with `benchmark/.venv/bin/python benchmark/checks.py`. It writes `results.json`: every check, with the
+   engines that failed it and in how many passes.
+3. After changing the checker, `(cd benchmark && .venv/bin/python -m unittest test_checks)`.
+
+The checks were written from pictures of the pages before any reading was looked at, and their words, code and
+table cells compared with the PDFs' own text. When a new model fails a check that looks right, look at the page:
+the check may be wrong.
 
 ## Interpretation
 
@@ -110,3 +122,33 @@ benchmark/.venv/bin/python benchmark/published.py
 ```
 
 See the [results and scoring limitations](../docs/notes/2026-12-12-published-study.md).
+
+## Code textbook
+
+This suite covers every page of Sebastian Raschka's *Build a Large Language
+Model (From Scratch)* with at least eight lines of code: 186 pages, 3,602 code
+lines and 341 Python listings. The book is copyrighted, so the PDF, references
+and readings stay in the data folder. You need your own copy of the 370-page PDF.
+
+```sh
+benchmark/.venv/bin/python benchmark/codebook.py prepare "path/to/book.pdf"
+ASTER_SUITE=code ASTER_TRIALS=1 benchmark/.venv/bin/python benchmark/run.py surya
+benchmark/.venv/bin/python benchmark/codebook.py
+(cd benchmark && .venv/bin/python -m unittest test_codebook)
+```
+
+With models on one graphics card, run one engine at a time. Scoring writes
+`study.json` and `summary.csv` in `benchmark/code`. The Benchmark tab does not
+show this suite.
+
+References come from the PDF's text layer, where code has its own font. Margin
+notes and text inside figures are not scored. Each page gets four measures:
+
+- `lines`, 40%: code lines inside a Markdown fence with the right indentation.
+- `plain`, 20%: the same lines anywhere, ignoring indentation and fences.
+- `trees`, 20%: listings whose Python syntax tree matches. Listings that don't
+  parse alone, mostly those split across pages, are left out.
+- `prose`, 20%: words of the text, in order.
+
+Spaces around symbols and comments added after a line of code are ignored.
+Printed output counts in `lines` and `plain`.

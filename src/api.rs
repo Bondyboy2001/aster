@@ -116,7 +116,6 @@ pub fn router(app: Shared) -> Router {
         .route("/batch", get(batch_list).post(batch))
         .route("/storage", get(storage).delete(clean))
         .route("/docs/{id}/readings/{n}", get(readings))
-        .route("/billing", get(crate::billing::summary))
         .route("/benchmark", get(report))
         .route("/benchmark/study", get(study))
         .route("/benchmark/source", get(source))

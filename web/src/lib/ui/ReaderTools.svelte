@@ -20,7 +20,6 @@
     type Chapter,
     type Region,
   } from "../review";
-  import { estimate, usd } from "../cost";
   import type { OcrApp } from "../state/ocr.svelte";
 
   let {
@@ -54,7 +53,7 @@
   let cancelled = false;
   let rows = $state.raw<OcrPage[]>([]);
   let page = $state(1);
-  let base = $state<Engine>("lightOn");
+  let base = $state<Engine>("surya");
   let model = $state<Engine>("chandra");
   let choices = $state<Record<number, Engine>>({});
   let result = $state.raw<OcrPage | null>(null);
@@ -80,12 +79,8 @@
   let retry = $state<Engine>("chandra");
   const flagged = $derived(new Set(flags.map((f) => f.page)));
   const retryable = $derived(rows.filter((p) => flagged.has(p.page) && !p.edited && (choices[p.page] ?? base) !== retry));
-  const economy = $derived(
-    connected
-      .filter((e) => estimate(e.id, plan.length, null).hasStartup)
-      .sort((a, b) => estimate(a.id, plan.length, null).session - estimate(b.id, plan.length, null).session)[0]?.id,
-  );
-  const selectedModel = $derived<Engine | undefined>(preset === "quality" ? "chandra" : preset === "fast" ? "surya" : economy);
+  const presets: Record<string, Engine> = { quality: "chandra", fast: "surya" };
+  const selectedModel = $derived(presets[preset]);
   const grid = $derived.by(() => {
     const done = new Set(rows.map((p) => p.page));
     return Array.from({ length: total }, (_, i) => ({
@@ -146,7 +141,7 @@
   export function open(name: Tab = "Find") {
     if (working) return;
     page = current;
-    base = app.engine?.id ?? "lightOn";
+    base = app.engine?.id ?? "surya";
     rows = [];
     choices = {};
     query = "";
@@ -439,7 +434,6 @@
             <button class="primary" disabled={working || !retryable.length} onclick={secondPass}>
               Retry {retryable.length} flagged {retryable.length === 1 ? "page" : "pages"}
             </button>
-            <span>≈ {usd(estimate(retry, retryable.length, null).session)} on Modal before cache hits</span>
           </div>
         {/if}
       {/if}
@@ -463,7 +457,7 @@
         </button>
       </div>
       <p>
-        Uncached reads use Modal. {tab === "Region"
+        {tab === "Region"
           ? "Drag over the PDF to select a region."
           : "Your current reading stays in place until you accept a result."}
       </p>
@@ -558,13 +552,11 @@
         <select aria-label="Conversion preset" bind:value={preset} disabled={working}>
           <option value="quality">Quality · Chandra</option>
           <option value="fast">Fast · Surya</option>
-          <option value="economy" disabled={!economy}>Economy · lowest estimated session cost</option>
         </select>
         {#if selectedModel}
           <p>
             {label(selectedModel)} · {plan.length}
-            {plan.length === 1 ? "page" : "pages"} · ≈ {usd(estimate(selectedModel, plan.length, null).session)} on Modal including startup and idle
-            time
+            {plan.length === 1 ? "page" : "pages"}
           </p>
           <p>
             Existing readings and edits stay in place. Conversion continues in the background even if you close this tab.

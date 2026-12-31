@@ -85,7 +85,12 @@ fn main() {
     // Rebuild when the UI is built (or removed).
     println!("cargo:rerun-if-changed={}", dist.display());
 
-    let lib = Path::new(&manifest).join("resources/pdfium/libpdfium.dylib");
+    // The same path as `ocr::pdf::LIBRARY`.
+    let ext = match std::env::var("CARGO_CFG_TARGET_OS").as_deref() {
+        Ok("macos") => "dylib",
+        _ => "so",
+    };
+    let lib = Path::new(&manifest).join(format!("resources/pdfium/libpdfium.{ext}"));
     let real = std::fs::metadata(&lib).is_ok_and(|m| m.len() > 0);
     if !real && std::env::var("PROFILE").is_ok_and(|p| p == "release") {
         println!(

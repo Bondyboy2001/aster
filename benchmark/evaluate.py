@@ -163,7 +163,16 @@ def inline(s):
     return [m[1] or m[2] or "" for m in INLINE.finditer(s)]
 
 
+# Lines stacked in one column, or in a right-left pair, which some engines write in place of aligned.
+STACKED = re.compile(
+    r"\s*\\begin\s*\{array\}\s*\{\s*(?:[lcr]|r\s*l)\s*\}((?:(?!\\begin\s*\{array\}).)*)\\end\s*\{array\}\s*",
+    re.DOTALL,
+)
+
+
 def split_formula(eq):
+    if stacked := STACKED.fullmatch(eq):
+        eq = r"\begin{aligned}" + stacked[1] + r"\end{aligned}"
     if (
         re.search(r"\\begin\{(?:aligned|align\*?|gathered)\}", eq)
         and "matrix" not in eq

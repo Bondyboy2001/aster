@@ -54,8 +54,6 @@ mod tests {
             .map(|k| format!("{k:?}"))
             .collect::<Vec<_>>()
             .join(", ");
-        let workers = crate::ocr::runner::CHANDRA_WORKERS;
-        let threshold = crate::ocr::runner::CHANDRA_PARALLEL_THRESHOLD;
         format!(
             "{HEADER}\n\
              /** The `kind`s the server answers errors with (`error.rs`, and `forbidden` from `local_only`): the page\n\
@@ -63,9 +61,7 @@ mod tests {
              export const SERVER_ERROR_KINDS = [{kinds}] as const\n\
              export type ServerErrorKind = (typeof SERVER_ERROR_KINDS)[number]\n\n\
              /** Pages `from` to `to` (1-based, both included), as a save's `pages` takes them (`SaveRequest`). */\n\
-             export type PageSpan = [from: number, to: number]\n\n\
-             export const CHANDRA_PARALLEL_THRESHOLD = {threshold}\n\
-             export const CHANDRA_WORKERS = {workers}\n"
+             export type PageSpan = [from: number, to: number]\n"
         )
     }
 

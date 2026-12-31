@@ -1,6 +1,6 @@
 import unittest
 
-from evaluate import base, grade_all, json
+from evaluate import base, grade_all, json, split_formula
 
 
 class GradeTests(unittest.TestCase):
@@ -56,3 +56,29 @@ class GradeTests(unittest.TestCase):
             cases, grade_all([({"reference": a}, {"md": b}) for a, b, _ in cases])
         ):
             self.assertIn(issue, out["issues"])
+
+    def test_stacked_lines(self):
+        lines = ["I= F(1)", "= 2"]
+        for eq in (
+            r"\begin{aligned}I&= F(1)\\&= 2\end{aligned}",
+            r"\begin{array}{l}I= F(1)\\= 2\end{array}",
+            r"\begin{array} { r l } I&= F(1)\\&= 2\end{array}",
+        ):
+            self.assertEqual(split_formula(eq), lines)
+        for eq in (
+            r"A=\left[\begin{array}{c}1\\2\end{array}\right]",
+            r"\begin{array}{c c}1&2\\3&4\end{array}",
+            r"\begin{array}{l}\begin{cases}1\\2\end{cases}\end{array}",
+        ):
+            self.assertEqual(len(split_formula(eq)), 1)
+
+    def test_stacked_mistake(self):
+        reference = r"$$\begin{aligned}I&=F(1)\\&=2\end{aligned}$$"
+        right, wrong = (
+            rf"$$\begin{{array}}{{l}}I=F(1)\\={n}\end{{array}}$$" for n in (2, 3)
+        )
+        good, bad = grade_all(
+            [({"reference": reference}, {"md": md}) for md in (right, wrong)]
+        )
+        self.assertEqual(good["issues"], [])
+        self.assertIn("Changed sign, exponent or number", bad["issues"])

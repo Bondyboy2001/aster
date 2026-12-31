@@ -52,12 +52,18 @@ fn dirs(dir: &Path) -> Dirs {
     }
 }
 
-fn lighton_file(dir: &Path) -> std::path::PathBuf {
-    dirs(dir).connections.join(Engine::LightOn.spec().file)
+fn base_file(dir: &Path) -> std::path::PathBuf {
+    dirs(dir).connections.join(Engine::Mineru.spec().file)
 }
 
 fn open(dir: tempfile::TempDir) -> Harness {
     std::fs::create_dir_all(dir.path().join("out")).unwrap();
+    // MinerU, whose recorded answers the fake servers give.
+    let settings = dir.path().join("data/settings.json");
+    if !settings.exists() {
+        std::fs::create_dir_all(settings.parent().unwrap()).unwrap();
+        std::fs::write(settings, r#"{"outputDir": "", "engine": "mineru"}"#).unwrap();
+    }
     let app = Arc::new(App::open(&dirs(dir.path()), quick_client));
     Harness {
         dir,
@@ -75,7 +81,7 @@ fn harness(fake: Option<&Fake>) -> Harness {
             url: fake.url.clone(),
             key: KEY.into(),
         };
-        config::save(&lighton_file(dir.path()), &conn).unwrap();
+        config::save(&base_file(dir.path()), &conn).unwrap();
     }
     open(dir)
 }
@@ -419,7 +425,7 @@ async fn upload_run_stream_and_save() {
     assert_eq!(Path::new(&path), out.join("maths-3p.md"));
     let note = std::fs::read_to_string(&path).unwrap();
     assert!(
-        note.starts_with("---\nsource: \"maths-3p.pdf\"\nocr: lighton-3-4b\n---\n\n"),
+        note.starts_with("---\nlink: [maths-3p.pdf](.pdf/maths-3p.pdf)\n---\n\n"),
         "{note}"
     );
     // The pages in order, with no marks between them.
@@ -627,7 +633,7 @@ async fn connect_checks_saves_and_never_echoes_the_key() {
         .await;
     assert_eq!(r.status, StatusCode::OK);
     assert_eq!(r.json(), json!({"state": "connected"}));
-    let file = lighton_file(h.dir.path());
+    let file = base_file(h.dir.path());
     assert_eq!(config::load(&file).unwrap().key, KEY);
     {
         use std::os::unix::fs::PermissionsExt;
@@ -785,7 +791,7 @@ async fn settings_round_trip() {
     let out = h.dir.path().join("out");
     assert_eq!(
         h.get("/api/settings").await.json(),
-        json!({"outputDir": out.display().to_string(), "engine": "lightOn"})
+        json!({"outputDir": out.display().to_string(), "engine": "mineru"})
     );
     let notes = h.dir.path().join("notes");
     std::fs::create_dir(&notes).unwrap();
@@ -793,7 +799,7 @@ async fn settings_round_trip() {
     assert_eq!(r.status, StatusCode::OK);
     assert_eq!(
         h.get("/api/settings").await.json(),
-        json!({"outputDir": notes.display().to_string(), "engine": "lightOn"})
+        json!({"outputDir": notes.display().to_string(), "engine": "mineru"})
     );
 }
 
@@ -808,7 +814,7 @@ async fn another_engine_has_pages_of_its_own() {
 
     // Another engine's server: page 1 answered with page 2's text.
     let other = server(|_, s| answer(s, ANSWERS[1], 400, Duration::ZERO));
-    h.post("/api/engine", json!({"engine": "oxr"})).await;
+    h.post("/api/engine", json!({"engine": "xiaomi"})).await;
     assert_eq!(
         h.get(&format!("/api/docs/{id}/pages")).await.json(),
         json!([])
@@ -824,7 +830,7 @@ async fn another_engine_has_pages_of_its_own() {
     assert_eq!(chats(&other), 1);
 
     // Back to the cloud model: its page again, from the cache.
-    let r = h.post("/api/engine", json!({"engine": "lightOn"})).await;
+    let r = h.post("/api/engine", json!({"engine": "mineru"})).await;
     assert_eq!(r.json(), json!({"state": "connected"}));
     assert_eq!(h.pages(&id).await, theirs);
 }
@@ -834,9 +840,9 @@ async fn each_engine_reads_with_its_own_connection_file() {
     let cloud = model();
     let h = harness(Some(&cloud));
     let id = h.upload_fixture().await;
-    let lighton = lighton_file(h.dir.path());
+    let base = base_file(h.dir.path());
 
-    for spec in ENGINES.iter().filter(|s| s.id != Engine::LightOn) {
+    for spec in ENGINES.iter().filter(|s| s.id != Engine::Mineru) {
         let file = spec.file;
         let (engine, model) = (serde_json::to_value(spec.id).unwrap(), spec.model);
         // Not deployed yet: chosen, and not connected, so the Connect form asks.
@@ -846,15 +852,15 @@ async fn each_engine_reads_with_its_own_connection_file() {
         assert_eq!(h.get("/api/settings").await.json()["engine"], engine);
 
         // Connecting saves the engine's file, asking for its model;
-        // LightOnOCR's is kept.
+        // MinerU's is kept.
         let server = server(|_, s| answer(s, ANSWERS[1], 400, Duration::ZERO));
         let r = h
             .post("/api/connect", json!({"url": server.url, "key": KEY}))
             .await;
         assert_eq!(r.status, StatusCode::OK, "{}", r.text());
-        let saved = config::load(&lighton.with_file_name(file)).unwrap();
+        let saved = config::load(&base.with_file_name(file)).unwrap();
         assert_eq!(saved.url, server.url);
-        assert_eq!(config::load(&lighton).unwrap().url, cloud.url);
+        assert_eq!(config::load(&base).unwrap().url, cloud.url);
         h.run_pages(&id, &[1]).await;
         let page = server
             .requests()
@@ -864,8 +870,8 @@ async fn each_engine_reads_with_its_own_connection_file() {
         assert_eq!(page["model"], model, "{engine}: asked for its own model");
     }
 
-    // Back to LightOnOCR: its own connection again.
-    let r = h.post("/api/engine", json!({"engine": "lightOn"})).await;
+    // Back to MinerU: its own connection again.
+    let r = h.post("/api/engine", json!({"engine": "mineru"})).await;
     assert_eq!(r.json(), json!({"state": "connected"}));
 }
 
@@ -873,9 +879,9 @@ async fn each_engine_reads_with_its_own_connection_file() {
 async fn choosing_an_engine_is_checked_and_remembered() {
     let cloud = model();
     let h = harness(Some(&cloud));
-    let r = h.post("/api/engine", json!({"engine": "lightOn"})).await;
+    let r = h.post("/api/engine", json!({"engine": "mineru"})).await;
     assert_eq!(r.status, StatusCode::OK);
-    assert_eq!(h.get("/api/settings").await.json()["engine"], "lightOn");
+    assert_eq!(h.get("/api/settings").await.json()["engine"], "mineru");
     let r = h
         .post("/api/connect", json!({"url": cloud.url, "key": KEY}))
         .await;
@@ -1045,7 +1051,7 @@ async fn a_page_edit_is_kept_shown_saved_and_undone() {
     assert_eq!(saved.status, StatusCode::OK, "{}", saved.text());
     let note = std::fs::read_to_string(saved.json()["path"].as_str().unwrap()).unwrap();
     assert!(
-        note.ends_with("---\n\n[maths-3p.pdf](.pdf/maths-3p.pdf)\n\nMy own words.\n"),
+        note.ends_with("---\nlink: [maths-3p.pdf](.pdf/maths-3p.pdf)\n---\n\nMy own words.\n"),
         "{note}"
     );
 
@@ -1102,7 +1108,7 @@ async fn a_run_that_cant_start_keeps_the_edits() {
         .await;
     h.app.ocr.shutdown();
     // The same folders, with no connection.
-    std::fs::remove_file(lighton_file(h.dir.path())).unwrap();
+    std::fs::remove_file(base_file(h.dir.path())).unwrap();
     let h2 = open(h.dir);
     let r = h2
         .post(&format!("/api/docs/{id}/run"), json!({"pages": [1]}))
@@ -1293,19 +1299,19 @@ async fn engines_report_which_ones_are_connected() {
             .clone()
     };
     let list = h.get("/api/engines").await.json();
-    assert_eq!(by_id(&list, "lightOn")["connected"], true);
-    assert_eq!(by_id(&list, "oxr")["connected"], false);
-    assert_eq!(by_id(&list, "ocria")["connected"], false);
-    assert_eq!(by_id(&list, "indra")["connected"], false);
+    assert_eq!(by_id(&list, "mineru")["connected"], true);
+    assert_eq!(by_id(&list, "xiaomi")["connected"], false);
+    assert_eq!(by_id(&list, "surya")["connected"], false);
+    assert_eq!(by_id(&list, "chandra")["connected"], false);
 
-    // Connecting OXR flips it to connected.
-    h.post("/api/engine", json!({"engine": "oxr"})).await;
+    // Connecting Xiaomi flips it to connected.
+    h.post("/api/engine", json!({"engine": "xiaomi"})).await;
     let r = h
         .post("/api/connect", json!({"url": fake.url, "key": KEY}))
         .await;
     assert_eq!(r.status, StatusCode::OK, "{}", r.text());
     let list = h.get("/api/engines").await.json();
-    assert_eq!(by_id(&list, "oxr")["connected"], true);
+    assert_eq!(by_id(&list, "xiaomi")["connected"], true);
 }
 
 #[tokio::test]
@@ -1315,13 +1321,13 @@ async fn benchmark_reads_are_isolated() {
     let id = h.upload_fixture().await;
     let path = format!("/api/docs/{id}/benchmark");
     assert!(h.get("/api/benchmark").await.json().is_null());
-    let invalid = h.post(&path, json!({"engine":"lightOn","pages":[0]})).await;
+    let invalid = h.post(&path, json!({"engine":"mineru","pages":[0]})).await;
     assert_eq!(invalid.status, StatusCode::BAD_REQUEST);
-    let result = h.post(&path, json!({"engine":"lightOn","pages":[2]})).await;
+    let result = h.post(&path, json!({"engine":"mineru","pages":[2]})).await;
     assert_eq!(result.status, StatusCode::OK);
     assert_eq!(result.json()[0]["page"], 2);
     assert!(h.pages(&id).await.is_empty());
-    assert_eq!(h.get("/api/settings").await.json()["engine"], "lightOn");
+    assert_eq!(h.get("/api/settings").await.json()["engine"], "mineru");
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -1331,7 +1337,7 @@ async fn background_preset_keeps_the_base_model_and_protects_existing_pages() {
     let id = h.upload_fixture().await;
     let other = server(|_, s| answer(s, ANSWERS[1], 400, Duration::ZERO));
     config::save(
-        &lighton_file(h.dir.path()).with_file_name(Engine::Oxr.spec().file),
+        &base_file(h.dir.path()).with_file_name(Engine::Xiaomi.spec().file),
         &Connection {
             url: other.url.clone(),
             key: KEY.into(),
@@ -1341,16 +1347,16 @@ async fn background_preset_keeps_the_base_model_and_protects_existing_pages() {
     let path = format!("/api/docs/{id}/run");
     let mut events = h.events(&id).await;
     events.next().await;
-    let body = json!({"pages":[1], "engine":"oxr"});
+    let body = json!({"pages":[1], "engine":"xiaomi"});
     let r = h.post(&path, body.clone()).await;
     assert_eq!(r.status, StatusCode::NO_CONTENT, "{}", r.text());
     events.until_finished().await;
     assert_eq!(chats(&base), 0);
     assert_eq!(chats(&other), 1);
-    assert_eq!(h.get("/api/settings").await.json()["engine"], "lightOn");
+    assert_eq!(h.get("/api/settings").await.json()["engine"], "mineru");
     assert_eq!(
         h.get(&format!("/api/docs/{id}/choices")).await.json()["1"],
-        "oxr"
+        "xiaomi"
     );
     let edited = h
         .put(
@@ -1396,7 +1402,7 @@ async fn save_keeps_the_pdf_name_and_page_content() {
     let note = std::fs::read_to_string(path).unwrap();
     assert!(
         note.ends_with(
-            "---\n\n[maths-3p.pdf](.pdf/maths-3p.pdf)\n\n# ---\n\nBy Alice\n\n# Chapter one\n"
+            "---\nlink: [maths-3p.pdf](.pdf/maths-3p.pdf)\n---\n\n# ---\n\nBy Alice\n\n# Chapter one\n"
         ),
         "{note}"
     );
@@ -1413,16 +1419,16 @@ async fn conversions_persist_durably_with_model_across_switches_and_restarts() {
     // Pages carry the engine that converted them, and live in durable data/pages.
     let pages = h.pages(&id).await;
     assert_eq!(pages.len(), 2);
-    assert_eq!(pages[0]["engine"], "lightOn");
+    assert_eq!(pages[0]["engine"], "mineru");
     assert!(h.dir.path().join("data/pages").is_dir());
 
-    // Switching to another engine still reports the saved LightOnOCR conversion.
+    // Switching to another engine still reports the saved MinerU conversion.
     h.post("/api/engine", json!({"engine": "chandra"})).await;
     let docs = h.get("/api/docs").await.json();
     assert_eq!(docs[0]["done"], 0);
     assert_eq!(
         docs[0]["conversions"],
-        json!([{"engine": "lightOn", "done": 2}])
+        json!([{"engine": "mineru", "done": 2}])
     );
 
     // Even if cache/ is wiped and the app restarts, the conversion and its model survive.
@@ -1433,11 +1439,11 @@ async fn conversions_persist_durably_with_model_across_switches_and_restarts() {
     assert_eq!(
         listed[0].conversions,
         Some(vec![crate::app::DocConversion {
-            engine: Engine::LightOn,
+            engine: Engine::Mineru,
             done: 2,
         }])
     );
-    restarted.use_engine(Engine::LightOn).unwrap();
+    restarted.use_engine(Engine::Mineru).unwrap();
     assert_eq!(restarted.pages(&id, None).unwrap().len(), 2);
 }
 
@@ -1448,7 +1454,7 @@ async fn preset_conversion_records_model_in_saved_note_front_matter() {
     let h = harness(Some(&base));
     let id = h.upload_fixture().await;
     config::save(
-        &lighton_file(h.dir.path()).with_file_name(Engine::Oxr.spec().file),
+        &base_file(h.dir.path()).with_file_name(Engine::Xiaomi.spec().file),
         &Connection {
             url: other.url.clone(),
             key: KEY.into(),
@@ -1460,7 +1466,7 @@ async fn preset_conversion_records_model_in_saved_note_front_matter() {
     let r = h
         .post(
             &format!("/api/docs/{id}/run"),
-            json!({"pages":[1], "engine":"oxr"}),
+            json!({"pages":[1], "engine":"xiaomi"}),
         )
         .await;
     assert_eq!(r.status, StatusCode::NO_CONTENT, "{}", r.text());
@@ -1469,12 +1475,12 @@ async fn preset_conversion_records_model_in_saved_note_front_matter() {
     let docs = h.get("/api/docs").await.json();
     assert_eq!(
         docs[0]["conversions"],
-        json!([{"engine": "oxr", "done": 1}])
+        json!([{"engine": "xiaomi", "done": 1}])
     );
     let saved = h
         .post(&format!("/api/docs/{id}/save"), json!({"onlyDone": true}))
         .await;
     assert_eq!(saved.status, StatusCode::OK, "{}", saved.text());
     let note = std::fs::read_to_string(saved.json()["path"].as_str().unwrap()).unwrap();
-    assert!(note.contains("ocr: oxr-1.0\n"), "got {note}");
+    assert!(!note.contains("ocr:"), "got {note}");
 }

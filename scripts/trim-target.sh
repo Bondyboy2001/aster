@@ -31,7 +31,7 @@ for c in $caps; do
   [ "${kb:-0}" -gt $((${c##*:} * 1000000)) ] && rm -rf "$dir"
 done
 # The proxy's and the benchmark's own build folders, which are cheap to remake.
-for extra in cloud/proxy/target benchmark/native/target; do
+for extra in benchmark/native/target; do
   kb=$(du -sk "$root/$extra" 2>/dev/null | cut -f1)
   [ "${kb:-0}" -gt 1000000 ] && rm -rf "$root/$extra"
 done

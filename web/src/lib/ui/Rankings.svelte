@@ -49,7 +49,6 @@
     ["warmup", "First warm-up"],
     ["median", "Time / p."],
     ["ppm", "Pages / min"],
-    ["cost", "$ / 1k"],
   ];
   const details = [
     ["reviewed", "Reviewed"],
@@ -75,7 +74,6 @@
     "extra",
     "missing",
     "median",
-    "cost",
     "warmup",
     "flagged",
     "failed",
@@ -98,7 +96,6 @@
   );
   function fmt(n: number, k: string) {
     if (["median", "warmup"].includes(k)) return seconds(n);
-    if (k === "cost") return Number.isFinite(n) ? "$" + fixed(n, 2) : "—";
     if (k === "failed") return fixed(n, 0);
     if (k === "ppm") return fixed(n);
     if (["flagged", "truncation", "complete", "retries", "reviewed", "corrections"].includes(k)) return percent(n);
@@ -215,10 +212,9 @@
       </p>
     {:else if mode === "Performance"}
       <p>
-        First warm-up includes the initial health check. Time per page is the median model time. Throughput, retries and cost
+        First warm-up includes the initial health check. Time per page is the median model time. Throughput and retries
         use the full set across runs, even with a category selected.
       </p>
-      <p>{study.costNote ?? "No attributable billing data for this run."}</p>
     {:else}
       <p>
         Raw measures out of 100, before penalties. Reviewed counts readings with manual decisions. Need correction is the

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { Page, Route } from "@playwright/test";
 import type { Doc, EngineInfo, OcrPage, Saved } from "../src/lib/api";
 
-const FIXTURES = fileURLToPath(new URL("../../cloud/fixtures/", import.meta.url));
+const FIXTURES = fileURLToPath(new URL("../../fixtures/", import.meta.url));
 
 /** Page 2 of the maths fixture, as the server's markdown would have it. */
 export const MATHS_MD = readFileSync(`${FIXTURES}lighton_plain_p2.txt`, "utf8").replace(/^!\[image\]\(image_1\.png\)\n+/, "");
@@ -85,16 +85,15 @@ export function defaultStub(): Stub {
     runs: [],
     focuses: [],
     files: {},
-    engine: "lightOn",
+    engine: "surya",
   };
 }
 
-/** Three of the server's engines: one in the cloud, and the local ones, which
- *  read a page the same way every time. */
+/** Three of the server's engines; one of them reads a page the same way every time. */
 const ENGINES: EngineInfo[] = [
-  { id: "lightOn", label: "LightOnOCR", about: "LightOnOCR runs on Modal and reads maths well.", readAgain: true, connected: true },
-  { id: "ocria", label: "OCRia-nano", about: "OCRia-nano runs on this Mac: free and fast, good at tables and layout.", readAgain: false, connected: true },
-  { id: "indra", label: "Indra", about: "Indra runs on this Mac: free and fast, but rough on maths.", readAgain: false, connected: true },
+  { id: "surya", label: "Surya", about: "Surya is fast.", readAgain: true, connected: true },
+  { id: "mineru", label: "MinerU", about: "MinerU is strong on formulas.", readAgain: false, connected: true },
+  { id: "chandra", label: "Chandra", about: "Chandra is the most accurate.", readAgain: true, connected: true },
 ];
 
 const json = (route: Route, body: unknown, status = 200) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });

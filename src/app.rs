@@ -32,7 +32,7 @@ pub struct Dirs {
     pub pages: PathBuf,
     /// Rebuildable PDF page keys (and legacy cache path migrated on startup).
     pub cache: PathBuf,
-    /// The cloud engines' connection files.
+    /// The engines' connection files.
     pub connections: PathBuf,
     pub pdfium: PathBuf,
     /// The folder notes are saved into until another is chosen.
@@ -152,7 +152,7 @@ pub struct App {
 impl App {
     /// The app over the files in `dirs`, talking to OCR servers through
     /// `make_client`, reading with the engine chosen in its settings (or
-    /// LightOnOCR, if that one can't start). Must be called inside a tokio
+    /// Surya). Must be called inside a tokio
     /// runtime.
     pub fn open(
         dirs: &Dirs,
@@ -232,7 +232,7 @@ impl App {
             )));
         }
         let runner = Ocr::new(paths, docs, |c| Client::new(c, Timeouts::default()));
-        runner.use_connection(spec.model.into(), Some(conn), spec.dispatch_limit());
+        runner.use_connection(spec.model.into(), Some(conn), spec.in_flight);
         Ok((runner, doc.id))
     }
 
@@ -1003,11 +1003,16 @@ impl App {
     }
 }
 
-/// Open `url` (a note's `orchid://` link) with macOS's `open`, in the
+/// Open `url` (a note's `orchid://` link) with the system's opener, in the
 /// background. A failure is only logged: the "Saved." toast links the note too.
 fn open_in_orchid(url: String) {
+    const OPENER: &str = if cfg!(target_os = "macos") {
+        "/usr/bin/open"
+    } else {
+        "xdg-open"
+    };
     tokio::spawn(async move {
-        match tokio::process::Command::new("/usr/bin/open")
+        match tokio::process::Command::new(OPENER)
             .arg(&url)
             .status()
             .await

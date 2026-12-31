@@ -2,7 +2,7 @@
 //! (`datalab-to/chandra-ocr-2`) client-side support:
 //! prompts, sampling/retry/stop settings, Surya 2.5 compact-format decoder,
 //! merged-cell normalizer, and HTML-to-grounding-markdown converter
-//! (ported from `cloud/datalab_server.py`, `surya-ocr==0.23.0`, and
+//! (ported from the former `cloud/datalab_server.py`, `surya-ocr==0.23.0`, and
 //! `chandra-ocr==0.2.0`).
 
 use std::fmt::Write as _;
@@ -223,6 +223,12 @@ pub fn grounded(raw: &str) -> String {
             format!("# {md}")
         } else {
             md
+        };
+        // Already markdown (an algorithm set with maths), so `post` must not fence it.
+        let g_label = if g_label == "code" && !md.contains("```") {
+            "algorithm"
+        } else {
+            g_label
         };
         out.push(format_block(g_label, bbox, Some(&md)));
     }

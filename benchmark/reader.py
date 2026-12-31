@@ -95,7 +95,7 @@ def main():
         home = Path(tmp)
         seed(home)
         with server(home) as base:
-            upload(base, "start.pdf", Path("cloud/fixtures/maths-3p.pdf").read_bytes())
+            upload(base, "start.pdf", Path("fixtures/maths-3p.pdf").read_bytes())
             (home / "notes").mkdir()
             subprocess.run(["node", "web/scripts/reader.mjs", base, tmp], check=True)
 

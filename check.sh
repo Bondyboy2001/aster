@@ -1,6 +1,6 @@
 #!/bin/sh
-# Every gate, parallelized across independent lanes (aster Rust, cloud/proxy,
-# benchmark/native, cloud pytest, web) with per-lane content-hash skipping.
+# Every gate, parallelized across independent lanes (aster Rust,
+# benchmark/native, models pytest, web) with per-lane content-hash skipping.
 # Set ASTER_FORCE_CHECK=1 to bypass stamps and force every gate.
 set -eu
 cd "$(dirname "$0")"
@@ -10,7 +10,6 @@ js() { bun run --silent --bun "$@"; }
 mkdir -p target
 force="${ASTER_FORCE_CHECK:-0}"
 root_stamp="target/.check-root.sha"
-proxy_stamp="target/.check-proxy.sha"
 bench_stamp="target/.check-bench.sha"
 py_stamp="target/.check-py.sha"
 web_stamp="target/.check-web.sha"
@@ -21,9 +20,8 @@ hash_paths() {
 }
 
 root_sum=$(hash_paths src build.rs Cargo.toml Cargo.lock .cargo)
-proxy_sum=$(hash_paths cloud/proxy/src cloud/proxy/Cargo.toml cloud/proxy/Cargo.lock)
 bench_sum=$(hash_paths benchmark/native/src benchmark/native/Cargo.toml benchmark/native/Cargo.lock)
-py_sum=$(hash_paths cloud/*.py)
+py_sum=$(hash_paths models)
 web_sum=""
 if [ -d web ]; then
   web_sum=$(hash_paths web/src web/package.json web/tsconfig.json web/tsconfig.node.json web/vite.config.ts web/bun.lock)
@@ -77,17 +75,11 @@ run_rust_crate() {
   fi
 }
 
-p_root="" p_proxy="" p_bench="" p_py="" p_web=""
+p_root="" p_bench="" p_py="" p_web=""
 if [ "$force" != 1 ] && [ -s "$root_stamp" ] && [ "$(cat "$root_stamp")" = "$root_sum" ]; then
   echo "Reusing passed aster Rust checks (sources unchanged)." >"$logs/root.log"
 else
   run_rust_crate root "" >"$logs/root.log" 2>&1 & p_root=$!; pids="$pids $p_root"
-fi
-
-if [ "$force" != 1 ] && [ -s "$proxy_stamp" ] && [ "$(cat "$proxy_stamp")" = "$proxy_sum" ]; then
-  echo "Reusing passed cloud/proxy Rust checks (sources unchanged)." >"$logs/proxy.log"
-else
-  run_rust_crate proxy "cloud/proxy/Cargo.toml" >"$logs/proxy.log" 2>&1 & p_proxy=$!; pids="$pids $p_proxy"
 fi
 
 if [ "$force" != 1 ] && [ -s "$bench_stamp" ] && [ "$(cat "$bench_stamp")" = "$bench_sum" ]; then
@@ -97,11 +89,11 @@ else
 fi
 
 if [ "$force" != 1 ] && [ -s "$py_stamp" ] && [ "$(cat "$py_stamp")" = "$py_sum" ]; then
-  echo "Reusing passed cloud Python tests (sources unchanged)." >"$logs/py.log"
+  echo "Reusing passed model server Python tests (sources unchanged)." >"$logs/py.log"
 else
-  # With only the adapter's own dependencies, on the containers' Python.
+  # With only the adapter's own dependencies.
   PYTHONDONTWRITEBYTECODE=1 uv run -q --no-project --python 3.12 --with fastapi --with httpx \
-    --with uvicorn --with pytest pytest -q -p no:cacheprovider cloud >"$logs/py.log" 2>&1 &
+    --with uvicorn --with pytest pytest -q -p no:cacheprovider models >"$logs/py.log" 2>&1 &
   p_py=$!; pids="$pids $p_py"
 fi
 
@@ -123,23 +115,21 @@ else
   : >"$logs/web.log"
 fi
 
-rc_root=0 rc_proxy=0 rc_bench=0 rc_py=0 rc_web=0
+rc_root=0 rc_bench=0 rc_py=0 rc_web=0
 [ -n "$p_root" ]  && { wait "$p_root"  || rc_root=$?; }
-[ -n "$p_proxy" ] && { wait "$p_proxy" || rc_proxy=$?; }
 [ -n "$p_bench" ] && { wait "$p_bench" || rc_bench=$?; }
 [ -n "$p_py" ]    && { wait "$p_py"    || rc_py=$?; }
 [ -n "$p_web" ]   && { wait "$p_web"   || rc_web=$?; }
 pids=""
 
-cat "$logs/root.log" "$logs/proxy.log" "$logs/bench.log" "$logs/py.log" "$logs/web.log"
+cat "$logs/root.log" "$logs/bench.log" "$logs/py.log" "$logs/web.log"
 
 [ "$rc_root" -eq 0 ]  && [ -n "$p_root" ]  && printf '%s\n' "$root_sum"  >"$root_stamp"
-[ "$rc_proxy" -eq 0 ] && [ -n "$p_proxy" ] && printf '%s\n' "$proxy_sum" >"$proxy_stamp"
 [ "$rc_bench" -eq 0 ] && [ -n "$p_bench" ] && printf '%s\n' "$bench_sum" >"$bench_stamp"
 [ "$rc_py" -eq 0 ]    && [ -n "$p_py" ]    && printf '%s\n' "$py_sum"    >"$py_stamp"
 [ "$rc_web" -eq 0 ]   && [ -n "$p_web" ]   && printf '%s\n' "$web_sum"   >"$web_stamp"
 
-if [ "$rc_root" -ne 0 ] || [ "$rc_proxy" -ne 0 ] || [ "$rc_bench" -ne 0 ] || [ "$rc_py" -ne 0 ] || [ "$rc_web" -ne 0 ]; then
+if [ "$rc_root" -ne 0 ] || [ "$rc_bench" -ne 0 ] || [ "$rc_py" -ne 0 ] || [ "$rc_web" -ne 0 ]; then
   exit 1
 fi
 echo "All checks passed."

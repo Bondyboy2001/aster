@@ -21,8 +21,7 @@
       tools?.open(tab);
     } catch(e){ui.fail(errorMessage(e));}
   }
-  import RunCost from "./RunCost.svelte";
-  import { estimate, pagesToRead } from "../cost";
+  import { expected } from "../pace";
   import Connect from "./Connect.svelte";
   import Dropdown from "./Dropdown.svelte";
   import Icon from "./Icon.svelte";
@@ -33,13 +32,11 @@
     app,
     ui,
     id,
-    creditCents,
     active = true,
   }: {
     app: OcrApp;
     ui: Ui;
     id: string;
-    creditCents: number | null;
     active?: boolean;
   } = $props();
   // The document doesn't change while this view shows it (App keys on it).
@@ -147,15 +144,14 @@
   });
   const EMPTY_BOXES: readonly BlockBox[] = [];
   let switching = $state(false);
-  const selection = $derived(!busy && !switching && !needsConnect ? choice.pages : null);
   const count = $derived(doc ? progress(doc) : { done: 0, total: 0 });
   /** Under the meter while something is under way: the server waking, or
    *  how far the job has got and about how long it has left. */
   const note = $derived.by(() => {
     if (status.state === "warming") return "Starting the server";
     if (!doc?.job) return null;
-    const estimateForJob = engine && estimate(engine.id, count.total, null);
-    const predicted = estimateForJob?.learned && count.total ? 1000 * estimateForJob.duration * (count.total-count.done) / count.total : null;
+    const whole = engine && count.total ? expected(engine.id, count.total) : null;
+    const predicted = whole == null ? null : (1000 * whole * (count.total - count.done)) / count.total;
     const left = app.timeLeft(docId) ?? predicted;
     return `${count.done} of ${count.total} pages${left === null ? "" : ` · ${timeLeftWords(left)}`}`;
   });
@@ -549,9 +545,6 @@
     <button class="btn soft export" disabled={!!editing || busy || !anyDone} onclick={() => openTools("Export")}>Export</button>
     <div class="runs" role="toolbar" aria-label="Convert">
       <button class="row run" aria-label="Run" disabled={!choice.hasPages || needsConnect} onclick={() => run()}><Icon name="play" />Run</button>
-      {#if engine && selection?.length}
-        <RunCost {engine} {creditCents} selected={selection.length} pages={pagesToRead(selection, states, choice.again)} />
-      {/if}
       {#if busy}
         <button class="icon-button stop tip-end" aria-label="Stop" data-tip="Stop" onclick={() => app.stop(docId)}><Icon name="stop" /></button>
       {/if}

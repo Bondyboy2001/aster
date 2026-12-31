@@ -25,7 +25,7 @@ test("proofreader: sidebar, toolbar and split panes", async ({ page }) => {
   await expect(sidebar.getByText("Library")).toHaveCount(0);
   await expect(sidebar.locator('.doc[aria-current="true"]')).toContainText("Stochastic calculus notes");
   const reader = page.getByRole("main", { name: "Page" });
-  await expect(reader.getByRole("button", { name: "Model" })).toHaveText("LightOnOCR");
+  await expect(reader.getByRole("button", { name: "Model" })).toHaveText("Surya");
   await expect(reader.getByRole("button", { name: "Pages", exact: true })).toHaveText("All 3 pages");
 
   // Run (and Stop, as a job runs) right under the choices; Save is a page tool.
@@ -242,10 +242,10 @@ test("not connected: the Connect form stands in for the markdown", async ({ page
 
 test("unreachable: an icon with the reason as its tooltip", async ({ page }) => {
   const stub = defaultStub();
-  stub.status = { state: "unreachable", message: "Modal is down", refused: false };
+  stub.status = { state: "unreachable", message: "The server is down", refused: false };
   await stubApi(page, stub);
   await page.goto("/");
-  await expect(page.getByRole("img", { name: "Server unreachable: Modal is down" })).toHaveAttribute("data-tip", "Modal is down");
+  await expect(page.getByRole("img", { name: "Server unreachable: The server is down" })).toHaveAttribute("data-tip", "The server is down");
 });
 
 test("a narrow window: page actions under the sheet, and the page scrolls", async ({ page }) => {
@@ -452,37 +452,36 @@ test("Model: search by name and select from alphabetical results", async ({ page
   const search = page.getByRole("searchbox", { name: "Search models" });
   const rows = page.getByRole("menuitemradio");
   await expect(search).toBeFocused();
-  await expect(rows).toHaveText(["Indra", "LightOnOCR", "OCRia-nano"]);
+  await expect(rows).toHaveText(["Chandra · Quality", "MinerU", "Surya"]);
   await search.fill("missing");
   await expect(page.getByText("No models found")).toBeVisible();
   await search.press("Escape");
   await expect(model).toBeFocused();
   await model.click();
   await expect(search).toHaveValue("");
-  await search.fill(" OCR ");
-  await expect(rows).toHaveText(["LightOnOCR", "OCRia-nano"]);
+  await search.fill(" RU ");
+  await expect(rows).toHaveText(["MinerU"]);
   await search.press("ArrowDown");
-  await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(model).toHaveText("OCRia-nano");
+  await expect(model).toHaveText("MinerU");
 });
 
-test("Model: a tick menu in the toolbar; a local engine doesn't read again", async ({ page }) => {
+test("Model: a tick menu in the toolbar; one that always reads the same doesn't read again", async ({ page }) => {
   const stub = defaultStub();
   await stubApi(page, stub);
   await page.goto("/");
   const model = page.getByRole("button", { name: "Model" });
-  await expect(model).toHaveText("LightOnOCR");
+  await expect(model).toHaveText("Surya");
   await expect(page.getByRole("button", { name: "Read again" })).toBeVisible();
   await model.click();
   const menu = page.getByRole("menu", { name: "Model" });
-  await expect(menu.getByRole("menuitemradio", { name: "LightOnOCR" })).toHaveAttribute("aria-checked", "true");
-  await expect(menu.getByRole("menuitemradio", { name: "OCRia-nano" })).toBeVisible();
-  await menu.getByRole("menuitemradio", { name: "OCRia-nano" }).click();
+  await expect(menu.getByRole("menuitemradio", { name: "Surya" })).toHaveAttribute("aria-checked", "true");
+  await expect(menu.getByRole("menuitemradio", { name: "MinerU" })).toBeVisible();
+  await menu.getByRole("menuitemradio", { name: "MinerU" }).click();
   await expect(menu).toHaveCount(0);
-  await expect(model).toHaveText("OCRia-nano");
-  expect(stub.engine).toBe("ocria");
-  // A local engine reads a page the same way every time.
+  await expect(model).toHaveText("MinerU");
+  expect(stub.engine).toBe("mineru");
+  // MinerU reads a page the same way every time.
   await expect(page.getByRole("button", { name: "Read again" })).toHaveCount(0);
 });
 
@@ -584,28 +583,28 @@ test("opening a document converted with another model shows its model badge and 
   stub.docs[1] = {
     ...stub.docs[1],
     done: 0,
-    conversions: [{ engine: "ocria", done: 41 }],
+    conversions: [{ engine: "mineru", done: 41 }],
   };
   stub.pages.b2 = [];
   await stubApi(page, stub);
   await page.route("**/api/engine", async (route) => {
     stub.engine = (route.request().postDataJSON() as { engine: string }).engine;
-    if (stub.engine === "ocria") {
+    if (stub.engine === "mineru") {
       stub.docs[1] = { ...stub.docs[1], done: 41 };
-      stub.pages.b2 = [{ ...stub.pages.a1[0], page: 1, md: "# Converted by OCRia", engine: "ocria" }];
+      stub.pages.b2 = [{ ...stub.pages.a1[0], page: 1, md: "# Converted by MinerU", engine: "mineru" }];
     }
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(stub.status) });
   });
   await page.goto("/");
 
-  // Sidebar displays the saved conversion and model even while LightOnOCR is active.
+  // Sidebar displays the saved conversion and model even while Surya is active.
   const row = page.getByRole("region", { name: "Documents" }).locator(".doc", { hasText: "Measure theory" });
   await expect(row).toContainText("41/41");
-  await expect(row).toContainText("OCRia-nano");
+  await expect(row).toContainText("MinerU");
 
-  // Clicking the document automatically switches to OCRia-nano and shows its pages + badge.
+  // Clicking the document automatically switches to MinerU and shows its pages + badge.
   await row.click();
-  await expect(page.getByRole("button", { name: "Model" })).toHaveText("OCRia-nano");
-  await expect(page.getByRole("document", { name: "Markdown" })).toContainText("Converted by OCRia");
-  await expect(page.getByRole("region", { name: "This page" }).locator(".model-tag")).toHaveText("OCRia-nano");
+  await expect(page.getByRole("button", { name: "Model" })).toHaveText("MinerU");
+  await expect(page.getByRole("document", { name: "Markdown" })).toContainText("Converted by MinerU");
+  await expect(page.getByRole("region", { name: "This page" }).locator(".model-tag")).toHaveText("MinerU");
 });

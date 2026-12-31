@@ -25,7 +25,7 @@ function setup({ status = { state: "connected" }, docs = [doc()], cached = [], a
   server
     .on("GET /api/status", () => state.status)
     .on("GET /api/docs", () => state.docs)
-    .on("GET /api/settings", () => ({ outputDir: "/notes", engine: "lightOn" }))
+    .on("GET /api/settings", () => ({ outputDir: "/notes", engine: "surya" }))
     .on("GET /api/docs/d1/index", () => ({
       done: state.cached.map((p) => p.page),
       edited: state.cached.filter((p) => p.edited).map((p) => p.page),
@@ -733,9 +733,9 @@ describe("connect", () => {
     });
     await app.init();
     await app.open("d1");
-    await app.connect("https://x.modal.run", "secret");
+    await app.connect("https://x.example", "secret");
     await settle();
-    expect(server.called("POST /api/connect")[0].body).toEqual({ url: "https://x.modal.run", key: "secret" });
+    expect(server.called("POST /api/connect")[0].body).toEqual({ url: "https://x.example", key: "secret" });
     expect(app.status.state).toBe("connected");
   });
 
@@ -749,10 +749,10 @@ describe("connect", () => {
     const pages = await app.open("d1");
     const before = server.stream("d1");
     expect(pages.get(1)?.md).toBe("cloud");
-    await app.useEngine("indra");
-    expect(server.called("POST /api/engine")[0].body).toEqual({ engine: "indra" });
+    await app.useEngine("mineru");
+    expect(server.called("POST /api/engine")[0].body).toEqual({ engine: "mineru" });
     expect(app.status.state).toBe("warming");
-    expect(app.settings?.engine).toBe("indra");
+    expect(app.settings?.engine).toBe("mineru");
     expect(pages.has(1)).toBe(false);
     expect(pages.get(2)?.md).toBe("local");
     expect(before.readyState).toBe(STREAM_CLOSED);
@@ -798,6 +798,6 @@ describe("connect", () => {
     await app.init();
     await app.open("d2");
     expect(server.called("POST /api/engine")).toHaveLength(0);
-    expect(app.settings?.engine).toBe("lightOn");
+    expect(app.settings?.engine).toBe("surya");
   });
 });

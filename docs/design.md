@@ -2,12 +2,13 @@
 
 Status: approved in chat by Harry, 2026-10-16. Updated 2026-10-17: the
 filmstrip and the Settings dialog were removed and a Model choice added to
-the toolbar.
+the toolbar. Updated 2026-12-30: the models run on Harry's Linux PC. They ran on
+Modal before, and everything for that was removed.
 
 ## Intent
 
 Turn maths-heavy PDFs (papers, textbooks) into markdown notes with
-LightOnOCR-3-4B running on Harry's Modal account, from a small app in the
+OCR models running on Harry's Linux PC, from a small app in the
 browser at **http://localhost:7070**, completely separate from Orchid. Nothing
 heavy runs on the Mac. Output lands as `.md` + figure images in a folder Harry
 picks (default: his Obsidian vault), so Orchid/Obsidian just see new notes.
@@ -19,8 +20,7 @@ Orchid's OCR modules: `pdf.rs` (pdfium render without annotations, page keys), `
 (streaming OpenAI-compatible client, /health warm-up, retries), `config.rs`
 (0600 connection file), `cache.rs` (per-page cache), `queue.rs` (jobs,
 persistence), `runner.rs` (orchestrator: 32 in flight, shared warm-up, focus,
-token batching, resume, cancellation). Server: `cloud/` (Modal app,
-deploy.sh, fixtures, bench notes). Settings: prompt `grounding`, max_side
+token batching, resume, cancellation). Settings (MinerU): prompt `grounding`, max_side
 2048, max_tokens 6144, 32 pages in flight, figure label `image`.
 
 Removed vs Orchid: vault ties, renames/forget of vault paths, Tauri commands
@@ -29,8 +29,8 @@ and channels.
 ## Architecture
 
 ```
-Browser (Svelte 5 + Vite, pdf.js, KaTeX)  ⇄  aster (Rust, axum, 127.0.0.1:7070)  ⇄  Modal (vLLM LightOnOCR-3)
-           fetch + SSE                         one binary, web UI embedded              HTTPS + SSE
+Browser (Svelte 5 + Vite, pdf.js, KaTeX)  ⇄  aster (Rust, axum, 127.0.0.1:7070)  ⇄  the PC (vLLM: Surya, Chandra, MinerU)
+           fetch + SSE                         one binary, web UI embedded              HTTP + SSE, over Tailscale from the Mac
 ```
 
 - One Rust binary `aster` (the Cargo workspace root is the repo root),
@@ -51,7 +51,8 @@ Browser (Svelte 5 + Vite, pdf.js, KaTeX)  ⇄  aster (Rust, axum, 127.0.0.1:7070
   `~/Library/Application Support/aster/jobs.json`. Connection
   `~/Library/Application Support/aster/ocr.json` (0600); on first run, if
   missing, copy from `~/Library/Application Support/dev.orchid.app/ocr.json`.
-  `cloud/deploy.sh` writes the new path. Settings (output folder, engine)
+  `scripts/setup-ocr-local.sh` writes the PC's connections and
+  `scripts/share-ocr-local.sh` the Mac's. Settings (output folder, engine)
   `~/Library/Application Support/aster/settings.json`, default output
   folder from Orchid’s `default-vault.json` with the legacy Obsidian folder as fallback.
   Whole-document saves use the leading page-one H1 as the filename and omit
@@ -63,69 +64,45 @@ Browser (Svelte 5 + Vite, pdf.js, KaTeX)  ⇄  aster (Rust, axum, 127.0.0.1:7070
 
 The Model menu lists engines alphabetically and focuses a case-insensitive
 name search. Enter picks the first result and Escape cancels. The selection
-is stored in `settings.json` under `engine` (`"lightOn"` by default). Each is one row of
+is stored in `settings.json` under `engine` (`"surya"` by default). Each is one row of
 `ENGINES` in `src/engine.rs` (label, model, note label, pages in flight,
-connection file), which the UI reads from `GET /api/engines`:
+connection file), which the UI reads from `GET /api/engines`.
 
-- **GLM-OCR** (`glm`) runs [zai-org/GLM-OCR](https://huggingface.co/zai-org/GLM-OCR)
-  in text recognition mode on the full page, with 16 pages in flight.
-- **Nanonets-OCR-s** (`nanonets`) runs [nanonets/Nanonets-OCR-s](https://huggingface.co/nanonets/Nanonets-OCR-s)
-  through Transformers, one page at a time. It returns Markdown with HTML tables and LaTeX.
-  Neither model crops figures.
-- **LightOnOCR** (`lightOn`): LightOnOCR-3-4B on Modal, through the connection
-  file. Best on maths. 32 pages in flight.
-- **OXR** (`oxr`, added 2026-10-24): SoMark's `SoMarkAI/OXR-1.0` (1.3B, a
-  D-FINE layout model plus a vLLM model that reads each block and the reading
-  order) on Modal (an A10G, or else an L4), `cloud/modal_oxr.py` (app `orchid-ocr-oxr`, deployed with
-  `sh cloud/deploy.sh oxr`, which writes `oxr.json` beside `ocr.json` with the
-  same key). In the container, `cloud/oxr_server.py` runs OXR's own pipeline
-  on each page and answers like the LightOnOCR server, in grounding format,
-  one block per OXR block in reading order (titles `# `, formulas `$$` with
-  their `\tag`, tables HTML, pictures `![image](box)` for the app to crop,
-  page headers and footers left out), so the runner, the client and `post.rs`
-  are the same. On top of OXR's pipeline the server drops text the layout
-  model also found inside a code block, table or formula (the bigger block
-  holds it; plain words in a formula's box of their own size drop the formula
-  instead, a misread line), and streams each model request, cutting it off as
-  soon as it repeats itself; a reply that loops or hits the token limit is
-  asked once more with OXR's recovery options (its repetition penalty), and a
-  block that still loops keeps its text up to the loop; a page with a block
-  cut short again ends `length`, so the app marks it as cut
-  short and it shows under To redo. Read again sends a temperature, which the server passes to
-  OXR. Without `oxr.json` it isn't connected, and the Connect form (with OXR
-  chosen) saves its address and key there; `ocr.json` stays LightOnOCR's. Pages in
-  flight: its row's, the server's `PAGES`.
+They run on the Linux PC, each as a systemd
+user socket that starts its server on the first request and stops it after 5
+idle minutes (`scripts/ocr-local.py`; versions and ports in `models/pins.json`).
+Each is vLLM alone, but for MinerU. Models take turns on the graphics card: one that needs
+more room than is free waits for the others to finish their pages.
+
+Twelve more were tried and removed on 2026-12-31, as none beat these four:
+LightOnOCR, OXR, Unlimited-OCR-2, PaddleOCR-VL, DT-OCR, dots.mocr, OCRia-nano,
+OCRia-1, GLM-OCR, Nanonets, Indra and Granite Docling. The nearest was OCRia-1,
+level with Chandra on a code book (88.5 against 88.9) but slower and without
+figures. Old studies in `docs/notes` still name them.
+
+- **MinerU** (`mineru`, added 2026-12-31):
+  [opendatalab/MinerU2.5-Pro-2605-1.2B](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B)
+  behind `models/mineru_server.py`. Its own client (`mineru-vl-utils`) finds the
+  regions of a page, then reads each. The model holds 8,192 tokens at most.
+  Strong on the maths of a real paper (99.8), but it takes some code listings
+  for pictures (at least 5 of a code book's 186 pages), and their text is lost.
 - **Surya** (`surya`) and **Chandra** (`chandra`), added 2026-10-29: Datalab's
-  `datalab-to/surya-ocr-2.5` (0.7B, on an A10G, 32 pages in flight) and
-  `datalab-to/chandra-ocr-2` (4B, on an A10G, up to 32 pages per worker), each on
-  Modal behind vLLM and `adapter.py --proxy` (`cloud/modal_surya.py`, app
-  `orchid-ocr-surya`; `cloud/modal_chandra.py`, app `orchid-ocr-chandra`;
-  deployed with `sh cloud/deploy.sh surya` / `chandra`, which write
-  `surya.json` / `chandra.json` beside `ocr.json` with the same key).
-  For Chandra runs needing OCR on at least 40 distinct page numbers,
-  Aster allows 64 requests in flight across four A10G workers. Smaller
-  runs stay at 16 in flight to reduce time to the first result.
+  `datalab-to/surya-ocr-2.5` (0.7B, 32 pages in flight) and
+  `datalab-to/chandra-ocr-2` (4B, 32 pages in flight), each vLLM alone.
   When a Chandra run starts with no pages in flight, the first
-  queued page gets priority. The other pages prepare in parallel.
-  On a configured HTTPS Modal Chandra connection, the first upload can
-  overlap the shared health check. Followers and retries wait for readiness.
+  queued page gets priority. The other pages prepare in parallel and wait
+  for the shared health check.
   When a viewer is waiting, followers start after the first token or
   600 ms from the first upload, whichever comes first. A shared four-second
   fallback prevents a stalled first render from holding every other
-  upload. The server sends the first 512 bytes of the leading stream
-  without the usual 30 ms batching. The reader draws this opening on
+  upload. The reader draws the opening on
   animation frames and then returns to its normal 90 ms throttle.
   Navigating away or the last subscriber disconnecting
-  releases the hold. Jobs with no subscriber skip the hold entirely. Chandra
-  targets 16 inputs per Modal worker and accepts at most 20, so the first
-  worker to start leaves pages for the others. It allows 32 vLLM sequences per GPU
-  and schedules up to 8,192 tokens per step.
+  releases the hold. Jobs with no subscriber skip the hold entirely.
   Chandra can start 16 uploads immediately and replenishes one upload
   slot every 80 ms. At most 16 requests can be waiting for response
   headers. Each header response frees a slot while the page streams.
-  Cancellation and network errors also release the slot.
-  Ordinary cache hits do not count toward this threshold. Explicit rereads
-  count. The estimate includes all four workers’ startup and idle time. Both
+  Cancellation and network errors also release the slot. Both
   read a whole page in one request with the prompt Datalab's client sends and
   answer in HTML layout divs with 0–1000 boxes (Surya 2.5 in a compact token
   form). `src/ocr/datalab.rs` and `src/ocr/client.rs` send each model's prompt
@@ -137,15 +114,12 @@ connection file), which the UI reads from `GET /api/engines`:
   cells) into grounding blocks in Rust: markdown via Chandra's Markdownify
   rules (titles `# `, maths `$` / `$$`, tables HTML with their maths in `$`),
   pictures `![image](box)` for the app to crop, page headers and footers left
-  out. Read again's temperature is passed on. The connection files work as
-  OXR's.
+  out. Read again's temperature is passed on.
 - **Xiaomi** (`xiaomi`, added 2026-10-30): `xiaomi-research/Xiaomi-OCR-0`
-  (0.8B, Qwen3.5, Apache-2.0) on an A10G (or else an L4) behind vLLM (Surya's image), 32 pages
-  in flight (`cloud/modal_xiaomi.py`, app `orchid-ocr-xiaomi`; deployed with
-  `sh cloud/deploy.sh xiaomi`, which writes `xiaomi.json` beside `ocr.json`
-  with the same key). `src/ocr/xiaomi.rs` and `src/ocr/client.rs` read a whole
+  (0.8B, Qwen3.5, Apache-2.0) behind vLLM, 32 pages
+  in flight, connected through `xiaomi.json`. `src/ocr/xiaomi.rs` and `src/ocr/client.rs` read a whole
   page the way Xiaomi's own pipeline does (its whole-page prompt, the page at
-  most 2048 px a side, top_p 0.8, thinking off) behind `adapter.py --proxy`
+  most 2048 px a side, top_p 0.8, thinking off)
   and answer with its markdown as one block with no box: maths in `\(` / `\[`
   (the app makes them `$` / `$$`), tables in OTSL made HTML in Rust, headers
   and footers left out by the prompt. No boxes, so no figures and no
@@ -155,71 +129,30 @@ connection file), which the UI reads from `GET /api/engines`:
   ends `length`. Read again's temperature is passed on. Xiaomi's optional
   region mode (a PP-DocLayoutV3 layout pass, which would give boxes and
   figures) isn't used.
-- **Unlimited-OCR-2** (`unlimited`, added 2026-11-22): Baidu's
-  `baidu/Unlimited-OCR-2` (3.3B, MIT) on an A10G (or else an L4), 16 pages in
-  flight (`cloud/modal_unlimited.py`, app `orchid-ocr-unlimited`; deployed
-  with `sh cloud/deploy.sh unlimited`, which writes `unlimited.json` beside
-  `ocr.json` with the same key). The model has its own architecture and
-  answers in layout blocks (`<PAGE><BLOCK>label[LEVELn][box]<FORK>text`), not
-  markdown, so `src/ocr/unlimited.rs` reads a whole page the way Baidu's
-  pipeline does (its `<PAGE><image>` prompt in gundam tiled mode, with
-  SGLang's n-gram logit processor injected by `adapter.py --proxy`) and
-  converts the blocks in Rust to grounding format: titles `# ` * level, tables
-  kept as HTML, pictures `![image](box)` for the app to crop, page headers,
-  footers and page numbers left out, same-page `<MERGE>` continuations as
-  `text+`. SGLang serves it (`lmsysorg/sglang` image plus the customized wheel
-  the model's repository ships; vLLM's support is newer than the pinned image).
-  The reply is streamed live in `src/ocr/client.rs` and cut off at a loop,
-  then asked once more at 0.2 more temperature and top_p 0.95; a page that
-  loops again keeps its text up to the loop and ends `length`, as does one
-  that hits the 8192-token budget twice. Read again's temperature is passed on.
-- **PaddleOCR-VL** (`paddle`, added 2026-12-03): Baidu's
-  `PaddlePaddle/PaddleOCR-VL-1.8` (0.9B VLM paired with PP-DocLayoutV4) on an
-  A10G (or else an L4), 16 pages in flight (`cloud/modal_paddle.py`, app
-  `orchid-ocr-paddle`; deployed with `sh cloud/deploy.sh paddle`, which writes
-  `paddle.json` beside `ocr.json` with the same key). In the container
-  `cloud/paddle_server.py` runs `PaddleOCRVL` (`pipeline_version="v1.8"`,
-  layout detection on CPU, `vl_rec_backend="vllm-server"`) and converts
-  `parsing_res_list` blocks to grounding format: `doc_title` as `# `,
-  section titles as `## `, display formulas wrapped in `$$`, tables kept as
-  HTML, pictures (`image`, `chart`, `seal`) as `![image](box)` for the app to
-  crop, and headers, footers, page numbers and aside text left out.
-- The two remaining GPU-pipeline adapters share `cloud/adapter.py` (the API
-  with its auth, health and SSE reply, request parsing, the grounding line,
-  the streaming loop that cuts a reply off at a loop, and the retry once a
-  reply is cut short), and the reply that starts at once with keepalive
-  comments while the page is read (so Modal never answers 303 to a slow page)
-  and reports a failed read as an error event. Unlimited runs on SGLang
-  behind `adapter.py --proxy`, and Surya, Chandra, and Xiaomi run on vLLM
-  behind `adapter.py --proxy`, with all four models' prompt, parsing, loop
-  detection and retry logic in Rust (`src/ocr/datalab.rs`, `src/ocr/xiaomi.rs`,
-  and `src/ocr/unlimited.rs`). `adapter.py` imports only fastapi, httpx and
-  uvicorn, as it runs in OXR's venv, the paddle venv, and the base
-  image's Python. The Modal vLLM apps share `cloud/modal_vllm.py` (the vLLM
-  image, the weights Volume and its download marker, the `serve` settings,
-  starting vLLM and the adapter and taking the container down if either dies),
-  and Surya's and Chandra's also `cloud/modal_datalab.py` (their image and
-  start-up). LightOnOCR's `cloud/modal_ocr.py` is vLLM alone and keeps its own.
-- **OCRia-nano** (`ocria`): [LlamaIndex OCRia-nano](https://huggingface.co/llamaindex/OCRia-nano)
-  1.5.2, run by LiteParse 2.26.0 on Modal CPU. The adapter converts LiteParse
-  layout blocks to Markdown, preserving reading order, table cells and spans.
-  Deploy with `sh cloud/deploy.sh ocria`, which writes `ocria.json`.
-- **Indra** (`indra`): [Datalab Indra OCR](https://huggingface.co/datalab-to/indra-ocr)
-  1.2.0 on Modal CPU, with maths enabled. Deploy with `sh cloud/deploy.sh indra`,
-  which writes `indra.json`.
-- Both CPU engines read four pages concurrently in each app's container,
-  with two CPU cores allocated per worker. The image build installs the
-  original weights. `cloud/cpu_ocr.py` serves the same HTTP and SSE API as the
-  other engines. The Rust formatters in `cloud/proxy/src/` normalise the OCR
-  results into grounding Markdown. All engines scale to zero. Chandra uses a 120-second
-  idle window. The runner rechecks health after 20 seconds of silence.
+- **The same output from every engine**: rules that aren't about one model's
+  reply format belong in `src/ocr/post.rs`, which every page goes through, not
+  in an adapter. A `code` block is fenced unless it is already (one set with
+  maths keeps its lines with hard breaks instead, as maths doesn't render in a
+  fence), and an equation number that is a text block of its own beside a
+  display equation becomes that equation's `\tag`. Engines that give no blocks
+  (Xiaomi) are not covered by these two. Pages already saved
+  keep their text until read again.
+- `models/adapter.py` is the API in front of MinerU: its auth, health and SSE
+  reply, request parsing, the grounding line, the streaming loop that cuts a
+  reply off at a loop, and the retry once a reply is cut short. The reply starts
+  at once with keepalive comments while the page is read, and reports a failed
+  read as an error event. For Surya, Chandra and Xiaomi the prompt, parsing, loop
+  detection and retry logic are in Rust (`src/ocr/datalab.rs`,
+  `src/ocr/xiaomi.rs`). `adapter.py` imports only fastapi, httpx and uvicorn.
+- The runner rechecks health after 20 seconds of silence.
 - Importing a PDF with uncached pages warms the selected engine. Concurrent
   pages share the warm-up. Set `ASTER_PREWARM=0` at server start to defer it
   until Run. Fully cached imports never request a warm-up.
 - Code indentation comes from the PDF, for every engine (`src/ocr/indent.rs`).
   A model sees one page at a time, so code carried over from the page before
   often comes back at the left margin. Where the PDF has its text, each line's
-  position in the fixed-width font gives its indent. Only the leading spaces
+  position in the fixed-width font gives its indent. Notes in the margin
+  beside a listing are not part of it and don't end it. Only the leading spaces
   of lines in fenced code change, and only when at least 80% of the fence's
   lines are found on the PDF page. The indents are kept in `indent.json`
   beside the page, whose `page.md` stays as the model wrote it, and are applied
@@ -253,7 +186,9 @@ connection file), which the UI reads from `GET /api/engines`:
   be lost. Prose, inline maths, code and figures stay Chandra's.
 - The page is shown first (`pageDone`) and again once its equations are
   checked. Pages being checked don't count against Chandra's pages in flight,
-  but the job ends only when they are done. If Xiaomi can't be reached, fails
+  but the job ends only when they are done. On one graphics card Xiaomi starts only once
+  Chandra has finished, so pages wait for it as long as others are being read,
+  and 5 minutes more. If Xiaomi can't be reached, fails
   twice or answers nothing, the page stays as it is, and the log says so.
   The replaced lines are kept in `maths.json` beside the page, whose `page.md`
   isn't changed, and Xiaomi's reading is cached as its own page. Pages saved
@@ -276,12 +211,11 @@ the two can't drift.
 
 | Method | Path | Body → Response |
 |---|---|---|
-| GET | `/api/billing` | Monthly Modal workspace allowance, applied credits and billed cost in US cents, checkedAt in Unix seconds, or null if unavailable. |
 | GET | `/api/status` | → `OcrStatus` = `{state:"notConnected"} \| {state:"connected"} \| {state:"warming"} \| {state:"unreachable", message, refused: bool}` |
-| POST | `/api/connect` | `{url, key}` → `OcrStatus` (checks `/v1/models`, saves to the chosen cloud engine's file: `ocr.json`, `oxr.json`, `surya.json`, `chandra.json`, `xiaomi.json`, `unlimited.json`, `paddle.json`, `ocria.json` or `indra.json`) |
-| GET/PUT | `/api/settings` | `{outputDir, engine}` (`engine`: `"lightOn" \| "oxr" \| "surya" \| "chandra" \| "xiaomi" \| "unlimited" \| "paddle" \| "ocria" \| "indra"`; a PUT changes only the folder; the UI only reads it) |
+| POST | `/api/connect` | `{url, key}` → `OcrStatus` (checks `/v1/models`, saves to the chosen engine's file: `surya.json`, `chandra.json`, `xiaomi.json` or `mineru.json`) |
+| GET/PUT | `/api/settings` | `{outputDir, engine}` (`engine`: `"surya" \| "chandra" \| "xiaomi" \| "mineru"`; a PUT changes only the folder; the UI only reads it) |
 | POST | `/api/engine` | `{engine}` → `OcrStatus` (loads the connection, switches the runner, saves) |
-| GET | `/api/engines` | → `{id, label, about, readAgain}[]` (the Model menu: `about` for its tooltip; `readAgain` false for OCRia-nano and Indra) |
+| GET | `/api/engines` | → `{id, label, about, readAgain, connected}[]` (the Model menu: `about` for its tooltip; `readAgain` false for MinerU) |
 | POST | `/api/docs?name=<file name>` | raw PDF bytes (`application/pdf`) → `Doc` |
 | GET | `/api/docs` | → `Doc[]` newest first |
 | DELETE | `/api/docs/:id` | → 204 (stops its job, removes stored PDF; cache kept) |
@@ -319,8 +253,8 @@ overwrites); figures to `<folder>/.attachments/<name>/p<N>-fig<K>.png`
 `![alt](.attachments/<name>/p<N>-fig<K>.png)` (URL-encoded spaces). Pages in
 order, a blank line apart, with no page marks (Harry's ask, 2026-10-20: Orchid
 showed the old `<!-- page N -->` lines; Copy all markdown follows suit). Front matter:
-`source: "<original pdf name>"`, `ocr:` the engine that read the pages
-(`lighton-3-4b`, `oxr-1.0`, `surya-ocr-2.5`, `chandra-ocr-2`, `xiaomi-ocr-0`, `unlimited-ocr-2`, `paddleocr-vl-1.8`, `ocria-nano-1.5.2` or `indra-ocr-1.2.0`). `onlyDone:false` with
+only
+`link: [<name>.pdf](.pdf/<name>.pdf)`, the PDF beside the note. `onlyDone:false` with
 missing pages → 409 `{kind:"incomplete"}`; the UI then offers "Convert N
 more" (run remaining, save when `finished`) or "Save done pages". Edited pages
 are saved as edited.
@@ -331,7 +265,7 @@ each with `temperature` 0.2 and `top_p` 0.9 (`AGAIN_TEMPERATURE`; every first
 reading is at 0, so a plain Run of a done page always gives the same text),
 and caches the new reading over the old one (`Cache::put_over`), which stays
 until then. The UI offers it on a done page's head (Read again) for
-the engines that support sampling. OCRia-nano and Indra are deterministic.
+the engines that support sampling. MinerU is deterministic.
 
 A part: `pages: [from, to]` saves only those pages, as `<name> p<from>–<to>.md`
 (`<name> p<N>.md` for one page), with its own record in `saves.json`
@@ -356,13 +290,13 @@ removing only figure files it wrote before and no longer uses; `new` is the
 numbered, never-overwrite save. `openUrl` is `orchid://open?path=…` (the note's
 absolute path, percent-encoded): Orchid opens the vault holding the note (or its
 folder) and the note. Every save (also one with nothing to write) opens the
-note in Orchid at once: the server runs macOS `open` on `openUrl` (not with
+note in Orchid at once: the server runs `open` (macOS) or `xdg-open` (Linux) on `openUrl` (not with
 the fake model, whose notes are throwaway); the "Saved." toast opens it again.
 
 ## Reader UI — Proofreader
 
 - A 222px left sidebar holds the Aster flower and wordmark, Reader and
-  Benchmark links, the Reader's document queue, Add PDF and Modal credits.
+  Benchmark links, the Reader's document queue and Add PDF.
 - The workspace splits evenly between Original PDF and Markdown. The PDF
   fits the available space on a warm grey desk. Its zoom buttons adjust
   the scale in 25% steps. The Markdown pane scrolls independently and uses
@@ -380,10 +314,7 @@ the fake model, whose notes are throwaway); the "Saved." toast opens it again.
     pages (default), or pages to redo. Redo moves to the first failed or
     truncated page. Range keeps its field open so Enter can run the selection.
     **Run** is a filled plum button. Stop appears beside it
-    while a job runs. Before Run, show the selected
-    engine's estimated active cost and number of uncached pages beside Run.
-    Redo counts all requested pages. Click the estimate for a separate session
-    estimate and the approximate pages covered by remaining Modal credits.
+    while a job runs.
     Show a 3px toolbar meter of pages done in a soft plum, with a sweep
     while warming or generating, and a muted note only while
     something is under way (`Starting the server`, or `3 of 9 pages · about
@@ -431,21 +362,19 @@ the fake model, whose notes are throwaway); the "Saved." toast opens it again.
 
 - Rust: the carried-over unit tests keep passing; API tests (axum + `tower`
   `oneshot`) with the shared fake OCR server; `ASTER_REAL=1` real 3-page
-  test (manual, costs credits).
+  test (manual).
 - UI: vitest for state logic; one Playwright smoke test against the real
   binary with the fake OCR server (`ASTER_FAKE=1` env makes the server use
   an in-process fake model).
-- Cloud: `cloud/test_adapter.py` (pytest, run by `uv` with only the adapter's
-  dependencies) tests `cloud/adapter.py` with a fake model stream and
+- Models: `models/test_adapter.py` (pytest, run by `uv` with only the adapter's
+  dependencies) tests `models/adapter.py` with a fake model stream and
   FastAPI's test client: loop cut-off, retry, request parsing, blocks, auth,
-  health and the streamed reply, so a change there needs no Modal redeploy
-  to check. The model-specific parts of each adapter are only checked on
-  Modal. Rust unit tests in `cloud/proxy/src/ocria.rs`, `cloud/proxy/src/indra.rs`, `src/ocr/datalab.rs`,
-  `src/ocr/xiaomi.rs`, and `src/ocr/unlimited.rs` cover their parsers and
-  formatting;
-  `cloud/test_paddle_server.py` covers PaddleOCR-VL's block-to-grounding conversion.
+  health and the streamed reply. `models/test_mineru_server.py` covers
+  MinerU's block-to-grounding conversion. Rust unit tests in
+  `src/ocr/datalab.rs` and `src/ocr/xiaomi.rs` cover
+  their parsers and formatting.
 - Gates: `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test`, the
-  cloud adapter tests, `npm run check`, `npm test`, `npx playwright
+  model server tests, `npm run check`, `npm test`, `npx playwright
   test` — one `sh check.sh`.
 
 ## Benchmark tab
@@ -456,11 +385,10 @@ local `benchmark/report.json` in Aster’s data folder, or null). It stays
 separate from the Reader library and persists independently of PDF removal.
 The report contains extracted text. Keep it outside the repository.
 Run `python3 scripts/score_textbooks.py` to reproduce the December review
-scores from this file without calling Modal.
+scores from this file without calling a model.
 
 The controlled study is stored in `benchmark/v2` under the Aster data folder.
-`GET /api/benchmark/study` returns the samples, trials, grades and optional
-billing data. `GET /api/benchmark/source` serves the exercise PDF. Leaderboard
+`GET /api/benchmark/study` returns the samples, trials and grades. `GET /api/benchmark/source` serves the exercise PDF. Leaderboard
 aggregates the applicable dimensions per trial, then averages trials.
 Compare shows a word diff and the original page. Failures lists flagged
 readings in ascending score order. Reviewers can override a flag without
@@ -494,7 +422,7 @@ reproduction steps are in [benchmark setup](../benchmark/README.md).
 
 ## Document tools · 17 December 2026
 
-Chandra is marked as the quality recommendation. Existing model selections and the LightOnOCR installation default remain unchanged. Press ⌘F or Ctrl+F outside the editor to open Document tools on the Find tab.
+Chandra is marked as the quality recommendation. Press ⌘F or Ctrl+F outside the editor to open Document tools on the Find tab.
 
 - Find searches converted Markdown, including unloaded pages. Each matching page has a snippet that jumps to that page.
 - Check compares converted pages with embedded PDF text, font sizes, code positions and Markdown structure. Findings are review hints. Scans without text get structural checks only.
@@ -502,10 +430,10 @@ Chandra is marked as the quality recommendation. Existing model selections and t
 - Region sends only the selected crop for OCR, with a separate cache key. Copy the result into a note or the editor. The page is unchanged.
 - While the current page is queued or converting before visible OCR text arrives, the Markdown pane shows a centered waiting status (`Starting the server…`, `Queued…`, or `Converting page N…`) and switches immediately to live rendered Markdown on the first visible token.
 - Find loads saved readings independently so switching tools does not wait on search. Late search responses are discarded when the dialog closes or changes tabs.
-- Convert uses one model for the entire unread selection. Quality selects Chandra, Fast selects Surya and Economy chooses a connected engine by estimated session cost. The selected model and estimate are visible before conversion. Convert submits the visible page first through the same persistent queue as Run. The model is stored with the job. Stop cancels the remaining work. Closing the tab does not stop the job. Existing per-page choices remain accessible.
+- Convert uses one model for the entire unread selection. Quality selects Chandra and Fast selects Surya. The selected model is visible before conversion. Convert submits the visible page first through the same persistent queue as Run. The model is stored with the job. Stop cancels the remaining work. Closing the tab does not stop the job. Existing per-page choices remain accessible.
 - Export suggests chapter starts from PDF bookmarks, then Markdown headings. Adjust the page numbers and titles before exporting one note or separate chapters. Only complete documents can use this export. Each code join requires approval. When lines match the PDF, monospaced positions supply indentation. Otherwise the editor previews a suggested offset. Changes affect export only. The ordinary Save workflow remains separate.
 
-POST /api/docs/{id}/alternative accepts page, engine and optional region [left, top, right, bottom] in thousandths. GET /api/docs/{id}/choices lists overrides. PUT accepts page, engine and base. Overrides are stored in choices/{id}-{settings}.json and select the page's original cache entry, figures and timing. Save accepts optional chapter and joins keyed by the page before a break. Browser-local timing history groups completed standard runs by model and length (10–39, 40–159 and 160+ pages). Estimates exclude startup from conversion time and include estimated startup and idle overhead in session cost.
+POST /api/docs/{id}/alternative accepts page, engine and optional region [left, top, right, bottom] in thousandths. GET /api/docs/{id}/choices lists overrides. PUT accepts page, engine and base. Overrides are stored in choices/{id}-{settings}.json and select the page's original cache entry, figures and timing. Save accepts optional chapter and joins keyed by the page before a break. Browser-local timing history groups completed standard runs by model and length (10–39, 40–159 and 160+ pages). Estimates exclude startup.
 
 ## Library and reader preferences · 17 December 2026
 

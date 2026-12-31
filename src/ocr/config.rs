@@ -1,7 +1,7 @@
-//! The OCR connection file: where the cloud model lives and the key to use it.
+//! The OCR connection file: where the model runs and the key to use it.
 //!
-//! It is one small JSON file per cloud engine in the app's data folder
-//! (`ocr.json` for LightOnOCR), holding `{url, key}`; the model comes from the
+//! It is one small JSON file per engine in the app's data folder
+//! (`surya.json` for Surya), holding `{url, key}`; the model comes from the
 //! engine table (files from before 2026-11-17 also name it, which is ignored).
 //! The key is a secret, so the file is private to the user (mode 0600), and the
 //! key is kept out of every `Debug` print, out of the logs and out of the
@@ -20,6 +20,16 @@ use crate::files::write_json_private;
 pub struct Connection {
     pub url: String,
     pub key: String,
+}
+
+impl Connection {
+    /// The server is on this computer.
+    pub fn is_local(&self) -> bool {
+        reqwest::Url::parse(self.url.trim())
+            .ok()
+            .and_then(|u| u.host_str().map(str::to_owned))
+            .is_some_and(|h| h == "127.0.0.1" || h == "localhost" || h == "[::1]")
+    }
 }
 
 // Written by hand so the key can never show up in a log line or a panic.
@@ -50,7 +60,7 @@ mod tests {
 
     fn sample() -> Connection {
         Connection {
-            url: "https://example.modal.run".into(),
+            url: "https://example.org".into(),
             key: "sk-secret-123".into(),
         }
     }

@@ -2,6 +2,8 @@
 # Start Aster: fetch pdfium and build the UI and the server if needed,
 # run the server in the background unless it is already running, then open
 # http://localhost:7070. The server logs to ~/Library/Logs/aster.log.
+# On Linux it runs as the systemd user service `aster` (made here the first
+# time), which also starts it at login; it logs to ~/.local/state/aster/aster.log.
 #
 # A server started here whose binary has since been rebuilt is restarted.
 # ASTER_PORT moves it; ASTER_NO_BROWSER=1 skips opening the browser;
@@ -21,6 +23,9 @@ BIN="$PWD/target/release/aster"
 if [ -n "${ASTER_HOME:-}" ]; then
   LOG="$ASTER_HOME/aster.log"
   PIDFILE="$ASTER_HOME/server.pid"
+elif [ "$(uname -s)" = Linux ]; then
+  LOG="$HOME/.local/state/aster/aster.log"
+  PIDFILE="$HOME/.local/state/aster/server.pid"
 else
   LOG="$HOME/Library/Logs/aster.log"
   PIDFILE="$HOME/Library/Application Support/aster/server.pid"
@@ -28,7 +33,7 @@ fi
 
 up() { curl -fsS -o /dev/null --max-time 2 "http://127.0.0.1:$PORT/api/status" 2>/dev/null; }
 
-[ -s resources/pdfium/libpdfium.dylib ] || sh scripts/fetch-pdfium.sh
+sh scripts/fetch-pdfium.sh
 
 # The UI: built when missing or older than its sources.
 UI_STALE=0
@@ -76,9 +81,13 @@ fi
 
 # Already running? Restart it if it is out of date.
 LAUNCHD_JOB=""
+SYSTEMD_UNIT=""
 if [ "$PORT" = 7070 ] && [ -z "${ASTER_HOME:-}" ] && [ -z "${ASTER_FAKE:-}" ] && [ -z "${ASTER_PREWARM:-}" ]; then
   candidate="gui/$(id -u)/local.aster"
-  if launchctl print "$candidate" >/dev/null 2>&1; then
+  if [ "$(uname -s)" = Linux ]; then
+    sh scripts/install-service.sh
+    SYSTEMD_UNIT="aster.service"
+  elif launchctl print "$candidate" >/dev/null 2>&1; then
     LAUNCHD_JOB="$candidate"
   fi
 fi
@@ -96,7 +105,10 @@ if up; then
   if [ "$restart" = 1 ]; then
     old_pid=$(cat "$PIDFILE" 2>/dev/null || true)
     echo "Restarting Aster (rebuilt)..." >&2
-    if [ -n "$LAUNCHD_JOB" ]; then
+    if [ -n "$SYSTEMD_UNIT" ]; then
+      systemctl --user restart "$SYSTEMD_UNIT"
+      running=0
+    elif [ -n "$LAUNCHD_JOB" ]; then
       launchctl kickstart -k "$LAUNCHD_JOB"
       i=0
       while ! up || [ "$(cat "$PIDFILE" 2>/dev/null || true)" = "$old_pid" ]; do
@@ -125,7 +137,10 @@ fi
 
 if [ "$running" = 0 ]; then
   mkdir -p "$(dirname "$LOG")" "$(dirname "$PIDFILE")"
-  if [ -n "$LAUNCHD_JOB" ]; then
+  if [ -n "$SYSTEMD_UNIT" ]; then
+    # Does nothing when it was just restarted above.
+    systemctl --user start "$SYSTEMD_UNIT"
+  elif [ -n "$LAUNCHD_JOB" ]; then
     launchctl kickstart "$LAUNCHD_JOB"
   elif [ -n "$WEB_DIR" ]; then
     ASTER_WEB_DIR="$WEB_DIR" ASTER_PORT="$PORT" \
@@ -147,6 +162,10 @@ if [ "$running" = 0 ]; then
 fi
 
 if [ "${ASTER_NO_BROWSER:-}" != 1 ]; then
-  open -a "Google Chrome" "$URL"
+  if [ "$(uname -s)" = Linux ]; then
+    xdg-open "$URL" >/dev/null 2>&1 || true
+  else
+    open -a "Google Chrome" "$URL"
+  fi
 fi
 echo "Aster: $URL"

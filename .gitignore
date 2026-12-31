@@ -12,6 +12,4 @@ playwright-report/
 # Fetched by scripts/fetch-pdfium.sh
 resources/pdfium/
 
-# Built by cloud/build-proxy.sh
-cloud/proxy/aster-proxy
 .svelte-check/

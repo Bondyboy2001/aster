@@ -12,11 +12,9 @@
   import Icon from "./lib/ui/Icon.svelte";
   import Documents from "./lib/ui/Documents.svelte";
   import Empty from "./lib/ui/Empty.svelte";
-  import ModalCredits from "./lib/ui/ModalCredits.svelte";
   import Toasts from "./lib/ui/Toasts.svelte";
   import { tabTitle } from "./lib/view";
 
-  let creditCents = $state<number | null>(null);
   const ui = new Ui();
   const app = new OcrApp(new Api(), ui.choose, ui.notify, ui.fail);
 
@@ -142,7 +140,6 @@
       <Documents {app} {selected} onselect={(id) => (selected = id)}
         onremove={remove} onadd={() => picker?.click()} />
     {/if}
-    <ModalCredits bind:creditCents />
   </aside>
   {#if benchmark}
     <div class="workspace" hidden={!bench}>
@@ -158,7 +155,7 @@
       {#if reader}
         {#await reader then { default: DocView }}
           {#key doc.id}
-            <DocView {creditCents} active={!bench} {app} {ui} id={doc.id} />
+            <DocView active={!bench} {app} {ui} id={doc.id} />
           {/key}
         {:catch}
           <p role="alert">Couldn't load the reader. Reload to try again.</p>

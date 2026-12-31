@@ -16,6 +16,15 @@ use std::rc::Rc;
 const MIN_MATCH: f32 = 0.8;
 /// How alike two lines must be to be the same line misread.
 const ALIKE: f32 = 0.85;
+/// The space between code and a note beside it, in characters.
+const APART: f32 = 2.0;
+/// How far apart two lines of one listing can be, in lines: enough for an
+/// empty line, too little for a line of prose with space around it.
+const EMPTY_LINE: f32 = 2.5;
+/// The same where all that is between them starts this many characters to
+/// their right, as only a note does. Listings leave space for those.
+const NOTE_SPACE: f32 = 4.0;
+const NOTE_RIGHT: f32 = 10.0;
 
 /// A drawn character: its origin in points (`y` downwards) and its font.
 #[derive(Debug, Clone)]
@@ -49,9 +58,9 @@ struct Line {
     code: Option<f32>,
 }
 
-/// A run of code lines, and whether it holds the page's first or last line.
+/// A listing's lines of code, and whether it holds the page's first or last line.
 struct Block<'a> {
-    lines: &'a [Line],
+    lines: Vec<&'a Line>,
     first: bool,
     last: bool,
 }
@@ -166,8 +175,10 @@ impl Layout {
         let mut advances: HashMap<&str, Vec<f32>> = HashMap::new();
         for p in pages.iter().flat_map(|p| p.windows(2)) {
             let (a, b) = (&p[0], &p[1]);
+            // Digits are of one width in most fonts.
             if a.c.is_alphanumeric()
                 && b.c.is_alphanumeric()
+                && (a.c.is_alphabetic() || b.c.is_alphabetic())
                 && a.font == b.font
                 && (a.y - b.y).abs() < 0.1
                 && b.x > a.x
@@ -200,7 +211,7 @@ impl Layout {
             blocks(&lines)
                 .iter()
                 .filter(|b| !b.first)
-                .filter_map(|b| Some((left(b.lines) - body?).round() as i32))
+                .filter_map(|b| Some((left(&b.lines) - body?).round() as i32))
                 .collect::<Vec<_>>()
         }))
         .map(|x| x as f32);
@@ -210,6 +221,16 @@ impl Layout {
     /// Whether the PDF has code this can measure.
     pub fn has_code(&self) -> bool {
         !self.mono.is_empty()
+    }
+
+    /// A row's code and the notes beside it, left to right.
+    fn parts<'a, 'g>(&self, row: &'a [&'g Glyph]) -> Vec<&'a [&'g Glyph]> {
+        let width = |g: &Glyph| self.mono.get(&*g.font).map(|w| w * g.size);
+        row.chunk_by(|a, b| match (width(a), width(b)) {
+            (Some(w), None) | (None, Some(w)) => b.x - a.x < (1.0 + APART) * w,
+            _ => true,
+        })
+        .collect()
     }
 
     /// The page's lines, top to bottom, without its running head and number.
@@ -228,8 +249,14 @@ impl Layout {
         rows.sort_by(|a, b| a.0.total_cmp(&b.0));
         let mut lines: Vec<Line> = rows
             .into_iter()
-            .map(|(y, mut row)| {
+            .flat_map(|(y, mut row)| {
                 row.sort_by(|a, b| a.x.total_cmp(&b.x));
+                self.parts(&row)
+                    .into_iter()
+                    .map(|part| (y, part.to_vec()))
+                    .collect::<Vec<_>>()
+            })
+            .map(|(y, row)| {
                 let mono = |g: &Glyph| self.mono.get(&*g.font).map(|w| w * g.size);
                 let fixed = row.iter().filter(|g| mono(g).is_some()).count();
                 let code = mono(row[0]).filter(|&w| w > 0.0 && fixed * 10 >= row.len() * 9);
@@ -284,7 +311,7 @@ impl Layout {
         let lines = self.lines(page);
         let mut out = Vec::new();
         for block in blocks(&lines) {
-            let mut margin = Some(left(block.lines));
+            let mut margin = Some(left(&block.lines));
             if block.first
                 && before.first().is_some_and(|p| {
                     let lines = self.lines(p);
@@ -296,7 +323,7 @@ impl Layout {
                 let prose = body(&lines).or_else(|| body(&self.lines(before.get(1)?)));
                 margin = prose.zip(self.offset).map(|(b, o)| {
                     let usual = b + o;
-                    let here = left(block.lines);
+                    let here = left(&block.lines);
                     if usual < here + 1.0 { usual } else { here }
                 });
             }
@@ -426,7 +453,7 @@ pub(super) fn fences(lines: &[&str]) -> Vec<(usize, usize)> {
     out
 }
 
-fn left(lines: &[Line]) -> f32 {
+fn left(lines: &[&Line]) -> f32 {
     lines.iter().map(|l| l.x).fold(f32::INFINITY, f32::min)
 }
 
@@ -441,20 +468,36 @@ fn body(lines: &[Line]) -> Option<f32> {
     .map(|x| x as f32)
 }
 
+/// The page's listings. A note beside one doesn't end it: there is no room
+/// for prose between the lines of code above and below the note.
 fn blocks(lines: &[Line]) -> Vec<Block<'_>> {
-    let mut start = 0;
-    let mut out = Vec::new();
-    for run in lines.chunk_by(|a, b| a.code.is_some() == b.code.is_some()) {
-        if run[0].code.is_some() {
-            out.push(Block {
-                lines: run,
-                first: start == 0,
-                last: start + run.len() == lines.len(),
-            });
-        }
-        start += run.len();
-    }
-    out
+    let code: Vec<usize> = (0..lines.len())
+        .filter(|&i| lines[i].code.is_some())
+        .collect();
+    let mut steps: Vec<f32> = code
+        .windows(2)
+        .map(|p| lines[p[1]].y - lines[p[0]].y)
+        .filter(|&s| s > 0.0)
+        .collect();
+    steps.sort_by(f32::total_cmp);
+    let step = steps.get(steps.len() / 2).copied().unwrap_or(0.0);
+    let together = |a: usize, b: usize| {
+        let (above, below) = (&lines[a], &lines[b]);
+        let right = above.x.max(below.x) + NOTE_RIGHT * above.code.unwrap_or(0.0);
+        let most = if lines[a + 1..b].iter().all(|l| l.x > right) {
+            NOTE_SPACE
+        } else {
+            EMPTY_LINE
+        };
+        b == a + 1 || below.y - above.y <= most * step
+    };
+    code.chunk_by(|&a, &b| together(a, b))
+        .map(|run| Block {
+            lines: run.iter().map(|&i| &lines[i]).collect(),
+            first: run[0] == 0,
+            last: run[run.len() - 1] + 1 == lines.len(),
+        })
+        .collect()
 }
 
 /// `md` with each `(line, spaces)` of `indents` in place. Lines keep their
@@ -546,6 +589,77 @@ mod tests {
     fn fixed(md: &str) -> String {
         let (layout, two, before) = book();
         apply(md, &layout.corrections(md, &two, &before))
+    }
+
+    /// `code` as it should be read, set beside notes: `(x, y, text)`.
+    fn noted(code: &[&str], notes: &[(f32, f32, &str)]) -> String {
+        let mut p = page(code, true);
+        for &(x, y, text) in notes {
+            line(&mut p, y, x, text, false);
+        }
+        let layout = Layout::of(&[page(&START, true), page(&REST, false)]);
+        let md = format!("```python\n{}\n```", code.join("\n"));
+        apply(&md, &layout.corrections(&md, &p, &[]))
+    }
+
+    #[test]
+    fn a_note_between_lines_of_code_does_not_end_the_listing() {
+        let code = [START[0], START[1], START[2], REST[0], REST[1]];
+        // The code is at y 112, 124, 136, 148 and 160.
+        let notes = [(400.0, 130.0, "Runs it"), (20.0, 142.0, "Checks it")];
+        let want = format!("```python\n{}\n```", code.join("\n"));
+        assert_eq!(noted(&code, &notes), want);
+    }
+
+    #[test]
+    fn a_note_on_the_same_row_as_code_is_not_part_of_it() {
+        let code = [START[0], START[1], START[2], REST[0], REST[1]];
+        let want = format!("```python\n{}\n```", code.join("\n"));
+        for x in [20.0, 400.0] {
+            assert_eq!(noted(&code, &[(x, 112.0, "The model")]), want);
+        }
+    }
+
+    #[test]
+    fn space_left_for_a_note_does_not_end_the_listing() {
+        let mut p = page(&START, true);
+        // The code ends at y 136.
+        line(&mut p, 148.0, 300.0, "Then it goes on", false);
+        line(&mut p, 160.0, 300.0, "with the prefix", false);
+        line(&mut p, 172.0, 128.0, REST[0].trim(), true);
+        line(&mut p, 184.0, 152.0, REST[1].trim(), true);
+        let layout = Layout::of(&[page(&START, true), page(&REST, false)]);
+        let md = format!("```\n{}\n{}\n{}\n```", START.join("\n"), REST[0], REST[1]);
+        assert_eq!(layout.corrections(&md, &p, &[]), []);
+    }
+
+    #[test]
+    fn a_page_number_in_digits_of_one_width_is_not_code() {
+        let digits = |page: &mut Vec<Glyph>| {
+            let from = page.len();
+            line(page, 40.0, 20.0, "1234567890", true);
+            for g in &mut page[from..] {
+                g.font = "Digits".into();
+            }
+            line(page, 40.0, 200.0, "The running head", false);
+        };
+        let (mut one, mut two) = (page(&START, true), page(&REST, false));
+        digits(&mut one);
+        digits(&mut two);
+        let layout = Layout::of(&[one.clone(), two.clone(), one.clone(), two.clone()]);
+        let md = format!("```\n{}\n```", REST.join("\n"));
+        assert_eq!(layout.corrections(&md, &two, &[one]), []);
+    }
+
+    #[test]
+    fn code_after_a_line_of_prose_has_its_own_margin() {
+        let mut p = page(&["one_call()", "two_calls()"], true);
+        line(&mut p, 154.0, 90.0, "Then, in a list:", false);
+        line(&mut p, 178.0, 104.0, "nested_call()", true);
+        line(&mut p, 190.0, 104.0, "nested_again()", true);
+        let layout = Layout::of(&[page(&START, true), page(&REST, false)]);
+        let md = "```\nnested_call()\nnested_again()\n```";
+        assert_eq!(layout.corrections(md, &p, &[]), []);
     }
 
     #[test]

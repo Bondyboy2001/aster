@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { better, continuations, embeddedProse, chapters, issues, joins, search, source } from "./review";
-import { estimate, learnRate } from "./cost";
+import { expected, learnRate } from "./pace";
 
 const page = (page: number, md: string) => ({ page, md, truncated: false });
 const ref = { text: "", layout: new Map(), indents: new Map(), mono: 0, code: false };
@@ -56,11 +56,11 @@ describe("reader tools", () => {
     vi.stubGlobal("localStorage", { getItem: store.get.bind(store), setItem: store.set.bind(store) });
     try {
       learnRate("surya", 100, 99);
-      expect(estimate("surya", 100, null)).toMatchObject({ learned: true, duration: 100 });
-      expect(estimate("surya", 500, null).learned).toBe(false);
-      expect(estimate("chandra", 100, null).learned).toBe(false);
+      expect(expected("surya", 100)).toBeCloseTo(100);
+      expect(expected("surya", 500)).toBeNull();
+      expect(expected("chandra", 100)).toBeNull();
       learnRate("surya", 100, 198);
-      expect(estimate("surya", 100, null).duration).toBeCloseTo(135);
+      expect(expected("surya", 100)).toBeCloseTo(135);
     } finally {
       vi.unstubAllGlobals();
     }

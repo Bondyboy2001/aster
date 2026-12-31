@@ -499,7 +499,7 @@ fn note_text(
     let mut text = if source.template.is_some() {
         String::new()
     } else {
-        format!("{}{top_pdf_link}\n\n", front_matter(source))
+        format!("{}\n\n", front_matter(&top_pdf_link))
     };
     text.reserve(pages.iter().map(|p| p.md.len() + 2).sum());
     let mut copies = Vec::new();
@@ -545,7 +545,7 @@ fn note_text(
                 "source" => out.push_str(source.pdf),
                 "pdf_link" => out.push_str(&top_pdf_link),
                 "model" => out.push_str(source.ocr),
-                "metadata" => out.push_str(front_matter(source).trim_end()),
+                "metadata" => out.push_str(&front_matter(&top_pdf_link)),
                 "pages" => {
                     if let (Some(first), Some(last)) = (pages.first(), pages.last()) {
                         out.push_str(&format!("{}–{}", first.page, last.page));
@@ -686,9 +686,8 @@ fn hash(bytes: &[u8]) -> String {
     blake3::hash(bytes).to_hex().to_string()
 }
 
-fn front_matter(source: Source<'_>) -> String {
-    let quoted = source.pdf.replace('\\', "\\\\").replace('"', "\\\"");
-    format!("---\nsource: \"{quoted}\"\nocr: {}\n---\n\n", source.ocr)
+fn front_matter(pdf_link: &str) -> String {
+    format!("---\nlink: {pdf_link}\n---")
 }
 
 /// The figure numbers `md` embeds, in order, each once.
@@ -810,7 +809,7 @@ mod tests {
     const DOC: &str = "0123456789abcdef";
     fn x_pdf() -> Source<'static> {
         Source {
-            file: Path::new("cloud/fixtures/maths-3p.pdf"),
+            file: Path::new("fixtures/maths-3p.pdf"),
             source_links: false,
             pdf: "x.pdf",
             template: None,
@@ -950,8 +949,7 @@ mod tests {
         assert_eq!(note, out.join("My Paper.md"));
         assert_eq!(
             fs::read_to_string(&note).unwrap(),
-            "---\nsource: \"My \\\"Paper\\\".pdf\"\nocr: lighton-3-4b\n---\n\n\
-             [My Paper.pdf](.pdf/My%20Paper.pdf)\n\n\
+            "---\nlink: [My Paper.pdf](.pdf/My%20Paper.pdf)\n---\n\n\
              # Title\n\n![a plot](.attachments/My%20Paper/p1-fig1.png)\n\n\
              Some $x^2$ text.\n"
         );
@@ -991,7 +989,7 @@ mod tests {
         assert!(
             fs::read_to_string(note)
                 .unwrap()
-                .ends_with("---\n\n[x.pdf](.pdf/x.pdf)\n\ntext\n")
+                .ends_with("---\nlink: [x.pdf](.pdf/x.pdf)\n---\n\ntext\n")
         );
     }
 

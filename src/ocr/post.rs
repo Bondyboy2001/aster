@@ -21,9 +21,12 @@ const MAX_REPEATS: usize = 8;
 /// Most figures kept from one page; a model stuck in a loop can emit many.
 const MAX_FIGURES: usize = 20;
 
-/// The label the models give figures (each adapter in `cloud/` and
+/// The label the models give figures (each adapter in `models/` and
 /// the local servers write it).
 const FIGURE_LABEL: &str = "image";
+
+/// The label of a code listing, whose text is raw unless it is fenced already.
+const CODE_LABEL: &str = "code";
 
 /// The file name of a page's figure `k` (from 1).
 pub fn figure_name(k: usize) -> String {
@@ -162,6 +165,113 @@ fn parse_blocks(raw: &str) -> Vec<Block<'_>> {
     blocks
 }
 
+/// A code listing in a fence, which keeps its lines and shows its symbols as
+/// they are. An algorithm set with maths keeps its lines with hard breaks and
+/// no-break spaces instead, since maths doesn't render in a fence.
+fn listing(text: &str) -> String {
+    let text = text.trim_end().trim_start_matches(['\r', '\n']);
+    let text = text.strip_prefix(' ').unwrap_or(text);
+    if text.contains("```") {
+        return text.trim().to_string();
+    }
+    if !has_maths(text) {
+        return format!("```\n{text}\n```");
+    }
+    let lines: Vec<String> = text
+        .lines()
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| {
+            let code = line.trim_start();
+            // Twice: a space is narrow in a text font.
+            "\u{a0}".repeat((line.len() - code.len()) * 2) + code.trim_end()
+        })
+        .collect();
+    lines.join("  \n")
+}
+
+/// Whether `text` has inline maths with a command, script or relation in it
+/// (`$x_1$`, `\(a \le b\)`), unlike a shell's `$HOME:$PATH`.
+fn has_maths(text: &str) -> bool {
+    text.contains("\\(")
+        || text.match_indices('$').any(|(i, _)| {
+            inline_dollar_len(&text[i..]).is_some_and(|n| {
+                let maths = &text[i + 1..i + n - 1];
+                !maths.contains('\n') && maths.contains(['\\', '^', '_', '=', '<', '>'])
+            })
+        })
+}
+
+/// Each equation number that is a block of its own, beside a display equation
+/// without one, moved into it as its `\tag`.
+fn number_equations(blocks: Vec<Block<'_>>) -> Vec<Block<'_>> {
+    let mut out: Vec<Block> = Vec::with_capacity(blocks.len());
+    let mut blocks = blocks.into_iter().peekable();
+    while let Some(block) = blocks.next() {
+        let Some(number) = equation_number(&block) else {
+            out.push(block);
+            continue;
+        };
+        if out.last_mut().is_some_and(|b| tag(b, number, block.bbox))
+            || blocks
+                .peek_mut()
+                .is_some_and(|b| tag(b, number, block.bbox))
+        {
+            continue;
+        }
+        out.push(block);
+    }
+    out
+}
+
+/// `3.2a` when the block is just the equation number `(3.2a)`.
+fn equation_number<'b>(block: &'b Block) -> Option<&'b str> {
+    if block.label != "text" {
+        return None;
+    }
+    let number = block.text.trim().strip_prefix('(')?.strip_suffix(')')?;
+    (number.len() <= 10
+        && number.starts_with(|c: char| c.is_ascii_alphanumeric())
+        && number.contains(|c: char| c.is_ascii_digit())
+        && number
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-'))
+    .then_some(number)
+}
+
+/// Give the display equation `block` the `number` whose box is `at`, if they
+/// are on the same line and it can take one.
+fn tag(block: &mut Block, number: &str, at: Option<[u32; 4]>) -> bool {
+    // Environments that number their own lines take no tag after them.
+    const NUMBERED: [&str; 5] = [
+        "\\tag",
+        "\\begin{align}",
+        "\\begin{align*}",
+        "\\begin{equation",
+        "\\begin{gather",
+    ];
+    let (Some(formula), Some(at)) = (block.bbox, at) else {
+        return false;
+    };
+    let middle = u32::midpoint(at[1], at[3]);
+    let beside =
+        (formula[1]..=formula[3]).contains(&middle) && (at[0] >= formula[2] || at[2] <= formula[0]);
+    let text = block.text.trim();
+    let Some(body) = text.strip_prefix("$$").and_then(|t| t.strip_suffix("$$")) else {
+        return false;
+    };
+    if block.label != "formula"
+        || !beside
+        || body.contains("$$")
+        || NUMBERED.iter().any(|n| body.contains(n))
+    {
+        return false;
+    }
+    let end = if body.ends_with('\n') { "\n" } else { "" };
+    block.text = format!("$${} \\tag{{{number}}}{end}$$", body.trim_end());
+    block.bbox = Some(union(formula, at));
+    true
+}
+
 /// One piece of the page's text (a block, or blocks run together) and the box
 /// it came from, if the model gave one.
 struct Piece {
@@ -188,7 +298,7 @@ fn assemble(
     let mut run = 0;
     // Whether the last piece is running text that a `text+` block can carry on.
     let mut last_is_text = false;
-    for block in parse_blocks(raw) {
+    for block in number_equations(parse_blocks(raw)) {
         let text = block.text.trim();
         if block.label == "page_number" {
             continue;
@@ -240,8 +350,13 @@ fn assemble(
             }
         } else {
             prev_figure = None;
+            let text = if block.label == CODE_LABEL {
+                listing(&block.text)
+            } else {
+                text.to_string()
+            };
             pieces.push(Piece {
-                text: text.to_string(),
+                text,
                 bbox: block.bbox,
             });
             last_is_text = block.label.starts_with("text");
@@ -909,7 +1024,7 @@ mod tests {
     use std::path::{Path, PathBuf};
 
     fn fixtures() -> PathBuf {
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("cloud/fixtures")
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures")
     }
 
     fn fixture(name: &str) -> String {
@@ -967,7 +1082,7 @@ mod tests {
 
     #[test]
     fn figure_block_becomes_png_and_embed() {
-        let lib = Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/pdfium/libpdfium.dylib");
+        let lib = Path::new(env!("CARGO_MANIFEST_DIR")).join(crate::ocr::pdf::LIBRARY);
         let pdf = Pdf::bind(&lib).unwrap();
         let page = pdf
             .render(&fixtures().join("maths-3p.pdf"), 2, 2048)
@@ -990,6 +1105,50 @@ mod tests {
         // It is a crop of the page, not a blank.
         let first = *fig.get_pixel(0, 0);
         assert!(fig.pixels().any(|p| *p != first));
+    }
+
+    #[test]
+    fn code_listings_are_fenced_whichever_model_read_them() {
+        let code = "def f(x):\n    # twice\n\n    return 2 * x";
+        let raw = format!("![text](0,0,9,9) Before\n\n![code](0,10,9,90) {code}\n\n");
+        assert_eq!(processed(&raw).md, format!("Before\n\n```\n{code}\n```"));
+        let fenced = "![code](0,10,9,90) ```python\nx = 1\n```";
+        assert_eq!(processed(fenced).md, "```python\nx = 1\n```");
+        // A shell's dollars aren't maths.
+        let shell = "PATH=$HOME/bin:$PATH\necho $PATH";
+        assert_eq!(listing(shell), format!("```\n{shell}\n```"));
+    }
+
+    #[test]
+    fn algorithms_with_maths_keep_their_lines_outside_a_fence() {
+        let raw = "![code](0,10,9,90) 1: for $i = 1$ do\n  2: \\(x_i \\gets 0\\)";
+        assert_eq!(
+            processed(raw).md,
+            "1: for $i = 1$ do  \n\u{a0}\u{a0}\u{a0}\u{a0}2: $x_i \\gets 0$"
+        );
+    }
+
+    #[test]
+    fn an_equation_number_beside_its_equation_becomes_its_tag() {
+        let formula = "![formula](200,100,700,140) $$\nx = 1\n$$";
+        let number = "![text](850,110,900,130) (3.2a)";
+        let want = "$$\nx = 1 \\tag{3.2a}\n$$";
+        for raw in [
+            format!("{formula}\n\n{number}"),
+            format!("{number}\n\n{formula}"),
+        ] {
+            let out = processed(&raw);
+            assert_eq!(out.md, want);
+            assert_eq!(out.boxes[0].r#box, [200, 100, 900, 140]);
+        }
+        // Not on its line, numbered already, or not a number.
+        for raw in [
+            format!("{formula}\n\n![text](850,300,900,320) (3)"),
+            format!("![formula](200,100,700,140) $$x \\tag{{1}}$$\n\n{number}"),
+            format!("{formula}\n\n![text](850,110,900,130) (see)"),
+        ] {
+            assert_eq!(processed(&raw).boxes.len(), 2, "{raw}");
+        }
     }
 
     #[test]
@@ -1116,7 +1275,7 @@ mod tests {
         assert_eq!(processed(r"\$foo()$ and $bar\$").md, r"\$foo()$ and $bar\$");
         assert_eq!(processed("`$ x $` and $$ x $$").md, "`$ x $` and $$ x $$");
 
-        // Paddle-style spaced inline maths (superscripts, expressions, commands).
+        // Spaced inline maths (superscripts, expressions, commands).
         assert_eq!(
             processed(
                 "in this book $ ^{2} $.\n\nTry $ Hs = (H + H^{T})/2 $, where $ (\\cdot)^{T} $."
@@ -1455,7 +1614,7 @@ mod tests {
     #[test]
     #[ignore = "timing; run with --release -- --ignored --nocapture"]
     fn perf_post_page_under_50ms() {
-        let lib = Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/pdfium/libpdfium.dylib");
+        let lib = Path::new(env!("CARGO_MANIFEST_DIR")).join(crate::ocr::pdf::LIBRARY);
         let pdf = Pdf::bind(&lib).unwrap();
         let render_start = std::time::Instant::now();
         let page = pdf

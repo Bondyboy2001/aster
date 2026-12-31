@@ -140,7 +140,7 @@ struct Cell<'a> {
 }
 
 /// Convert an OTSL table string into an HTML `<table>…</table>` element.
-pub fn convert_otsl_to_html(otsl: &str) -> String {
+fn convert_otsl_to_html(otsl: &str) -> String {
     let text = otsl.trim();
     let mut rows: Vec<Vec<(Tag, &str)>> = text
         .split(ROW_BREAK)

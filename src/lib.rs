@@ -1,4 +1,4 @@
-//! Aster: turns PDF pages into markdown notes with OCR models on Modal
+//! Aster: turns PDF pages into markdown notes with OCR models on your own graphics card,
 //! from a small web app at http://localhost:7070.
 //!
 //! `server` starts everything; `api` is the HTTP side and `web` the UI it
@@ -24,7 +24,6 @@ macro_rules! log {
 
 mod api;
 mod app;
-mod billing;
 mod docs;
 mod edits;
 mod engine;
@@ -32,7 +31,7 @@ mod engines;
 mod error;
 mod fake_model;
 mod files;
-mod ocr;
+pub mod ocr;
 mod save;
 pub mod server;
 mod settings;

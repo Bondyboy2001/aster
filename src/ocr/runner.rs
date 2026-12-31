@@ -9,9 +9,8 @@
 //! and detach again without affecting its job; a subscriber that has gone
 //! away (its stream closed) is simply dropped.
 //!
-//! The server scales to zero, and Modal stops a starting container whose
-//! request is dropped. A shared `GET /health` stays alive across page stops.
-//! Only the initial Modal Chandra page can overlap it. A page lost to
+//! The server stops when idle and starts at the next request, so pages wait
+//! behind a shared `GET /health`, which stays alive across page stops. A page lost to
 //! the network waits again behind a fresh warm-up (up to `TRIES` times), so a
 //! dropped connection or a Mac asleep doesn't fail the rest of the job. A
 //! refused key or a wrong address pauses every job until the next connect or
@@ -43,7 +42,7 @@ use super::pdf::{KeysIndex, Pdf, png};
 use super::queue::{JobInfo, Queue};
 use super::{
     AGAIN_TEMPERATURE, FIGURES, MAX_SIDE, OcrEvent, OcrPage, OcrStatus, datalab, maths, post,
-    settings_hash, unlimited, xiaomi,
+    settings_hash, xiaomi,
 };
 use crate::docs::{Docs, valid_id};
 use crate::engine::Engine;
@@ -52,17 +51,10 @@ use crate::files::in_lanes;
 
 /// Tokens are sent to a subscriber at most this often.
 const TOKEN_BATCH: Duration = Duration::from_millis(30);
-/// Pages from which a Chandra run is spread over several GPUs: about three
-/// minutes on one, at the 12 dense pages a minute it reads.
-pub(crate) const CHANDRA_PARALLEL_THRESHOLD: usize = 40;
-pub(crate) const CHANDRA_WORKERS: usize = 4;
-/// Pages in flight for each GPU (`target_inputs` in cloud/modal_chandra.py).
-const CHANDRA_PER_WORKER: usize = 16;
 /// Pages ahead whose renders are prepared.
 const PREFETCH: usize = 8;
 /// After this long without hearing from the server (asleep included), it is
-/// warmed again before pages are sent. Kept under Modal's idle stop
-/// (`scaledown_window` in cloud/modal_*.py).
+/// warmed again before pages are sent.
 const STAYS_WARM: Duration = Duration::from_secs(20);
 /// How often an idle runner looks again unprompted.
 const POLL: Duration = Duration::from_secs(1);
@@ -72,7 +64,8 @@ const TRIES: u32 = 3;
 const CACHE_READS_PER_LANE: usize = 32;
 /// Pages of a PDF looked at, at most, to tell how it sets code.
 const LAYOUT_PAGES: usize = 80;
-/// How long pages wait for the server that reads equations to start...
+/// How long pages wait for the server that reads equations to start, once no
+/// other page is being read (it may need the graphics card those are using)...
 const EQUATIONS_START: Duration = Duration::from_secs(300);
 /// ...and for it to read one page.
 const EQUATIONS_READ: Duration = Duration::from_secs(180);
@@ -273,19 +266,6 @@ struct State {
 }
 
 impl State {
-    // Modal queues the first upload while the GPU wakes. Keep the shared
-    // health request alive for followers, even if the first page is stopped.
-    fn can_overlap_warmup(&self, task: &Task) -> bool {
-        let key = (task.job, task.page);
-        task.model == datalab::CHANDRA_MODEL
-            && self
-                .book_start
-                .as_ref()
-                .is_some_and(|start| start.first == key)
-            && !self.tries.contains_key(&key)
-            && task.client.is_modal()
-    }
-
     fn status(&self) -> OcrStatus {
         if self.conn.is_none() {
             OcrStatus::NotConnected
@@ -618,10 +598,7 @@ impl Ocr {
                 continue;
             }
             count += pages.len();
-            let id = st.queue.schedule(&doc, &pages, schedule);
-            if pages.len() >= CHANDRA_PARALLEL_THRESHOLD {
-                st.queue.allow_parallel_workers(id);
-            }
+            st.queue.schedule(&doc, &pages, schedule);
         }
         if count > 0 {
             st.unpause();
@@ -659,20 +636,7 @@ impl Ocr {
     ) -> ApiResult<u32> {
         self.inner.docs.file(doc)?;
         // Before taking the lock: this can read the PDF.
-        let large = pages.len() >= CHANDRA_PARALLEL_THRESHOLD
-            && preset.as_ref().map_or_else(
-                || self.inner.state.lock().model == datalab::CHANDRA_MODEL,
-                |(e, _)| *e == Engine::Chandra,
-            );
-        let cached = if let Some((engine, _)) = &preset {
-            if large {
-                self.with_index(doc, &settings_hash(engine.spec().model), |entry| {
-                    entry.done.clone()
-                })
-            } else {
-                BTreeSet::new()
-            }
-        } else if again || large {
+        let cached = if again && preset.is_none() {
             self.cached_pages(doc)
         } else {
             BTreeSet::new()
@@ -702,13 +666,6 @@ impl Ocr {
             );
         }
         let page_set: std::collections::HashSet<u32> = pages.iter().copied().collect();
-        if large
-            && (again && page_set.len() >= CHANDRA_PARALLEL_THRESHOLD
-                || page_set.iter().filter(|p| !cached.contains(p)).count()
-                    >= CHANDRA_PARALLEL_THRESHOLD)
-        {
-            st.queue.allow_parallel_workers(id);
-        }
         let retried = |&(job, page): &(u32, u32)| job != id || !page_set.contains(&page);
         st.failures.retain(|k, _| retried(k));
         st.tries.retain(|k, _| retried(k));
@@ -1260,15 +1217,10 @@ impl Inner {
     /// The next page, if one may start now.
     fn try_take(self: &Arc<Self>) -> Option<Task> {
         let mut st = self.state.lock();
-        let (next, engine, parallel) = st.queue.next_job()?;
+        let (next, engine) = st.queue.next_job()?;
         let model = engine.map_or_else(|| st.model.clone(), |e| e.spec().model.to_owned());
-        let mut limit = engine.map_or_else(
-            || self.limit.load(Ordering::SeqCst),
-            |e| e.spec().dispatch_limit(),
-        );
-        if model == datalab::CHANDRA_MODEL {
-            limit = limit.min(CHANDRA_PER_WORKER) * if parallel { CHANDRA_WORKERS } else { 1 };
-        }
+        let limit =
+            engine.map_or_else(|| self.limit.load(Ordering::SeqCst), |e| e.spec().in_flight);
         let reading = st.in_flight.len().saturating_sub(st.checking.len());
         if st.shut || st.pause.is_some() || reading >= limit {
             return None;
@@ -1397,8 +1349,7 @@ impl Inner {
                     .await
                     .clone()
             } else {
-                Self::ensure_warm(warming.filter(|_| !self.state.lock().can_overlap_warmup(t)))
-                    .await
+                Self::ensure_warm(warming).await
             }
         };
         let Some((rendered, warmed)) = until(&t.cancel, async { tokio::join!(render, warm) }).await
@@ -1615,6 +1566,12 @@ impl Inner {
         .await
     }
 
+    /// Whether a page is with the model, rather than having its equations checked.
+    fn reading(&self) -> bool {
+        let st = self.state.lock();
+        st.in_flight.len() > st.checking.len()
+    }
+
     /// The client of the server that reads equations, once that is up. Pages
     /// wait here together while it starts, and all do without it for a while
     /// if it doesn't.
@@ -1638,7 +1595,13 @@ impl Inner {
         }
         if !lately(server.heard, STAYS_WARM) {
             // One page being stopped doesn't end the wait for the others.
-            let up = tokio::time::timeout(EQUATIONS_START, server.client.health(&self.alive)).await;
+            let up = loop {
+                let start = server.client.health(&self.alive);
+                match tokio::time::timeout(EQUATIONS_START, start).await {
+                    Err(_) if self.reading() => {}
+                    up => break up,
+                }
+            };
             let why = match up {
                 Ok(Ok(())) => None,
                 Ok(Err(e)) => Some(e.to_string()),
@@ -2218,13 +2181,10 @@ fn process_output(
 ) -> ApiResult<(post::Processed, Meta)> {
     let is_datalab = datalab::is_datalab(model);
     let is_xiaomi = model == xiaomi::MODEL;
-    let is_unlimited = model == unlimited::MODEL;
     let raw = if is_datalab {
         datalab::grounded(&raw)
     } else if is_xiaomi {
         xiaomi::convert_tables(raw.trim())
-    } else if is_unlimited {
-        unlimited::grounded(&raw)
     } else {
         raw
     };
@@ -2293,7 +2253,7 @@ pub(crate) mod tests {
     use std::sync::Condvar;
     use std::sync::atomic::AtomicUsize;
 
-    const MODEL: &str = "lightonai/LightOnOCR-3-4B";
+    const MODEL: &str = "opendatalab/MinerU2.5-Pro-2605-1.2B";
     /// Pages in flight in these tests.
     const IN_FLIGHT: usize = 32;
     /// What the fake model answers for every page.
@@ -2315,7 +2275,7 @@ pub(crate) mod tests {
     }
 
     pub(crate) fn fixture() -> PathBuf {
-        manifest().join("cloud/fixtures/maths-3p.pdf")
+        manifest().join("fixtures/maths-3p.pdf")
     }
 
     /// Where the tests keep the PDFs, each `<id>.pdf`.
@@ -2330,7 +2290,7 @@ pub(crate) mod tests {
             equations: Some(dir.join("xiaomi.json")),
             pages: dir.join("cache/pages"),
             keys: dir.join("cache/keys"),
-            pdfium: manifest().join("resources/pdfium/libpdfium.dylib"),
+            pdfium: manifest().join(crate::ocr::pdf::LIBRARY),
         }
     }
 
@@ -3056,88 +3016,6 @@ pub(crate) mod tests {
         assert!(!gate.released.is_cancelled());
         ocr.focus(&doc, 1, true);
         assert!(gate.released.is_cancelled());
-    }
-
-    #[tokio::test(start_paused = true)]
-    async fn only_initial_modal_chandra_upload_may_overlap_health() {
-        let dir = home(&['a']);
-        let ocr = Ocr::new(
-            paths(dir.path()),
-            Arc::new(Docs::new(docs(dir.path()))),
-            quick_client,
-        );
-        ocr.use_connection(
-            datalab::CHANDRA_MODEL.into(),
-            Some(conn("https://reader.modal.run/v1")),
-            32,
-        );
-        ocr.start(&id('a'), &[3, 1], false).unwrap();
-        let mut first = ocr.inner.try_take().unwrap();
-        let next = ocr.inner.try_take().unwrap();
-        let mut st = ocr.inner.state.lock();
-        assert!(st.can_overlap_warmup(&first));
-        assert!(!st.can_overlap_warmup(&next));
-        st.tries.insert((first.job, first.page), 1);
-        assert!(!st.can_overlap_warmup(&first));
-        st.tries.clear();
-        for host in [
-            "http://localhost",
-            "http://reader.modal.run",
-            "https://reader.modal.run.example.org",
-        ] {
-            first.client = quick_client(conn(host));
-            assert!(!st.can_overlap_warmup(&first));
-        }
-    }
-
-    #[test]
-    fn only_longer_chandra_runs_can_fill_four_workers() {
-        // Drive dispatch manually so no HTTP requests leave this test.
-        let runtime = tokio::runtime::Builder::new_current_thread()
-            .enable_all()
-            .build()
-            .unwrap();
-        let _enter = runtime.enter();
-        for (model, count, cached, expected) in [
-            (datalab::CHANDRA_MODEL, 39, false, 16),
-            (datalab::CHANDRA_MODEL, 40, true, 16),
-            (datalab::CHANDRA_MODEL, 80, false, 64),
-            (MODEL, 160, false, 16),
-        ] {
-            let dir = home(&['a']);
-            let ocr = Ocr::new(
-                paths(dir.path()),
-                Arc::new(Docs::new(docs(dir.path()))),
-                quick_client,
-            );
-            let limit = if model == datalab::CHANDRA_MODEL {
-                crate::engine::Engine::Chandra.spec().in_flight
-            } else {
-                16
-            };
-            ocr.use_connection(model.into(), Some(conn("http://localhost")), limit);
-            let doc = id('a');
-            if cached {
-                ocr.inner
-                    .page_cache
-                    .lock()
-                    .entry(&doc, &ocr.settings())
-                    .done
-                    .insert(1);
-            }
-            ocr.start(&doc, &(1..=count).collect::<Vec<_>>(), false)
-                .unwrap();
-            let taken = std::iter::from_fn(|| ocr.inner.try_take()).count();
-            assert_eq!(taken, expected);
-            let start = ocr.inner.state.lock().book_start.clone();
-            assert_eq!(
-                start.map(|s| s.first.1),
-                (model == datalab::CHANDRA_MODEL).then_some(1)
-            );
-            ocr.shutdown();
-            let mut queue = Queue::load(&paths(dir.path()).jobs);
-            assert_eq!(queue.next_job().unwrap().2, expected == 64);
-        }
     }
 
     #[test]
